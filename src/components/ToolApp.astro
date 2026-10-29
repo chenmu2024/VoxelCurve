@@ -10,6 +10,10 @@ const firstRow = initialRows.find(row=>row.count)!;
 const firstInstruction = spanInstruction(firstRow.spans[0],initial.width).center;
 const initialTitle = shape==='circle'?'31×31 Circle':shape==='oval'?'31×21 Oval':'31×31×16 Dome';
 ---
+<noscript>
+  <div class="container tool-fallback" role="note"><p>Enable JavaScript to generate a custom blueprint, track progress and export files. The <a href="/minecraft-circle-chart">Minecraft Circle Chart</a>, <a href="/how-to-make-a-circle-in-minecraft">building guide</a> and <a href="#geometry-notes">calculation examples</a> remain available without JavaScript.</p></div>
+  <style is:inline>.tool-shell{display:none!important}</style>
+</noscript>
 <section class="tool-shell container" data-tool data-shape={shape}>
   <div class="workspace-topbar">
     <div class="workspace-id"><span class="workspace-dot"></span><span>VOXELCURVE / BUILD WORKSPACE</span></div>
@@ -270,6 +274,12 @@ if (root) {
   function fit(){ zoom=1;panX=0;panY=0;draw(); }
   function resize(){ const r=wrap.getBoundingClientRect(); const dpr=Math.min(2,window.devicePixelRatio||1); canvas.width=Math.max(1,Math.round(r.width*dpr));canvas.height=Math.max(1,Math.round(r.height*dpr));canvas.style.width=`${r.width}px`;canvas.style.height=`${r.height}px`;ctx.setTransform(dpr,0,0,dpr,0,0);draw(); }
 
+  let drawPending=false;
+  function requestDraw(){
+    if(drawPending)return;
+    drawPending=true;
+    requestAnimationFrame(()=>{drawPending=false;draw()});
+  }
   function draw(){
     if(!result||!ctx) return;
     const rect=wrap.getBoundingClientRect(); const cw=rect.width,ch=rect.height;
@@ -759,9 +769,9 @@ if (root) {
     }
   });
 
-  wrap.addEventListener('wheel',(e)=>{e.preventDefault();zoom=Math.max(.25,Math.min(8,zoom*(e.deltaY<0?1.1:.9)));draw()},{passive:false});
+  wrap.addEventListener('wheel',(e)=>{e.preventDefault();zoom=Math.max(.25,Math.min(8,zoom*(e.deltaY<0?1.1:.9)));requestDraw()},{passive:false});
   wrap.addEventListener('pointerdown',(e)=>{wrap.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===1)dragStart={x:e.clientX,y:e.clientY,px:panX,py:panY,moved:false};if(pointers.size===2){if(dragStart)dragStart.moved=true;const a=[...pointers.values()];pinchStart={dist:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),zoom}}});
-  wrap.addEventListener('pointermove',(e)=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2&&pinchStart){const a=[...pointers.values()];const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);zoom=Math.max(.25,Math.min(8,pinchStart.zoom*d/pinchStart.dist));draw();return}if(pointers.size===1&&dragStart){const dx=e.clientX-dragStart.x,dy=e.clientY-dragStart.y;if(Math.hypot(dx,dy)>5)dragStart.moved=true;panX=dragStart.px+dx;panY=dragStart.py+dy;draw()}});
+  wrap.addEventListener('pointermove',(e)=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2&&pinchStart){const a=[...pointers.values()];const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);zoom=Math.max(.25,Math.min(8,pinchStart.zoom*d/pinchStart.dist));requestDraw();return}if(pointers.size===1&&dragStart){const dx=e.clientX-dragStart.x,dy=e.clientY-dragStart.y;if(Math.hypot(dx,dy)>5)dragStart.moved=true;panX=dragStart.px+dx;panY=dragStart.py+dy;requestDraw()}});
   wrap.addEventListener('dblclick',(e)=>{e.preventDefault();fit()});
   let lastTapAt=0,lastTapX=0,lastTapY=0;
   const pointerEnd=(e:PointerEvent)=>{

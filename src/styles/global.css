@@ -679,7 +679,7 @@ tr:last-child td{border-bottom:0}
 .mobile-menu{display:none;position:relative}
 .mobile-menu summary{
   list-style:none;
-  width:40px;height:40px;
+  width:44px;height:44px;
   display:grid;
   place-content:center;
   gap:4px;
@@ -1310,3 +1310,8 @@ body.vc-build-mode .tool-shell .size-warning{
   body.vc-build-mode .tool-shell .stats .panel-heading,
   body.vc-build-mode .tool-shell .stats .stat-grid{display:none}
 }
+
+.tool-fallback{padding:20px 0;color:#d4d8d5}
+.tool-fallback a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.product-stage :is(button,input,select,a):focus-visible,
+.site-header :is(a,summary):focus-visible{outline-color:var(--accent)}

@@ -152,3 +152,30 @@ test('guide example tables have named focus regions and support keyboard scrolli
     expect(await table.evaluate(element=>getComputedStyle(element).outlineStyle)).not.toBe('none');
   }
 });
+
+test('circle chart can be scrolled by keyboard on a narrow screen',async({page})=>{
+  await page.setViewportSize({width:375,height:812});
+  await page.goto('/minecraft-circle-chart');
+  const chart=page.getByRole('region',{name:'Minecraft circle preset chart',exact:true});
+  await chart.focus();await expect(chart).toBeFocused();
+  await chart.press('ArrowRight');
+  await expect.poll(()=>chart.evaluate(element=>element.scrollLeft)).toBeGreaterThan(0);
+  await expect(chart.getByRole('link',{name:'Open 100×100 →',exact:true})).toHaveAttribute('href','/#c-100-thin-1');
+});
+
+test('without JavaScript tools offer working static alternatives',async({browser})=>{
+  const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:375,height:812}});
+  try{
+    const page=await context.newPage();
+    for(const route of ['/','/minecraft-oval-generator','/minecraft-dome-generator']){
+      await page.goto(`http://127.0.0.1:4321${route}`);
+      await expect(page.locator('.tool-fallback')).toBeVisible();
+      await expect(page.locator('[data-tool]')).toBeHidden();
+      await expect(page.locator('.tool-fallback a').first()).toHaveAttribute('href','/minecraft-circle-chart');
+      await expect(page.locator('#geometry-notes')).toContainText('Computed examples in blocks');
+    }
+    await page.locator('.tool-fallback a').first().click();
+    await expect(page.getByRole('heading',{level:1})).toHaveText('Minecraft Circle Chart');
+    await expect(page.locator('.blueprint-table tbody tr')).toHaveCount(12);
+  }finally{await context.close()}
+});
