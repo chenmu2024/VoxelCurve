@@ -57,7 +57,7 @@ Do not introduce a new geometry convention, design language or synonym landing p
 
 ## Stack
 
-- Astro 7.2.8
+- Astro 7.3.3
 - TypeScript 5.9.3
 - static output
 - client-side geometry engine

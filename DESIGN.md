@@ -431,6 +431,9 @@ Preferred:
 - Maintain WCAG AA contrast. On light surfaces, use #047857 for small green text; on dark tool surfaces, use #9ca39e or lighter for secondary labels.
 - Preserve semantic labels and form labels
 - Canvas must be accompanied by readable build instructions
+- Without JavaScript, show an explicit tool notice with links to the static chart, guide and calculation examples; hide inactive workspace controls.
+- Horizontally scrolling data tables need a named, keyboard-focusable region and a visible scrolling hint.
+- Use the existing emerald signal for keyboard focus on dark workspace/header surfaces. The mobile menu target is 44×44px.
 
 ---
 

@@ -39,7 +39,8 @@ for(const pathname of pages){
  const webpage=schemas.find(s=>s['@type']==='WebPage');
  check(webpage?.['@id']===origin+pathname+'#webpage'&&webpage?.url===origin+pathname,'WebPage identity');
  const organization=schemas.find(s=>s['@type']==='Organization');
- check(organization?.sameAs?.includes('https://github.com/chenmu2024/VoxelCurve')&&organization?.email==='contact@VoxelCurve.com','project identity');
+ check(organization?.url===origin+'/'&&organization?.email==='contact@VoxelCurve.com','project identity');
+ check(!/href="https:\/\/github\.com\/chenmu2024\/VoxelCurve(?:[\/#"])/i.test(main),'visitor link targets the private source repository');
  const breadcrumbs=schemas.find(s=>s['@type']==='BreadcrumbList');
  if(pathname==='/')check(!breadcrumbs,'homepage must not emit a one-item breadcrumb');
  else{
