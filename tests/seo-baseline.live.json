@@ -1,0 +1,134 @@
+{
+  "kind": "seo-live",
+  "production": "https://voxelcurve.com",
+  "status": "PASS",
+  "observed_at": "2026-10-05T01:59:38.597Z",
+  "scope": "Core-field projection of existing accepted historical SEO_BASELINE.json; not fresh HTTP evidence. Preserve original independent title, H1, keyword and schema checks. Only fields captured by both old and new probes are compared.",
+  "provenance": {
+    "source_path": "SEO_BASELINE.json",
+    "source_blob": "f94a62e51125bc0d47341b9cd0d45e6da15f61cd",
+    "source_commit": "c7debb1b4ec8eab32adeff24c6e4d4238619eb0f"
+  },
+  "pages": [
+    {
+      "route": "/",
+      "http_status": 200,
+      "final_url": "https://voxelcurve.com/",
+      "canonical": [
+        "https://voxelcurve.com/"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large"
+      ],
+      "sitemap_listed": true
+    },
+    {
+      "route": "/minecraft-circle-chart",
+      "http_status": 200,
+      "final_url": "https://voxelcurve.com/minecraft-circle-chart",
+      "canonical": [
+        "https://voxelcurve.com/minecraft-circle-chart"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large"
+      ],
+      "sitemap_listed": true
+    },
+    {
+      "route": "/how-to-make-a-circle-in-minecraft",
+      "http_status": 200,
+      "final_url": "https://voxelcurve.com/how-to-make-a-circle-in-minecraft",
+      "canonical": [
+        "https://voxelcurve.com/how-to-make-a-circle-in-minecraft"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large"
+      ],
+      "sitemap_listed": true
+    },
+    {
+      "route": "/minecraft-dome-generator",
+      "http_status": 200,
+      "final_url": "https://voxelcurve.com/minecraft-dome-generator",
+      "canonical": [
+        "https://voxelcurve.com/minecraft-dome-generator"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large"
+      ],
+      "sitemap_listed": true
+    },
+    {
+      "route": "/minecraft-oval-generator",
+      "http_status": 200,
+      "final_url": "https://voxelcurve.com/minecraft-oval-generator",
+      "canonical": [
+        "https://voxelcurve.com/minecraft-oval-generator"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large"
+      ],
+      "sitemap_listed": true
+    },
+    {
+      "route": "/about",
+      "http_status": 200,
+      "final_url": "https://voxelcurve.com/about",
+      "canonical": [
+        "https://voxelcurve.com/about"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large"
+      ],
+      "sitemap_listed": true
+    },
+    {
+      "route": "/contact",
+      "http_status": 200,
+      "final_url": "https://voxelcurve.com/contact",
+      "canonical": [
+        "https://voxelcurve.com/contact"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large"
+      ],
+      "sitemap_listed": true
+    },
+    {
+      "route": "/privacy",
+      "http_status": 200,
+      "final_url": "https://voxelcurve.com/privacy",
+      "canonical": [
+        "https://voxelcurve.com/privacy"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large"
+      ],
+      "sitemap_listed": true
+    },
+    {
+      "route": "/terms",
+      "http_status": 200,
+      "final_url": "https://voxelcurve.com/terms",
+      "canonical": [
+        "https://voxelcurve.com/terms"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large"
+      ],
+      "sitemap_listed": true
+    },
+    {
+      "route": "/disclaimer",
+      "http_status": 200,
+      "final_url": "https://voxelcurve.com/disclaimer",
+      "canonical": [
+        "https://voxelcurve.com/disclaimer"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large"
+      ],
+      "sitemap_listed": true
+    }
+  ]
+}
