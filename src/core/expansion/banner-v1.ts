@@ -37,7 +37,7 @@ export function javaCommand(design:BannerDesignV1,shield=false):string{
  const components=[...(shield?['minecraft:base_color="'+d.base+'"']:[]),...(d.layers.length?['minecraft:banner_patterns=['+patterns+']']:[])];
  return '/give @s minecraft:'+(shield?'shield':d.base+'_banner')+(components.length?'['+components.join(',')+']':'')+' 1';
 }
-const mirror:Partial<Record<Pattern,Pattern>>={square_bottom_left:'square_bottom_right',square_bottom_right:'square_bottom_left',square_top_left:'square_top_right',square_top_right:'square_top_left',stripe_left:'stripe_right',stripe_right:'stripe_left',stripe_downright:'stripe_downleft',stripe_downleft:'stripe_downright',half_vertical:'half_vertical_right',half_vertical_right:'half_vertical'};
+const mirror:Partial<Record<Pattern,Pattern>>={square_bottom_left:'square_bottom_right',square_bottom_right:'square_bottom_left',square_top_left:'square_top_right',square_top_right:'square_top_left',stripe_left:'stripe_right',stripe_right:'stripe_left',stripe_downright:'stripe_downleft',stripe_downleft:'stripe_downright',half_vertical:'half_vertical_right',half_vertical_right:'half_vertical',diagonal_left:'diagonal_right',diagonal_right:'diagonal_left',diagonal_up_left:'diagonal_up_right',diagonal_up_right:'diagonal_up_left'};
 const symmetric:Pattern[]=['stripe_bottom','stripe_top','stripe_center','stripe_middle','small_stripes','cross','straight_cross','triangle_bottom','triangle_top','triangles_bottom','triangles_top','circle','rhombus','half_horizontal','half_horizontal_bottom','border','gradient','gradient_up'];
 export function mirrorDesign(design:BannerDesignV1):BannerDesignV1{
  const d=validateBanner(design);
@@ -58,17 +58,17 @@ export function mask(p:Pattern,x:number,y:number):boolean|null{
  case 'stripe_middle':return Math.abs(y-.5)<1/6;
  case 'stripe_downright':return Math.abs(x-y)<.14;
  case 'stripe_downleft':return Math.abs(x+y-1)<.14;
- case 'small_stripes':return Math.floor(x*8)%2===0;
+ case 'small_stripes':return Math.abs((x*4%1)-.5)<.24;
  case 'cross':return Math.abs(x-y)<.12||Math.abs(x+y-1)<.12;
  case 'straight_cross':return Math.abs(x-.5)<1/6||Math.abs(y-.5)<1/6;
  case 'triangle_bottom':return y>=.5+Math.abs(x-.5);
  case 'triangle_top':return y<=.5-Math.abs(x-.5);
  case 'triangles_bottom':return y>=.8+.2*Math.abs((x*3%1)*2-1);
  case 'triangles_top':return y<=.2-.2*Math.abs((x*3%1)*2-1);
- case 'diagonal_left':return x+y<1;
- case 'diagonal_up_right':return x+y>=1;
- case 'diagonal_up_left':return x<y;
- case 'diagonal_right':return x>=y;
+ case 'diagonal_left':return x+y<1-1e-9;
+ case 'diagonal_up_right':return x+y>=1-1e-9;
+ case 'diagonal_up_left':return x<=y+1e-9;
+ case 'diagonal_right':return x>y+1e-9;
  case 'circle':return Math.hypot((x-.5)*1.4,y-.5)<.23;
  case 'rhombus':return Math.abs(x-.5)+Math.abs(y-.5)<.36;
  case 'half_vertical':return x<.5;
@@ -78,7 +78,7 @@ export function mask(p:Pattern,x:number,y:number):boolean|null{
  case 'border':return x<.12||x>.88||y<.08||y>.92;
  case 'curly_border':return x<.07+.08*Math.abs(Math.sin(y*8*Math.PI))||x>1-(.07+.08*Math.abs(Math.sin(y*8*Math.PI)))||y<.04+.06*Math.abs(Math.sin(x*6*Math.PI))||y>1-(.04+.06*Math.abs(Math.sin(x*6*Math.PI)));
  case 'bricks':{const row=Math.floor(y*8),xx=(x*3+(row%2)*.5)%1;return y*8%1<.12||xx<.11;}
- case 'gradient':case 'gradient_up':{const a=p==='gradient'?1-y:y;const bayer=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];return a>(bayer[(Math.floor(x*24)%4)+4*(Math.floor(y*40)%4)]+.5)/16;}
+ case 'gradient':case 'gradient_up':{const a=p==='gradient'?1-y:y;const bayer=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];return a>(bayer[(Math.floor(Math.min(x,1-x)*24+1e-9)%4)+4*(Math.floor(y*40)%4)]+.5)/16;}
  case 'creeper':return ((x>.16&&x<.43)||(x>.57&&x<.84))&&y>.24&&y<.43||x>.37&&x<.63&&y>.43&&y<.66||((x>.23&&x<.4)||(x>.6&&x<.77))&&y>.59&&y<.78;
  case 'flower':{const dx=x-.5,dy=(y-.5)*1.5,a=Math.atan2(dy,dx),r=Math.hypot(dx,dy);return r<.11||r<.22+.09*Math.cos(8*a);}
  case 'globe':{const dx=x-.5,dy=(y-.5)*1.35,r=Math.hypot(dx,dy);return r<.34&&(r>.29||Math.abs(dy)<.04||Math.abs(dx)<.035||Math.abs(dx*dx+dy*dy*.4-.035)<.008);}

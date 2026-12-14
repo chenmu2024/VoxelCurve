@@ -57,13 +57,13 @@
     },
     {
       "path": "/minecraft-block-palette-generator",
-      "candidates": 7,
+      "candidates": 8,
       "primaryIntent": "minecraft block palette generator",
       "category": "Palettes"
     },
     {
       "path": "/minecraft-block-palettes",
-      "candidates": 77,
+      "candidates": 76,
       "primaryIntent": "minecraft block palettes",
       "category": "Palettes"
     },

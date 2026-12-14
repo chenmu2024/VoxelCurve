@@ -1,13 +1,21 @@
 name: CI
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+# Draft work is not a release candidate. Cancel superseded PR runs, not main/manual runs.
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test-build:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -32,14 +40,14 @@ jobs:
           path: test-results/
           retention-days: 7
       - name: Capture V11 release-candidate visual evidence
-        if: github.event_name == 'pull_request' && github.head_ref == 'feature/voxelcurve-v11-expansion'
+        if: (github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch') && (github.head_ref == 'feature/voxelcurve-v11-expansion' || github.head_ref == 'feature/voxelcurve-v11-1-quality' || github.ref_name == 'feature/voxelcurve-v11-1-quality')
         run: |
           node -e "const fs=require('fs'),p='V11_RELEASE.json',v=JSON.parse(fs.readFileSync(p));v.enabled=true;fs.writeFileSync(p,JSON.stringify(v,null,2))"
           npm run build
           npm run audit
           node scripts/visual-v11.mjs
       - uses: actions/upload-artifact@v4
-        if: always() && github.event_name == 'pull_request' && github.head_ref == 'feature/voxelcurve-v11-expansion'
+        if: always() && (github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch') && (github.head_ref == 'feature/voxelcurve-v11-expansion' || github.head_ref == 'feature/voxelcurve-v11-1-quality' || github.ref_name == 'feature/voxelcurve-v11-1-quality')
         with:
           name: v11-visual-evidence
           path: qa-v11-visual/

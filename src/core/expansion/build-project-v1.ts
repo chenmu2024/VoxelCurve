@@ -13,7 +13,7 @@ export function validateProject(input:unknown):BuildProjectV1{
   if(!c||typeof c.id!=='string'||!c.id||c.id.length>128||ids.has(c.id)||!/^minecraft:[a-z0-9_]+$/.test(c.material)||c.material==='minecraft:air'||![0,90,180,270].includes(c.rotation)||![c.x,c.y,c.z].every(n=>Number.isInteger(n)&&Math.abs(n)<=10000))throw new Error('Invalid component.');
   ids.add(c.id);blockById(c.material);if(c.hidden!==undefined&&typeof c.hidden!=='boolean')throw new Error('Invalid visibility.');if([c.mirrorX,c.mirrorZ].some(v=>v!==undefined&&typeof v!=='boolean'))throw new Error('Invalid mirror.');validate(c.shape);
  }
- return {schemaVersion:1,geometryEngineVersion:1,edition:'java',gameVersion:'1.21.1',overlap:project.overlap,components:project.components.map(c=>({id:c.id,shape:{shape:c.shape.shape,width:c.shape.width,height:c.shape.height,depth:c.shape.depth,filled:c.shape.filled,thickness:c.shape.thickness},material:c.material,x:c.x,y:c.y,z:c.z,rotation:c.rotation,hidden:!!c.hidden,mirrorX:!!c.mirrorX,mirrorZ:!!c.mirrorZ}))};
+ return {schemaVersion:1,geometryEngineVersion:1,edition:'java',gameVersion:'1.21.1',overlap:project.overlap,components:project.components.map(c=>({id:c.id,shape:{shape:c.shape.shape,width:c.shape.width,height:c.shape.height,depth:c.shape.depth,filled:c.shape.filled,thickness:c.shape.thickness,...(c.shape.openBottom?{openBottom:true}:{})},material:c.material,x:c.x,y:c.y,z:c.z,rotation:c.rotation,hidden:!!c.hidden,mirrorX:!!c.mirrorX,mirrorZ:!!c.mirrorZ}))};
 }
 export function compose(input:BuildProjectV1):Map<string,OccupiedBlock>{
  const project=validateProject(input),output=new Map<string,OccupiedBlock>();let min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
