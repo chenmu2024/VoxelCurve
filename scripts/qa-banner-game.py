@@ -37,7 +37,7 @@ def main():
         verify(data,jar); (d/"server.jar").write_bytes(data)
         del data
         (d/"eula.txt").write_text("eula=true\n",encoding="utf-8")
-        (d/"server.properties").write_text("server-ip=127.0.0.1\nserver-port=25565\nonline-mode=true\nenable-rcon=false\nenable-query=false\nlevel-name=world\nlevel-type=minecraft:flat\ngenerate-structures=false\nview-distance=2\nsimulation-distance=3\nmax-players=1\nmotd=Temporary local VoxelCurve QA\n",encoding="utf-8")
+        (d/"server.properties").write_text("server-ip=127.0.0.1\nserver-port=25565\nonline-mode=true\nenable-rcon=false\nenable-query=false\nlevel-name=world\nlevel-type=minecraft:flat\ngenerator-settings={\"layers\":[{\"block\":\"minecraft:bedrock\",\"height\":1},{\"block\":\"minecraft:dirt\",\"height\":2},{\"block\":\"minecraft:grass_block\",\"height\":1}],\"biome\":\"minecraft:plains\",\"lakes\":false,\"features\":false,\"structure_overrides\":[]}\ngenerate-structures=false\nview-distance=2\nsimulation-distance=3\nmax-players=1\nmotd=Temporary local VoxelCurve QA\n",encoding="utf-8")
         pack=d/"world/datapacks/vcqa"; fn=pack/"data/vcqa/function"; fn.mkdir(parents=True)
         (pack/"pack.mcmeta").write_text(json.dumps({"pack":{"pack_format":48,"description":"Temporary VoxelCurve QA"}}))
         lines=["scoreboard players set #pass vcqa 0","scoreboard players set #negative vcqa 0"]
@@ -54,7 +54,7 @@ def main():
                   "execute unless items block 0 100 0 container.0 minecraft:diamond run scoreboard players add #negative vcqa 1",
                   "execute unless items block 0 100 0 container.0 minecraft:shield[minecraft:base_color=\"blue\"] run scoreboard players add #negative vcqa 1",
                   "execute unless items block 0 100 0 container.0 minecraft:shield[minecraft:banner_patterns=[{pattern:\"minecraft:stripe_left\",color:\"black\"}]] run scoreboard players add #negative vcqa 1",
-                  "scoreboard players get #pass vcqa","scoreboard players get #negative vcqa","say VCQA_FINISHED"]
+                  "say VCQA_FINISHED"]
         (fn/"run.mcfunction").write_text("\n".join(lines)+"\n",encoding="utf-8")
         p=subprocess.Popen(["java","-Xms512M","-Xmx2G","-jar","server.jar","nogui"],cwd=d,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1)
         q=queue.Queue(); logs=[]
@@ -87,18 +87,28 @@ def main():
                 except TimeoutError: pass
             else: raise RuntimeError("Chest not ready")
             send("execute in minecraft:overworld run function vcqa:run")
-            until("VCQA_FINISHED",120)
+            until(r"\[Server\] VCQA_FINISHED",120)
+            # Function command feedback is suppressed. Query real scores from the
+            # external console and require a game-evaluated exact-count sentinel.
+            send("scoreboard players get #pass vcqa")
+            send("scoreboard players get #negative vcqa")
+            send("execute store result storage vcqa:results passed int 1 run scoreboard players get #pass vcqa")
+            send("execute store result storage vcqa:results controls int 1 run scoreboard players get #negative vcqa")
+            send("data get storage vcqa:results")
+            send(f"execute if score #pass vcqa matches {len(cases)} if score #negative vcqa matches 4 run say VCQA_COUNTS_OK")
+            send("say VCQA_CONSOLE_DONE")
+            until(r"\[Server\] VCQA_CONSOLE_DONE",30)
             joined="\n".join(logs)
-            m=re.findall(r'#pass has (\d+)',joined); n=re.findall(r'#negative has (\d+)',joined)
+            m=re.findall(r'\bpassed:\s*(\d+)',joined); n=re.findall(r'\bcontrols:\s*(\d+)',joined)
             passed=int(m[-1]) if m else None; negative=int(n[-1]) if n else None
-            if passed!=len(cases) or negative!=4 or re.search(r'VCQA_(WRITE|MATCH)_FAIL_',joined):
+            if passed!=len(cases) or negative!=4 or not re.search(r'\[Server\] VCQA_COUNTS_OK',joined) or re.search(r'VCQA_(WRITE|MATCH)_FAIL_',joined):
                 raise RuntimeError("Game verification did not pass every case and negative control")
         except Exception as e:
             failure=str(e)
         finally:
             try: send("stop");p.wait(timeout=30)
             except Exception: p.kill();p.wait()
-            report={"version":"1.21.1","server_sha1":jar["sha1"],"scope":"Actual vanilla server item replace and item predicates; not player /give delivery, client texture, Bedrock or file import","case_count":len(cases),"passed":passed,"negative_control":negative,"status":"PASS" if failure is None else "FAIL","failure":failure,"diagnostic_lines":[s for s in logs if re.search(r'VCQA_|#pass has|#negative has|ERROR|Failed to load',s)][-100:]}
+            report={"version":"1.21.1","server_sha1":jar["sha1"],"scope":"Actual vanilla server item replace and item predicates; not player /give delivery, client texture, Bedrock or file import","case_count":len(cases),"passed":passed,"negative_control":negative,"status":"PASS" if failure is None else "FAIL","failure":failure,"diagnostic_lines":[s for s in logs if re.search(r'VCQA_|#pass|#negative|passed:|controls:|ERROR|Failed to load|data get storage',s)][-100:], "server_log_tail":logs[-60:]}
             args.output.parent.mkdir(parents=True,exist_ok=True);args.output.write_text(json.dumps(report,indent=2)+"\n")
             print(json.dumps(report))
         if failure is not None: raise SystemExit(1)

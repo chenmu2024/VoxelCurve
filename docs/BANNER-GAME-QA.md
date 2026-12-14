@@ -3,3 +3,6 @@ Prepared, NOT executed. No automated workflow or EULA acceptance in this commit.
 
 ## Explicit authorization received 2026-12-14
 User accepted Minecraft EULA and authorized the temporary official server for VoxelCurve banner and shield compatibility validation. One-time branch-only workflow added. Stronger controls check expected shield, incorrect item type, incorrect base color and incorrect pattern dye. Only JSON evidence retained; no game asset or world uploaded. No production change or scheduled run. Actual result remains pending until logs return.
+
+## First actual run 49239719024
+Official Java server downloaded and SHA-1 verified; reached chest readiness and function completion, but no scoreboard values were emitted from within the function. No command compatibility result accepted. Query external console after function, read stored integer results and require exact-count in-game sentinel; use explicit flat world settings. Retry with same 1,440 cases and four controls. Only diagnostic JSON retained.
