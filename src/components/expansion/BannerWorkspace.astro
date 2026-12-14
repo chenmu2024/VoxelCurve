@@ -12,6 +12,7 @@ const {shield=false}=Astro.props;
   <div class="field"><label for="bn-pattern">Pattern</label><select id="bn-pattern" data-pattern>{PATTERNS.map(p=><option value={p}>{p.replaceAll('_',' ')}{templateFor(p)?' · template':''}</option>)}</select></div>
   <div class="field"><label for="bn-dye">Pattern dye</label><select id="bn-dye" data-dye>{DYES.map(d=><option value={d} selected={d==='black'}>{d.replaceAll('_',' ')}</option>)}</select></div>
   <button type="button" class="btn accent" data-add>Add layer</button>
+  <details class="banner-picker" data-pattern-picker><summary>Choose a pattern visually</summary><p class="banner-note">Each tile previews the next layer over your current design using the selected dye. Choose a tile, then Add layer.</p><div class="pattern-options" data-pattern-options aria-label="Pattern previews"></div></details>
   <div class="banner-actions"><button type="button" class="btn" data-undo>Undo</button><button type="button" class="btn" data-redo>Redo</button><button type="button" class="btn" data-mirror>Mirror</button><button type="button" class="btn" data-reset>Reset</button></div>
   <p class="banner-note" data-status role="status" aria-live="polite"></p>
  </section>
@@ -36,6 +37,7 @@ const {shield=false}=Astro.props;
 </div>
 <style>
 .banner-controls,.banner-stats{min-width:0}
+.banner-picker{margin-top:14px}.banner-picker summary{cursor:pointer;font-size:13px;font-weight:650;min-height:44px;display:flex;align-items:center}.pattern-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.pattern-options :global(button){display:grid;justify-items:center;align-content:start;gap:4px;min-width:0;min-height:76px;padding:6px 3px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font-size:10px;line-height:1.25;overflow-wrap:anywhere}.pattern-options :global(button[aria-pressed="true"]){border-color:var(--accent-2);box-shadow:inset 0 0 0 1px var(--accent-2)}.pattern-options :global(canvas){width:30px;height:50px;image-rendering:pixelated}.pattern-options :global(button:disabled){opacity:.5;cursor:not-allowed}
 .banner-note{font-size:12px;color:var(--muted);line-height:1.5}
 .banner-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
 .banner-actions .btn:disabled,[data-add]:disabled{opacity:.45;cursor:not-allowed}

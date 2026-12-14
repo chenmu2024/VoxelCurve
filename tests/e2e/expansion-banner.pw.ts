@@ -35,3 +35,13 @@ test('shared banner is imported once, edits survive reload, malformed share pres
  await page.locator('[data-base]').selectOption('blue');await page.locator('[data-add]').click();await page.reload();await expect(page.locator('[data-base]')).toHaveValue('blue');await expect(page.locator('[data-count]')).toHaveText('2 / 6 layers');expect(new URL(page.url()).hash).toBe('');
  await page.goto('/minecraft-banner-maker#bn1-invalid');await page.reload();await expect(page.locator('[data-base]')).toHaveValue('blue');await expect(page.locator('[data-count]')).toHaveText('2 / 6 layers');await expect(page.locator('[data-status]')).toContainText('previous saved design retained');
 });
+
+test('visual picker previews the actual next layer without changing the saved design',async({page})=>{
+ await page.goto('/minecraft-banner-maker');await page.locator('[data-base]').selectOption('white');await page.locator('[data-pattern-picker] summary').click();await expect(page.locator('[data-pattern-tile]')).toHaveCount(42);
+ const tile=page.locator('[data-pattern-tile="stripe_left"]');const before=await tile.locator('canvas').evaluate((c:HTMLCanvasElement)=>c.toDataURL());await page.locator('[data-dye]').selectOption('red');const after=await tile.locator('canvas').evaluate((c:HTMLCanvasElement)=>c.toDataURL());expect(after).not.toBe(before);
+ await tile.click();await expect(tile).toHaveAttribute('aria-pressed','true');await expect(page.locator('[data-pattern]')).toHaveValue('stripe_left');await expect(page.locator('[data-count]')).toHaveText('0 / 6 layers');await page.locator('[data-add]').click();await expect(page.locator('[data-count]')).toHaveText('1 / 6 layers');await expect(page.locator('[data-recipe]')).toContainText('stripe left · red dye');await page.reload();await expect(page.locator('[data-count]')).toHaveText('1 / 6 layers');
+});
+test('gallery combines material and survival difficulty filters and resets them',async({page})=>{
+ await page.goto('/minecraft-banner-designs');const cards=page.locator('[data-banner-id]'),total=await cards.count();await page.locator('#banner-layer-filter').selectOption('2');await page.locator('#banner-no-template').check();await page.locator('#banner-base-filter').selectOption('red');
+ const visible=await page.locator('[data-banner-id]:visible').evaluateAll(els=>els.map(e=>({base:e.getAttribute('data-banner-base'),layers:Number(e.getAttribute('data-banner-layers')),templates:Number(e.getAttribute('data-banner-templates'))})));expect(visible.length).toBeGreaterThan(0);expect(visible.every(v=>v.base==='red'&&v.layers<=2&&v.templates===0)).toBe(true);await page.locator('[data-banner-clear]').click();await expect(page.locator('[data-banner-id]:visible')).toHaveCount(total);
+});
