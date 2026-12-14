@@ -1,0 +1,41 @@
+name: Banner release one-time production and command data verification
+on:
+  push:
+    branches: [qa/banner-release-20261214]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/release-check.mjs
+      - name: Check actual production HTML and drift
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const drift=JSON.parse(fs.readFileSync('qa-seo/seo-drift.json','utf8'));
+          console.log('SEO drift:',JSON.stringify(drift));
+          if(drift.status!=='COMPARED'||drift.compared_routes!==25||drift.findings.length||drift.unknown.length)throw Error('Unexpected drift');
+          const checks=[
+            ['/minecraft-banner-maker',html=>html.includes('data-pattern-picker')&&html.includes('data-pattern-options')&&html.includes('Java 1.21.2 changes the requirements')],
+            ['/minecraft-banner-designs',html=>html.includes('id="banner-base-filter"')&&html.includes('id="banner-layer-filter"')&&html.includes('id="banner-no-template"')],
+            ['/minecraft-banner-patterns',html=>html.includes('Version differences: Java 1.21.1 and 1.21.2')&&html.includes('Field Masoned')&&html.includes('Bordure Indented')]
+          ];
+          for(const [path,verify] of checks){const r=await fetch('https://voxelcurve.com'+path,{redirect:'manual',signal:AbortSignal.timeout(15000)});const ok=r.status===200&&verify(await r.text());console.log((ok?'PASS':'FAIL')+' deployed content '+path);if(!ok)process.exitCode=1;}
+          JS
+      - name: Validate generated commands against pinned registry and documented syntax
+        run: node --experimental-strip-types scripts/qa-banner-command-once.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: banner-release-live-evidence
+          path: qa-seo/
+          retention-days: 7
+          if-no-files-found: warn
