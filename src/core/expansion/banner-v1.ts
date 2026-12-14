@@ -102,3 +102,16 @@ export function schematic(design:BannerDesignV1,w=24,h=40,shield=false):{pixels:
  }
  return {pixels,unrendered};
 }
+
+/** Editor face geometry only. Original schematic remains the glyph/image fitting
+ * and historical gallery scoring format. No vanilla texture assets used. */
+export function editorFace(design:BannerDesignV1,shield=false){
+ const width=shield?12:20,height=shield?22:40;
+ // Remap the entire original schematic to the face instead of clipping edges.
+ // This is a proportion-corrected schematic, not a sampled game texture.
+ return {width,height,...schematic(design,width,height,false)};
+}
+export function editorFaceRect(width:number,height:number,canvasWidth=300,canvasHeight=500){
+ const scale=Math.max(1,Math.floor(Math.min((canvasWidth-40)/width,(canvasHeight-40)/height)));
+ return {scale,x:Math.floor((canvasWidth-width*scale)/2),y:Math.floor((canvasHeight-height*scale)/2),width:width*scale,height:height*scale};
+}

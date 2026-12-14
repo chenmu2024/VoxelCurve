@@ -1,4 +1,4 @@
-import {DYES,DYE_COLORS,PATTERNS,emptyDesign,validateBanner,recipe,javaCommand,templateFor,mirrorDesign,schematic,type BannerDesignV1,type Dye,type Pattern} from '../../core/expansion/banner-v1';
+import {DYES,DYE_COLORS,PATTERNS,emptyDesign,validateBanner,recipe,javaCommand,templateFor,mirrorDesign,editorFace,editorFaceRect,type BannerDesignV1,type Dye,type Pattern} from '../../core/expansion/banner-v1';
 export function mountBanner(root:HTMLElement){
  const q=<T extends Element>(s:string)=>{const el=root.querySelector<T>(s);if(!el)throw new Error('Missing banner control '+s);return el;};
  const shield=root.dataset.shield==='true',key='vc:exp:v1:'+ (shield?'shield':'banner');
@@ -7,9 +7,9 @@ export function mountBanner(root:HTMLElement){
  let design=emptyDesign(),past:BannerDesignV1[]=[],future:BannerDesignV1[]=[];
  const picker=q<HTMLDetailsElement>('[data-pattern-picker]'),tiles=q<HTMLElement>('[data-pattern-options]');
  const patternTiles=new Map<Pattern,{button:HTMLButtonElement;canvas:HTMLCanvasElement;label:HTMLElement}>();
- for(const p of PATTERNS){const button=document.createElement('button'),preview=document.createElement('canvas'),label=document.createElement('span');button.type='button';button.dataset.patternTile=p;button.setAttribute('aria-label',p.replaceAll('_',' '));button.setAttribute('aria-pressed','false');preview.width=12;preview.height=20;preview.setAttribute('aria-hidden','true');label.textContent=p.replaceAll('_',' ');button.append(preview,label);button.addEventListener('click',()=>{pattern.value=p;updatePickerSelection();});tiles.append(button);patternTiles.set(p,{button,canvas:preview,label});}
+ for(const p of PATTERNS){const button=document.createElement('button'),preview=document.createElement('canvas'),label=document.createElement('span');button.type='button';button.dataset.patternTile=p;button.setAttribute('aria-label',p.replaceAll('_',' '));button.setAttribute('aria-pressed','false');preview.width=shield?12:20;preview.height=shield?22:40;preview.setAttribute('aria-hidden','true');label.textContent=p.replaceAll('_',' ');button.append(preview,label);button.addEventListener('click',()=>{pattern.value=p;updatePickerSelection();});tiles.append(button);patternTiles.set(p,{button,canvas:preview,label});}
  function updatePickerSelection(){for(const [p,t] of patternTiles)t.button.setAttribute('aria-pressed',String(p===pattern.value));}
- function renderPicker(){updatePickerSelection();if(!picker.open)return;const full=design.layers.length>=(design.mode==='survival'?6:16);for(const [p,t] of patternTiles){t.button.disabled=full;const template=templateFor(p,design.edition,design.gameVersion);t.label.textContent=p.replaceAll('_',' ')+(template?' *':'');t.button.title=template??'Standard pattern';const next=full?design:{...design,layers:[...design.layers,{pattern:p,dye:dye.value as Dye}]};const pixels=schematic(next,12,20,shield).pixels,ctx=t.canvas.getContext('2d');if(ctx)for(let i=0;i<pixels.length;i++){ctx.fillStyle=DYE_COLORS[DYES[pixels[i]]];ctx.fillRect(i%12,Math.floor(i/12),1,1);}}}
+ function renderPicker(){updatePickerSelection();if(!picker.open)return;const full=design.layers.length>=(design.mode==='survival'?6:16);for(const [p,t] of patternTiles){t.button.disabled=full;const template=templateFor(p,design.edition,design.gameVersion);t.label.textContent=p.replaceAll('_',' ')+(template?' *':'');t.button.title=template??'Standard pattern';const next=full?design:{...design,layers:[...design.layers,{pattern:p,dye:dye.value as Dye}]};const {pixels,width}=editorFace(next,shield),ctx=t.canvas.getContext('2d');if(ctx)for(let i=0;i<pixels.length;i++){ctx.fillStyle=DYE_COLORS[DYES[pixels[i]]];ctx.fillRect(i%width,Math.floor(i/width),1,1);}}}
  picker.addEventListener('toggle',renderPicker);pattern.addEventListener('change',updatePickerSelection);dye.addEventListener('change',renderPicker);
  const snapshot=(d:BannerDesignV1)=>validateBanner(d);
  function save(){try{localStorage.setItem(key,JSON.stringify(design));return true;}catch{return false;}}
@@ -23,12 +23,14 @@ export function mountBanner(root:HTMLElement){
   edition.value=design.edition;for(const opt of Array.from(version.options)){opt.disabled=design.edition==='java'?opt.value==='1.21.0':opt.value!=='1.21.0';opt.hidden=opt.disabled;}version.value=design.gameVersion;version.disabled=design.edition==='bedrock';q<HTMLElement>('[data-command-title]').textContent=design.edition==='java'?'Java command · '+design.gameVersion:'Bedrock · loom recipe only';q<HTMLElement>('[data-version-evidence]').textContent=design.edition==='java'?'Java '+design.gameVersion+' item parameters verified on a vanilla server (1,440 test cases). Commands require permission.':'Bedrock 1.21.0 recipe reference only; actual Bedrock game verification not performed.';mode.value=design.mode;mode.disabled=design.edition==='bedrock';base.value=design.base;for(const opt of Array.from(pattern.options)){const p=opt.value as Pattern;opt.textContent=p.replaceAll('_',' ')+(templateFor(p,design.edition,design.gameVersion)?' · template':'');}q<HTMLElement>('[data-count]').textContent=design.layers.length+' / '+(design.mode==='survival'?6:16)+' layers';
   q<HTMLButtonElement>('[data-add]').disabled=design.layers.length>=(design.mode==='survival'?6:16);
   q<HTMLButtonElement>('[data-undo]').disabled=!past.length;q<HTMLButtonElement>('[data-redo]').disabled=!future.length;
-  const {pixels,unrendered}=schematic(design,24,40,shield),ctx=canvas.getContext('2d');
-  if(ctx){ctx.clearRect(0,0,300,500);ctx.fillStyle='#d4d4d4';ctx.fillRect(5,5,290,490);
-   for(let y=0;y<40;y++)for(let x=0;x<24;x++){ctx.fillStyle=DYE_COLORS[DYES[pixels[x+y*24]]];ctx.fillRect(18+x*11,10+y*12,11,12);}
-   if(shield){ctx.lineWidth=12;ctx.strokeStyle='#70563e';ctx.strokeRect(12,6,276,488);}
+  const {pixels,unrendered,width,height}=editorFace(design,shield),ctx=canvas.getContext('2d');
+  const rect=editorFaceRect(width,height,canvas.width,canvas.height);
+  if(ctx){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#d4d4d4';ctx.fillRect(5,5,canvas.width-10,canvas.height-10);
+   if(shield){ctx.fillStyle='#70563e';ctx.fillRect(rect.x-7,rect.y-7,rect.width+14,rect.height+14);}
+   for(let y=0;y<height;y++)for(let x=0;x<width;x++){ctx.fillStyle=DYE_COLORS[DYES[pixels[x+y*width]]];ctx.fillRect(rect.x+x*rect.scale,rect.y+y*rect.scale,rect.scale,rect.scale);}
   }
-  q<HTMLElement>('[data-preview-note]').textContent='Original schematic, not exact game texture.'+(unrendered.length?' Preview omits: '+unrendered.join(', ')+'. Recipe and command include these layers.':'')+(shield?' Shield crop is approximate.':'')+' Gradient and emblem masks are simplified original approximations.';
+  canvas.dataset.faceSize=width+'x'+height;canvas.dataset.faceRect=[rect.x,rect.y,rect.scale].join(',');
+  q<HTMLElement>('[data-preview-note]').textContent=(shield?'12 × 22 shield face':'20 × 40 banner face')+' · Original schematic, not exact game texture.'+(unrendered.length?' Preview omits: '+unrendered.join(', ')+'. Recipe and command include these layers.':'')+' Pattern masks are simplified original approximations; actual game texture details can differ.';
   const list=q<HTMLElement>('[data-layers]');list.replaceChildren();
   design.layers.forEach((l,i)=>{const box=document.createElement('div');box.className='bn-layer';const title=document.createElement('strong');title.textContent='Layer '+(i+1);const row=document.createElement('div');row.className='bn-row';
    const move=(delta:number)=>{const layers=[...design.layers];[layers[i],layers[i+delta]]=[layers[i+delta],layers[i]];apply({...design,layers});};
@@ -61,7 +63,7 @@ export function mountBanner(root:HTMLElement){
  on('[data-copy]',()=>{if(design.edition==='java')void copy(javaCommand(design,shield));});
  on('[data-share]',()=>void copy(location.origin+location.pathname+'#bn1-'+encodeURIComponent(JSON.stringify(design))));
  on('[data-json]',()=>download(new Blob([JSON.stringify(design,null,2)],{type:'application/json'}),'voxelcurve-banner.json'));
- on('[data-png]',()=>{if(schematic(design).unrendered.length){status.textContent='Remove unrendered patterns before exporting the schematic PNG.';return;}canvas.toBlob(b=>{if(b)download(b,'voxelcurve-'+(shield?'shield':'banner')+'.png');},'image/png');});
+ on('[data-png]',()=>{if(editorFace(design,shield).unrendered.length){status.textContent='Remove unrendered patterns before exporting the schematic PNG.';return;}canvas.toBlob(b=>{if(b)download(b,'voxelcurve-'+(shield?'shield':'banner')+'.png');},'image/png');});
  q<HTMLInputElement>('[data-import]').addEventListener('change',async e=>{const input=e.currentTarget as HTMLInputElement,file=input.files?.[0];try{if(file){if(file.size>65536)throw new Error('Design JSON exceeds 64 KB');apply(validateBanner(JSON.parse(await file.text())));}}catch(err){status.textContent=err instanceof Error?err.message:'Import failed';}finally{input.value='';}});
  render();
 }
