@@ -20,11 +20,11 @@ test('category selection, escape, outside click and direct tool navigation',asyn
  const geometry=nav.locator('[data-nav-category="Geometry"]'),banners=nav.locator('[data-nav-category="Banners & Shields"]');
  await geometry.locator('summary').click();await expect(geometry).toHaveAttribute('data-active','true');
  await banners.locator('summary').click();await expect(geometry).not.toHaveAttribute('open','');await expect(banners).toHaveAttribute('open','');
- await banners.locator('summary').press('Escape');await expect(banners).not.toHaveAttribute('open','');
+ await banners.locator('summary').press('Escape');await expect(banners).not.toHaveAttribute('open','');await expect(banners.locator('summary')).toBeFocused();
  await banners.locator('summary').click();await banners.getByRole('link',{name:'Shield Maker',exact:true}).click();
  await expect(page).toHaveURL(/\/minecraft-shield-maker$/);
  if(mobile)await page.locator('[data-mobile-menu] > summary').click();
  await expect(banners).toHaveAttribute('data-active','true');await banners.locator('summary').click();await expect(banners.getByRole('link',{name:'Shield Maker',exact:true})).toHaveAttribute('aria-current','page');
- await page.locator('.brand').focus();await page.locator('.brand').press('Tab');
- await page.locator('body').click({position:{x:5,y:150}});if(mobile)await expect(page.locator('[data-mobile-menu]')).not.toHaveAttribute('open','');else await expect(banners).not.toHaveAttribute('open','');
+ // Click the left viewport edge outside the right-aligned mobile menu and the sticky header.
+ await page.mouse.click(2,150);if(mobile)await expect(page.locator('[data-mobile-menu]')).not.toHaveAttribute('open','');else await expect(banners).not.toHaveAttribute('open','');
 });
