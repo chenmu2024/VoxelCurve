@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {breadcrumbSchema,softwareSchema} from '../lib/schema';
+const name='Minecraft Image to Banner',title=name+' – Local Loom Pattern Fitting | VoxelCurve',description='Approximate a local image using up to six legal Java 1.21.1 loom patterns, compare the result and edit the recipe.',canonical='https://voxelcurve.com/minecraft-image-to-banner';
+const schemas=[breadcrumbSchema([{name:'VoxelCurve',url:'https://voxelcurve.com/'},{name,url:canonical}]),softwareSchema({name:'VoxelCurve '+name,url:canonical,description,featureList:['Local image fitting','Six-layer limit','Image comparison','Editable recipe']})];
+---
+<BaseLayout {title} {description} {canonical} {schemas} noindex={true}>
+<section class="product-stage"><div class="hero container"><span class="eyebrow">Banners &amp; shields · Local image fitting</span><h1>{name}</h1><p>{description}</p></div>
+<div class="container tool-shell fit-shell" data-fit>
+<section class="panel controls"><p class="panel-title">Source image</p><div class="field"><label for="fit-file">PNG, JPEG or WebP · max 5 MB</label><input id="fit-file" type="file" accept="image/png,image/jpeg,image/webp"/></div><div class="field"><label for="fit-layers">Maximum pattern layers</label><input id="fit-layers" type="number" min="1" max="6" value="6"/></div><div class="field"><label for="fit-scale">Image placement</label><select id="fit-scale"><option value="contain">Fit entire image</option><option value="cover">Crop to banner</option></select></div><button class="btn accent" data-fit-run type="button">Fit banner</button> <button class="btn" data-fit-cancel type="button" disabled>Cancel</button><p data-fit-status role="status" aria-live="polite">Choose a local image.</p><p>Images stay in your browser. Transparent areas are composited on white.</p></section>
+<section class="panel canvas-panel fit-preview"><div class="canvas-toolbar"><strong>IMAGE COMPARISON</strong><span>12 × 20 sample</span></div><div class="fit-canvases"><figure><canvas data-fit-source width="12" height="20" aria-label="Source image sample"></canvas><figcaption>Sampled source</figcaption></figure><figure><canvas data-fit-output width="12" height="20" aria-label="Fitted banner schematic"></canvas><figcaption>Fitted schematic</figcaption></figure></div></section>
+<aside class="panel stats"><p class="panel-title">Fitting result</p><strong data-fit-score>—</strong><p>RGB similarity, not a measure of in-game accuracy.</p><div class="nav-separator"></div><p class="panel-title">Survival recipe</p><div data-fit-recipe></div><a class="btn" data-fit-edit hidden>Open in banner maker</a><p>Search uses 30 original schematic masks, not all game patterns. The output may differ substantially from the source.</p></aside>
+</div></section>
+<section class="section"><div class="container prose"><h2>How image fitting works</h2><p>Resize the image to a 12 by 20 sample. A bounded beam search tests base dyes and successive legal patterns, minimizing normalized RGB squared error with a small penalty for additional layers. The result contains a base and at most six patterns, not arbitrary pixels.</p><h2>What images work best?</h2><p>Try simple two-color emblems, stripes, crosses and geometric shapes. Photographs or detailed logos are unlikely to match. Transparent pixels use a white background. No image is uploaded to a server.</p></div></section>
+</BaseLayout>
+<style>
+.fit-shell .controls p,.fit-shell .stats p{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.fit-canvases{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;align-items:center;padding:16px;background:var(--surface-2)}
+.fit-canvases figure{margin:0;text-align:center;min-width:0}
+.fit-canvases canvas{display:block;width:100%;max-width:180px;height:auto;image-rendering:pixelated;border:1px solid var(--line);background:white;margin:auto}
+.fit-canvases figcaption{font-size:12px;color:var(--muted);margin-top:8px}
+[data-fit-score]{font-size:30px}
+[data-fit-edit]:not([hidden]){display:inline-block}
+@media(max-width:1050px){.fit-shell{grid-template-columns:230px minmax(0,1fr)}.fit-shell .stats{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:720px){.fit-shell{display:flex;flex-direction:column}.fit-preview{min-height:0}.fit-shell .controls{border-right:0}.fit-canvases{gap:8px;padding:12px}}
+</style>
+<script>
+import {mountImageFit} from '../lib/expansion/image-fit-ui';
+document.querySelectorAll<HTMLElement>('[data-fit]').forEach(mountImageFit);
+</script>
