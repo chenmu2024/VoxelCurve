@@ -1,4 +1,5 @@
 ---
+import release from '../../../V11_RELEASE.json';
 import {BLOCKS} from '../../data/expansion/blocks-v1';
 import {generateShape,type Shape} from '../../core/expansion/geometry-v1';
 interface Props { shape:'sphere'|'arch'|'cone' }
@@ -37,7 +38,7 @@ const sampleShapes:Shape[]=shape==='sphere'?['sphere','ellipsoid']:[shape];
   <div class="nav-separator"></div>
   <p class="panel-title">Row guide · selected layer</p>
   <pre class="exp-rows" data-exp-rows tabindex="0" aria-label="Exact row segments">Generate to inspect rows.</pre>
-  <div class="field"><label for="exp-export-material">Structure material</label><select id="exp-export-material">{BLOCKS.map(b=><option value={b.id} selected={b.id==='minecraft:stone'}>{b.name}</option>)}</select></div><div class="exp-actions"><button type="button" class="btn" data-structure-format="litematic">Litematic V7 (test)</button><button type="button" class="btn" data-structure-format="schem">Schematic V3 (test)</button><button type="button" class="btn" data-structure-cancel disabled>Cancel export</button></div><p class="exp-help">Experimental Java 1.21.1 files; actual game import not yet verified.</p><div class="exp-actions"><button class="btn" type="button" data-exp-text disabled>Download TXT</button><button class="btn" type="button" data-exp-png disabled>Download PNG</button></div>
+  <div class="field"><label for="exp-export-material">Structure material</label><select id="exp-export-material">{BLOCKS.map(b=><option value={b.id} selected={b.id==='minecraft:stone'}>{b.name}</option>)}</select></div>{!release.enabled?<><div class="exp-actions"><button type="button" class="btn" data-structure-format="litematic">Litematic V7 (test)</button><button type="button" class="btn" data-structure-format="schem">Schematic V3 (test)</button><button type="button" class="btn" data-structure-cancel disabled>Cancel export</button></div><p class="exp-help">QA-only Java 1.21.1 files; actual game import not yet verified.</p></>:<p class="exp-help">Use PNG and TXT plans or transfer the blueprint into Build Planner. New game structure formats are not part of the verified release.</p>}<div class="exp-actions"><button class="btn" type="button" data-exp-text disabled>Download TXT</button><button class="btn" type="button" data-exp-png disabled>Download PNG</button></div>
   <p class="exp-help">TXT includes every layer. PNG exports the current view. Stack count assumes a stackable 64-block material.</p>
  </aside>
  <noscript><p>JavaScript is required for interactive blueprints. The default example contains {example.blockCount} blocks.</p></noscript>

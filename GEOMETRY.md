@@ -351,3 +351,7 @@ For every shape:
 9. geometry output is deterministic.
 
 If a future implementation violates one of these invariants, it is not compatible with the current VoxelCurve geometry version.
+
+
+## Independent V11 Geometry Engine V1
+Geometry V4 and existing fixtures remain unchanged. src/core/expansion/geometry-v1.ts is separate: ellipsoid center predicate, repeated six-neighbor erosion for closed shells, 13 component shapes, 128 dimension limit for generated shapes, two million cells and one million occupied blocks. Build Planner normalizes occupied bounds and stores exact grid progress. New structure file exporters are QA-only until actual game import; legacy single-material V6 exporter unaffected. PNG/TXT/JSON use the corresponding local geometry result.

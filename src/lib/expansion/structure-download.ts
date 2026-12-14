@@ -2,6 +2,7 @@ import type {BuildGrid} from '../../core/expansion/build-grid-v1';
 import type {StructureFormat} from './structure-export-v1';
 export function mountStructureDownload(root:HTMLElement,getGrid:()=>BuildGrid|undefined,status:HTMLElement){
  const buttons=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-structure-format]')),cancel=root.querySelector<HTMLButtonElement>('[data-structure-cancel]')!;
+ if(!buttons.length||!cancel)return;
  let worker:Worker|undefined,timer:ReturnType<typeof setTimeout>|undefined;
  function stop(){worker?.terminate();worker=undefined;clearTimeout(timer);buttons.forEach(b=>b.disabled=false);cancel.disabled=true;}
  buttons.forEach(b=>b.addEventListener('click',()=>{

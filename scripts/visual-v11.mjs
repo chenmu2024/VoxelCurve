@@ -29,6 +29,7 @@ try{
   }
   await context.close();
  }
+ if(!release.enabled){
  // Reproducible mixed-material fixture for manual in-game import.
  const fixture={schemaVersion:1,overlap:'reject',components:[
   {id:'base',shape:{shape:'foundation',width:4,height:1,depth:3,filled:true,thickness:1},material:'minecraft:stone_bricks',x:0,y:0,z:0,rotation:0},
@@ -47,6 +48,7 @@ try{
   console.log('Manual game import fixture generated: 26 blocks, both formats.');
  }catch(e){fs.writeFileSync(fixtureDir+'/error.txt',String(e));console.warn('Game import fixture failed: '+String(e));}
  await context.close();
+ }else console.log('Public candidate: unverified game-format downloads intentionally unavailable; prior QA fixture retained in run 49202689004.');
 }finally{await browser?.close();server.kill();fs.writeFileSync(out+'/report.json',JSON.stringify({releaseEnabled:release.enabled,samples:report},null,2));}
 const problems=report.filter(x=>x.error||x.status!==200||x.overflow>2||x.errors?.length);
 console.log('Visual evidence: '+report.length+' samples; '+problems.length+' observed issues (advisory).');
