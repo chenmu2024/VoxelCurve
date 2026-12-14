@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GeometryWorkspace from '../components/expansion/GeometryWorkspace.astro';
+import {breadcrumbSchema,softwareSchema} from '../lib/schema';
+const name="Minecraft Cone Generator",title=name+' – Block Blueprint | VoxelCurve';
+const description="Generate a tapered cone blueprint with adjustable base dimensions and height, layer counts and a local build plan.",canonical='https://voxelcurve.com/minecraft-cone-generator';
+const schemas=[breadcrumbSchema([{name:'VoxelCurve',url:'https://voxelcurve.com/'},{name,url:canonical}]),softwareSchema({name:'VoxelCurve '+name,url:canonical,description,featureList:['Layer blueprint','Block counts','Row instructions','PNG and TXT export']})];
+---
+<BaseLayout {title} {description} {canonical} {schemas} noindex={true}>
+<section class="product-stage">
+ <div class="hero container"><span class="eyebrow">Precision voxel workspace · Geometry V1</span><h1>{name}</h1><p>{description}</p></div>
+ <GeometryWorkspace shape="cone" />
+</section>
+<section class="section"><div class="container prose"><h2>How the blueprint is calculated</h2><p>The cone tapers from an elliptical base to a centered apex. Hollow mode removes six-neighbour interior cells while keeping the base and outer boundary. Each layer uses the same voxel grid for its preview and row instructions.</p><h2>Build from the row guide</h2><p>Start at layer zero and place each row from its start column to its end column, inclusive. Advance through the layers and check the total material count. This tool computes plans locally and does not edit your game world.</p><h2>Related geometry tools</h2><p><a class="text-link" href="/">Circle Generator</a> · <a class="text-link" href="/minecraft-dome-generator">Dome Generator</a> · <a class="text-link" href="/minecraft-oval-generator">Oval Generator</a></p></div></section>
+</BaseLayout>

@@ -60,7 +60,7 @@ for (const file of htmlFiles) {
   if (/TODO|COMING SOON|Lorem ipsum|localhost:/i.test(html)) {
     errors.push(`Placeholder/development text found in ${rel}`);
   }
-  if (/data-world-toggle|data-wake-toggle|data-svg|manifest\.webmanifest|minecraft-sphere-generator/i.test(html)) {
+  if (/data-world-toggle|data-wake-toggle|data-svg|manifest\.webmanifest/i.test(html)) {
     errors.push(`Out-of-scope feature found in ${rel}`);
   }
   const schemas=[];
