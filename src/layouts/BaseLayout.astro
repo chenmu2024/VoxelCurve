@@ -31,7 +31,7 @@ const baseSchemas = [
     '@id':'https://voxelcurve.com/#website',
     name:'VoxelCurve',
     url:'https://voxelcurve.com/',
-    description:'Guided block-by-block geometry tools for Minecraft builders.',
+    description:'Free browser-based Minecraft building tools for geometry blueprints, banner and shield designs, block palettes and build planning.',
     inLanguage:'en',
     publisher:{'@id':'https://voxelcurve.com/#organization'}
   },
@@ -79,12 +79,12 @@ const baseSchemas = [
   <meta property="og:image" content={image} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="VoxelCurve — guided Minecraft building geometry tools" />
+  <meta property="og:image:alt" content="VoxelCurve — Minecraft building tools" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={image} />
-  <meta name="twitter:image:alt" content="VoxelCurve — guided Minecraft building geometry tools" />
+  <meta name="twitter:image:alt" content="VoxelCurve — Minecraft building tools" />
   {[...baseSchemas, ...schemas].map(schema => <script type="application/ld+json" set:html={JSON.stringify(schema)} />)}
 </head>
 <body>
