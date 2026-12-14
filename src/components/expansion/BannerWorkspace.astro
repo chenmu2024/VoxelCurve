@@ -6,7 +6,7 @@ const {shield=false}=Astro.props;
 <div class="container tool-shell banner-workspace" data-banner-workspace data-shield={String(shield)}>
  <section class="panel controls banner-controls">
   <p class="panel-title">Design settings</p>
-  <p class="banner-note">Java Edition 1.21.1 · schematic preview</p>
+  <p class="banner-note">Version-specific loom rules · schematic preview</p><div class="field"><label for="bn-edition">Game edition</label><select id="bn-edition" data-edition><option value="java">Java 1.21.1</option><option value="bedrock">Bedrock 1.21.0</option></select></div>
   <div class="field"><label for="bn-mode">Mode</label><select id="bn-mode" data-mode><option value="survival">Survival · max 6</option><option value="command">Command · max 16</option></select></div>
   <div class="field"><label for="bn-base">Base dye</label><select id="bn-base" data-base>{DYES.map(d=><option value={d}>{d.replaceAll('_',' ')}</option>)}</select></div>
   <div class="field"><label for="bn-pattern">Pattern</label><select id="bn-pattern" data-pattern>{PATTERNS.map(p=><option value={p}>{p.replaceAll('_',' ')}{templateFor(p)?' · template':''}</option>)}</select></div>

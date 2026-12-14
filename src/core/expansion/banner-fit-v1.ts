@@ -1,8 +1,8 @@
-import {DYES,DYE_COLORS,PREVIEW_PATTERNS,emptyDesign,mask,schematic,type Dye,type Layer,type BannerDesignV1} from './banner-v1';
+import {DYES,DYE_COLORS,FIT_PATTERNS,emptyDesign,mask,schematic,type Dye,type Layer,type BannerDesignV1} from './banner-v1';
 export const FIT_WIDTH=12,FIT_HEIGHT=20;
 const N=FIT_WIDTH*FIT_HEIGHT;
 const rgb=DYES.map(d=>{const h=DYE_COLORS[d];return [1,3,5].map(i=>parseInt(h.slice(i,i+2),16));});
-const masks=PREVIEW_PATTERNS.map(pattern=>({pattern,indices:Array.from({length:N},(_,i)=>i).filter(i=>mask(pattern,(i%FIT_WIDTH+.5)/FIT_WIDTH,(Math.floor(i/FIT_WIDTH)+.5)/FIT_HEIGHT))}));
+const masks=FIT_PATTERNS.map(pattern=>({pattern,indices:Array.from({length:N},(_,i)=>i).filter(i=>mask(pattern,(i%FIT_WIDTH+.5)/FIT_WIDTH,(Math.floor(i/FIT_WIDTH)+.5)/FIT_HEIGHT))}));
 type State={base:Dye;layers:Layer[];pixels:Uint8Array;error:number;score:number};
 export type FitResult={design:BannerDesignV1;error:number;similarity:number};
 export function fitBanner(target:Uint8ClampedArray,options:{maxLayers?:number;beam?:number;colors?:readonly Dye[];penalty?:number}={}):FitResult{
