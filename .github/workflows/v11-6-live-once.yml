@@ -1,0 +1,38 @@
+name: V11.6 one-time live release verification
+on:
+  push:
+    branches: [qa/v11-6-live]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/release-check.mjs
+      - name: Verify deployed local texture controls
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const d=JSON.parse(fs.readFileSync('qa-seo/seo-drift.json','utf8'));
+          console.log('SEO drift:',JSON.stringify(d));
+          if(d.status!=='COMPARED'||d.compared_routes!==25||d.findings.length||d.unknown.length)throw Error('Unexpected SEO drift');
+          for(const path of ['/minecraft-banner-maker','/minecraft-shield-maker']){
+            const r=await fetch('https://voxelcurve.com'+path,{redirect:'manual',signal:AbortSignal.timeout(15000)});
+            const html=await r.text(),csp=r.headers.get('content-security-policy')||'';
+            const ok=r.status===200&&html.includes('data-local-textures')&&html.includes('data-texture-clear')&&html.includes('Optional local Java texture preview')&&html.includes('no ZIP or JAR')&&html.includes('data-version-evidence')&&/img-src[^;]*blob:/.test(csp);
+            console.log((ok?'PASS':'FAIL')+' V11.6 deployed '+path);if(!ok)process.exitCode=1;
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v11-6-live-evidence
+          path: qa-seo/
+          retention-days: 7
