@@ -19,3 +19,6 @@ it('new schematic mirror rules are exact for stripe, gradient and diagonal masks
   for(const [w,h] of [[24,40],[12,20],[25,41]]){const src=schematic(d,w,h).pixels,dst=schematic(mirrorDesign(d),w,h).pixels;for(let y=0;y<h;y++)for(let x=0;x<w;x++)expect(dst[y*w+x],pattern+' '+x+','+y).toBe(src[y*w+w-1-x]);}
  }
 });
+
+import {FLAG_PRESETS} from '../src/data/expansion/banner-flags-v1';
+it('national tricolors match all schematic pixels in declared stripe order',()=>{expect(FLAG_PRESETS).toHaveLength(8);for(const p of FLAG_PRESETS){expect(recipe(p.design)?.steps).toHaveLength(2);const {pixels}=schematic(p.design,30,60);for(let y=0;y<60;y++)for(let x=0;x<30;x++){const band=p.axis==='horizontal'?Math.floor(y/20):Math.floor(x/10);expect(pixels[x+y*30],p.id).toBe(DYES.indexOf(p.bands[band]));}expect(presets.some(v=>v.id===p.id)).toBe(true);}});

@@ -1,5 +1,6 @@
+import {FLAG_PRESETS} from './banner-flags-v1';
 import {emptyDesign,schematic,validateBanner,type BannerDesignV1,type Dye,type Layer,type Pattern} from '../../core/expansion/banner-v1';
-export type Preset={id:string;name:string;theme:string;design:BannerDesignV1};
+export type Preset={id:string;name:string;theme:string;design:BannerDesignV1;note?:string};
 const motifs:{name:string;layers:Layer[]}[]=[
  {name:'Gatehouse',layers:[{pattern:'border',dye:'black'},{pattern:'stripe_center',dye:'light_gray'}]},
  {name:'Sun crest',layers:[{pattern:'circle',dye:'yellow'},{pattern:'border',dye:'black'}]},
@@ -134,5 +135,6 @@ for(const [name,theme,base,raw] of originals){
  const key=motifSignature(design);if(occupied.has(key))continue;occupied.add(key);
  uniqueOriginals.push({id:name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),name,theme,design});
 }
-export const presets=[...uniqueOriginals,...legacyPresets];
-export const uniqueMotifCount=new Set(presets.map(p=>motifSignature(p.design))).size;
+export const presets:Preset[]=[...uniqueOriginals,...legacyPresets,...FLAG_PRESETS];
+// National flag color arrangements have distinct semantics but do not count as new original motifs.
+export const uniqueMotifCount=new Set([...uniqueOriginals,...legacyPresets].map(p=>motifSignature(p.design))).size;
