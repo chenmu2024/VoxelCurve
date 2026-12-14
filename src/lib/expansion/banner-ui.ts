@@ -1,0 +1,57 @@
+import {DYES,DYE_COLORS,PATTERNS,emptyDesign,validateBanner,recipe,javaCommand,mirrorDesign,schematic,type BannerDesignV1,type Dye,type Pattern} from '../../core/expansion/banner-v1';
+export function mountBanner(root:HTMLElement){
+ const q=<T extends Element>(s:string)=>{const el=root.querySelector<T>(s);if(!el)throw new Error('Missing banner control '+s);return el;};
+ const shield=root.dataset.shield==='true',key='vc:exp:v1:'+ (shield?'shield':'banner');
+ const mode=q<HTMLSelectElement>('[data-mode]'),base=q<HTMLSelectElement>('[data-base]'),pattern=q<HTMLSelectElement>('[data-pattern]'),dye=q<HTMLSelectElement>('[data-dye]'),status=q<HTMLElement>('[data-status]'),canvas=q<HTMLCanvasElement>('[data-preview]');
+ let design=emptyDesign(),past:BannerDesignV1[]=[],future:BannerDesignV1[]=[];
+ const snapshot=(d:BannerDesignV1)=>validateBanner(d);
+ try{const f=location.hash.startsWith('#bn1-')?decodeURIComponent(location.hash.slice(5)):localStorage.getItem(key);if(f)design=validateBanner(JSON.parse(f));}catch{status.textContent='Invalid or unavailable saved design; blank design opened.';}
+ function save(){try{localStorage.setItem(key,JSON.stringify(design));}catch{/* local storage optional */}}
+ function apply(next:BannerDesignV1){try{const valid=snapshot(next);past.push(snapshot(design));if(past.length>100)past.shift();future=[];design=valid;save();render();status.textContent='Design updated.';}catch(e){status.textContent=e instanceof Error?e.message:'Invalid design';render();}}
+ function changeLayer(i:number,change:Partial<BannerDesignV1['layers'][number]>){apply({...design,layers:design.layers.map((l,j)=>i===j?{...l,...change}:l)});}
+ function select(values:readonly string[],current:string,label:string,onChange:(s:string)=>void){const el=document.createElement('select');el.setAttribute('aria-label',label);for(const v of values){const o=document.createElement('option');o.value=v;o.textContent=v.replaceAll('_',' ');el.append(o);}el.value=current;el.addEventListener('change',()=>onChange(el.value));return el;}
+ function button(label:string,enabled:boolean,fn:()=>void){const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=label;b.disabled=!enabled;b.addEventListener('click',fn);return b;}
+ function render(){
+  mode.value=design.mode;base.value=design.base;q<HTMLElement>('[data-count]').textContent=design.layers.length+' / '+(design.mode==='survival'?6:16)+' layers';
+  q<HTMLButtonElement>('[data-add]').disabled=design.layers.length>=(design.mode==='survival'?6:16);
+  q<HTMLButtonElement>('[data-undo]').disabled=!past.length;q<HTMLButtonElement>('[data-redo]').disabled=!future.length;
+  const {pixels,unrendered}=schematic(design,24,40,shield),ctx=canvas.getContext('2d');
+  if(ctx){ctx.clearRect(0,0,300,500);ctx.fillStyle='#d4d4d4';ctx.fillRect(5,5,290,490);
+   for(let y=0;y<40;y++)for(let x=0;x<24;x++){ctx.fillStyle=DYE_COLORS[DYES[pixels[x+y*24]]];ctx.fillRect(18+x*11,10+y*12,11,12);}
+   if(shield){ctx.lineWidth=12;ctx.strokeStyle='#70563e';ctx.strokeRect(12,6,276,488);}
+  }
+  q<HTMLElement>('[data-preview-note]').textContent='Original schematic, not exact game texture.'+(unrendered.length?' Preview omits: '+unrendered.join(', ')+'. Recipe and command include these layers.':'')+(shield?' Shield crop is approximate.':'');
+  const list=q<HTMLElement>('[data-layers]');list.replaceChildren();
+  design.layers.forEach((l,i)=>{const box=document.createElement('div');box.className='bn-layer';const title=document.createElement('strong');title.textContent='Layer '+(i+1);const row=document.createElement('div');row.className='bn-row';
+   const move=(delta:number)=>{const layers=[...design.layers];[layers[i],layers[i+delta]]=[layers[i+delta],layers[i]];apply({...design,layers});};
+   row.append(button('↑',i>0,()=>move(-1)),button('↓',i<design.layers.length-1,()=>move(1)),button('Remove',true,()=>apply({...design,layers:design.layers.filter((_,j)=>j!==i)})));
+   box.append(title,select(PATTERNS,l.pattern,'Pattern layer '+(i+1),v=>changeLayer(i,{pattern:v as Pattern})),select(DYES,l.dye,'Dye layer '+(i+1),v=>changeLayer(i,{dye:v as Dye})),row);list.append(box);
+  });
+  if(!design.layers.length)list.textContent='No pattern layers yet.';
+  const rec=recipe(design,shield),out=q<HTMLElement>('[data-recipe]');out.replaceChildren();
+  const line=(s:string)=>{const p=document.createElement('p');p.className='bn-recipe';p.textContent=s;out.append(p);};
+  if(!rec)line('Command-only design: more than six layers cannot be created in a survival loom.');
+  else{line('Craft base: 6 '+design.base.replaceAll('_',' ')+' wool + 1 stick.');for(const s of rec.steps)line(s.index+'. '+s.pattern.replaceAll('_',' ')+' · '+s.dye.replaceAll('_',' ')+' dye'+(s.template?' · '+s.template.replace('minecraft:',''):''));
+   if(rec.templates.length)line('Reusable templates: '+rec.templates.join(', '));
+   line('Materials: '+Object.entries(rec.items).map(([k,v])=>v+' × '+k.replaceAll('_',' ')).join('; '));
+   if(shield)line('Combine the finished banner with one undecorated shield in a crafting grid.');
+  }
+  q<HTMLTextAreaElement>('[data-command]').value=javaCommand(design,shield);
+ }
+ const on=(s:string,fn:()=>void)=>q<HTMLButtonElement>(s).addEventListener('click',fn);
+ mode.addEventListener('change',()=>apply({...design,mode:mode.value as BannerDesignV1['mode']}));
+ base.addEventListener('change',()=>apply({...design,base:base.value as Dye}));
+ on('[data-add]',()=>apply({...design,layers:[...design.layers,{pattern:pattern.value as Pattern,dye:dye.value as Dye}]}));
+ on('[data-undo]',()=>{const previous=past.pop();if(previous){future.push(snapshot(design));design=previous;save();render();}});
+ on('[data-redo]',()=>{const next=future.pop();if(next){past.push(snapshot(design));design=next;save();render();}});
+ on('[data-reset]',()=>{if(confirm('Reset the current design?'))apply(emptyDesign());});
+ on('[data-mirror]',()=>{try{apply(mirrorDesign(design));}catch(e){status.textContent=e instanceof Error?e.message:'Cannot mirror this design';}});
+ function download(blob:Blob,name:string){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+ async function copy(s:string){try{await navigator.clipboard.writeText(s);status.textContent='Copied.';}catch{status.textContent='Clipboard unavailable. Select and copy the command manually.';}}
+ on('[data-copy]',()=>void copy(javaCommand(design,shield)));
+ on('[data-share]',()=>void copy(location.origin+location.pathname+'#bn1-'+encodeURIComponent(JSON.stringify(design))));
+ on('[data-json]',()=>download(new Blob([JSON.stringify(design,null,2)],{type:'application/json'}),'voxelcurve-banner.json'));
+ on('[data-png]',()=>{if(schematic(design).unrendered.length){status.textContent='Remove unrendered patterns before exporting the schematic PNG.';return;}canvas.toBlob(b=>{if(b)download(b,'voxelcurve-'+(shield?'shield':'banner')+'.png');},'image/png');});
+ q<HTMLInputElement>('[data-import]').addEventListener('change',async e=>{const input=e.currentTarget as HTMLInputElement,file=input.files?.[0];try{if(file){if(file.size>65536)throw new Error('Design JSON exceeds 64 KB');apply(validateBanner(JSON.parse(await file.text())));}}catch(err){status.textContent=err instanceof Error?err.message:'Import failed';}finally{input.value='';}});
+ render();
+}
