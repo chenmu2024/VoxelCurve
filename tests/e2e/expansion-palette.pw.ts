@@ -22,5 +22,5 @@ test('material palette library filters and preserves named block IDs',async({pag
 test('legacy color transfer is consumed and invalid transfer preserves saved palette',async({page})=>{
  await page.goto('/minecraft-block-palette-generator#pal1-'+encodeURIComponent(JSON.stringify(['#ffffff','#111111'])));
  await expect(page.locator('.pal-block')).toHaveCount(2);await page.locator('[data-pal-add]').click();await expect(page.locator('.pal-block')).toHaveCount(3);await page.getByRole('checkbox',{name:'Lock material 1'}).check();await page.reload();await expect(page.locator('.pal-block')).toHaveCount(3);await expect(page.getByRole('checkbox',{name:'Lock material 1'})).toBeChecked();
- await page.goto('/minecraft-block-palette-generator#palblocks1-broken');await expect(page.locator('.pal-block')).toHaveCount(3);await expect(page.getByRole('checkbox',{name:'Lock material 1'})).toBeChecked();await expect(page.locator('[data-pal-status]')).toContainText('Invalid palette transfer');
+ await page.goto('/minecraft-block-palette-generator#palblocks1-broken');await page.reload();await expect(page.locator('.pal-block')).toHaveCount(3);await expect(page.getByRole('checkbox',{name:'Lock material 1'})).toBeChecked();await expect(page.locator('[data-pal-status]')).toContainText('Invalid palette transfer');
 });

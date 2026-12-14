@@ -33,5 +33,5 @@ test('shared banner is imported once, edits survive reload, malformed share pres
  const d={schemaVersion:1,edition:'java',gameVersion:'1.21.1',mode:'survival',base:'red',layers:[{pattern:'stripe_top',dye:'yellow'}]};
  await page.goto('/minecraft-banner-maker#bn1-'+encodeURIComponent(JSON.stringify(d)));await expect(page.locator('[data-base]')).toHaveValue('red');await expect(page.locator('[data-count]')).toHaveText('1 / 6 layers');
  await page.locator('[data-base]').selectOption('blue');await page.locator('[data-add]').click();await page.reload();await expect(page.locator('[data-base]')).toHaveValue('blue');await expect(page.locator('[data-count]')).toHaveText('2 / 6 layers');expect(new URL(page.url()).hash).toBe('');
- await page.goto('/minecraft-banner-maker#bn1-invalid');await expect(page.locator('[data-base]')).toHaveValue('blue');await expect(page.locator('[data-count]')).toHaveText('2 / 6 layers');await expect(page.locator('[data-status]')).toContainText('previous saved design retained');
+ await page.goto('/minecraft-banner-maker#bn1-invalid');await page.reload();await expect(page.locator('[data-base]')).toHaveValue('blue');await expect(page.locator('[data-count]')).toHaveText('2 / 6 layers');await expect(page.locator('[data-status]')).toContainText('previous saved design retained');
 });
