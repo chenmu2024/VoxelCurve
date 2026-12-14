@@ -1,3 +1,4 @@
+import {OFFLINE_GLYPH_CANDIDATES} from './banner-glyph-candidates';
 import {fitBanner,FIT_WIDTH,FIT_HEIGHT} from '../../core/expansion/banner-fit-v1';
 import {schematic,DYES,DYE_COLORS,emptyDesign,type Pattern,type BannerDesignV1,type Dye} from '../../core/expansion/banner-v1';
 // Original five-column, seven-row schematic letter targets, not copied artwork.
@@ -17,6 +18,7 @@ export function generateGlyphs():Glyph[]{
   }
   const score=(design:BannerDesignV1)=>{const pixels=schematic(design,FIT_WIDTH,FIT_HEIGHT).pixels;let union=0,intersection=0;pixels.forEach((v,i)=>{const fg=DYES[v]==='black';if(fg||binary[i])union++;if(fg&&binary[i])intersection++;});return union?intersection/union:0;};
   const candidates=[fitBanner(target,{colors:['white','black'],beam:16,penalty:.0001}).design,fitBanner(target,{colors:['white','black'],beam:16,penalty:0}).design];
+  const offline=OFFLINE_GLYPH_CANDIDATES[char];if(offline)candidates.push({...emptyDesign(),...offline});
   const manual=strokes[char];if(manual)candidates.push({...emptyDesign(),layers:manual.map(pattern=>({pattern,dye:'black'}))});
   const ranked=candidates.map(design=>({design,match:score(design)})).sort((a,b)=>b.match-a.match||a.design.layers.length-b.design.layers.length);
   const {design,match}=ranked[0];return {char,design,match,target:glyphs[char],available:match>=GLYPH_MIN_OVERLAP};
