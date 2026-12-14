@@ -1,0 +1,57 @@
+name: Final production verification (one-time)
+on:
+  push:
+    branches: [qa/final-production-check-20261214]
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Existing production HTTP acceptance and SEO drift
+        run: node scripts/release-check.mjs
+      - name: Public crawler user-agent response samples
+        if: always()
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const origin='https://voxelcurve.com';
+          const agents=['Googlebot','bingbot','OAI-SearchBot','ChatGPT-User','PerplexityBot','Claude-SearchBot'];
+          const rows=[];
+          for(const agent of agents){
+            for(const path of ['/robots.txt','/','/minecraft-sphere-generator','/minecraft-banner-maker']){
+              try {
+                const r=await fetch(origin+path,{headers:{'User-Agent':agent},redirect:'manual',signal:AbortSignal.timeout(12000)});
+                const body=await r.text();
+                rows.push({agent,path,status:r.status,robots:r.headers.get('x-robots-tag'),cfMitigated:r.headers.get('cf-mitigated'),challenge:/Just a moment|Attention Required!|cf-chl-/i.test(body),canonical:body.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/i)?.[1]??null,...(path==='/robots.txt'?{body:body.slice(0,8000)}:{})});
+              } catch(e){rows.push({agent,path,error:e.cause?.code??e.message});}
+            }
+          }
+          fs.mkdirSync('qa-seo',{recursive:true});
+          fs.writeFileSync('qa-seo/crawler-samples.json',JSON.stringify({scope:'Synthetic HTTP User-Agent samples from GitHub runner; not verified crawler IPs, Cloudflare account settings, or indexing.',observed_at:new Date().toISOString(),rows},null,2));
+          console.log(JSON.stringify(rows,null,2));
+          JS
+      - name: Capture observed deployed content
+        if: always()
+        run: |
+          node --input-type=module <<'JS'
+          const routes=['/','/about','/minecraft-sphere-generator','/minecraft-block-palettes'];
+          for(const p of routes){
+            try {
+              const r=await fetch('https://voxelcurve.com'+p,{redirect:'manual',signal:AbortSignal.timeout(10000)});
+              const h=await r.text();
+              console.log(JSON.stringify({path:p,status:r.status,categoryNav:h.includes('data-site-navigation'),identityUpdated:h.includes('public source repository'),palette64:h.includes('64 palettes'),sphereChart:h.includes('sphere size and block count chart')}));
+            }catch(e){console.log(JSON.stringify({path:p,error:e.message}));}
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-production-evidence
+          path: qa-seo/
+          retention-days: 7
