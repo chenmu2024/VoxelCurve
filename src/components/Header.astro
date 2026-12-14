@@ -2,7 +2,9 @@
 import release from '../../V11_RELEASE.json';
 import BrandMark from './BrandMark.astro';
 import {TOOL_GROUPS} from '../data/tool-navigation';
-const path=Astro.url.pathname;
+interface Props { canonicalPath: string }
+// Static file-format builds can expose an output filename in Astro.url; the public canonical path is authoritative.
+const path=Astro.props.canonicalPath;
 const active=(href:string)=>path===href?'page':undefined;
 const legacy=[['/','Circle'],['/minecraft-circle-chart','Circle Chart'],['/minecraft-dome-generator','Dome'],['/minecraft-oval-generator','Oval'],['/how-to-make-a-circle-in-minecraft','Guide']];
 ---

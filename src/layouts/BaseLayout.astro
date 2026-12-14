@@ -89,7 +89,7 @@ const baseSchemas = [
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <Header />
+  <Header canonicalPath={new URL(canonical).pathname} />
   <main id="main-content">
     {breadcrumbs.length>1 && <nav class="breadcrumbs container" aria-label="Breadcrumb"><ol>{breadcrumbs.map((item,index)=><li>{index===breadcrumbs.length-1?<span aria-current="page">{item.name}</span>:<a href={item.item}>{item.name}</a>}</li>)}</ol></nav>}
     <slot />
