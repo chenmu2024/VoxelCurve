@@ -1,0 +1,43 @@
+name: V11.1 one-time production verification
+on:
+  push:
+    branches: [qa/v11-1-production-20261214]
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/release-check.mjs
+      - name: Confirm new release content and feature counts on canonical host
+        run: |
+          node --input-type=module <<'JS'
+          const checks=[
+            ['/minecraft-banner-designs',html=>html.includes('National tricolors')&&html.includes('data-banner-id="germany-flag"')&&(html.match(/data-banner-theme="National tricolors"/g)||[]).length===8],
+            ['/minecraft-block-palettes',html=>(html.match(/data-palette-id="/g)||[]).length===56&&html.includes('copper-observatory')],
+            ['/minecraft-banner-letters',html=>html.includes('28 of 38 characters meet the schematic overlap threshold')],
+            ['/minecraft-build-planner',html=>html.includes('Minecraft wizard tower, lighthouse and observatory templates')],
+            ['/minecraft-cone-generator',html=>html.includes('Open base')&&html.includes('Cylinder')]
+          ];
+          const results=await Promise.all(checks.map(async ([path,verify])=>{
+            const r=await fetch('https://voxelcurve.com'+path,{signal:AbortSignal.timeout(15000),redirect:'manual'});
+            const html=await r.text(),ok=r.status===200&&verify(html);
+            console.log((ok?'PASS':'FAIL')+' V11.1 content '+path+' HTTP '+r.status);
+            return ok;
+          }));
+          if(results.some(v=>!v))process.exitCode=1;
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v11-1-live-evidence
+          path: qa-seo/
+          if-no-files-found: warn
+          retention-days: 7
