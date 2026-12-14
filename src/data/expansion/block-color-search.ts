@@ -1,0 +1,3 @@
+const ignored=new Set(['minecraft','mc','block','blocks','in','by','of','the','all','a','what','are','is','list','color','colors','colour','colours']);
+function words(s:string){return s.toLowerCase().replace(/\bgrey\b/g,'gray').replace(/[^a-z0-9]+/g,' ').trim().split(/\s+/).filter(Boolean);}
+export function matchesBlockSearch(block:{id:string;family:string;group:string;tone:string},query:string){const tokens=words(query).filter(w=>!ignored.has(w)),hay=new Set(words(block.id+' '+block.family+' '+block.group+' '+block.tone));return tokens.every(t=>hay.has(t)||[...hay].some(w=>t===w+'s'||w===t+'s'));}

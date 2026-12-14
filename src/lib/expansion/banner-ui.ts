@@ -51,15 +51,16 @@ export function mountBanner(root:HTMLElement){
   else{line('Craft base: 6 '+design.base.replaceAll('_',' ')+' wool + 1 stick.');for(const s of rec.steps)line(s.index+'. '+s.pattern.replaceAll('_',' ')+' · '+s.dye.replaceAll('_',' ')+' dye'+(s.template?' · '+s.template.replace('minecraft:',''):''));
    if(rec.templates.length)line('Reusable templates: '+rec.templates.join(', '));
    line('Materials: '+Object.entries(rec.items).map(([k,v])=>v+' × '+k.replaceAll('_',' ')).join('; '));
-   if(shield)line('Combine the finished banner with one undecorated shield in a crafting grid.');
+   if(shield){line('Combine the finished banner with one undecorated shield in a crafting grid.');line('Craft the plain shield if needed: 6 wooden planks + 1 iron ingot (instead of the ready-made shield above).');}
   }
-  q<HTMLTextAreaElement>('[data-command]').value=design.edition==='java'?javaCommand(design,shield):'Bedrock: follow the loom recipe above. Java component commands are incompatible.';q<HTMLButtonElement>('[data-copy]').disabled=design.edition==='bedrock';renderPicker();
+  q<HTMLTextAreaElement>('[data-command]').value=design.edition==='java'?javaCommand(design,shield):'Bedrock: follow the loom recipe above. Java component commands are incompatible.';q<HTMLButtonElement>('[data-copy]').disabled=design.edition==='bedrock';q<HTMLAnchorElement>('[data-counterpart]').href=(shield?'/minecraft-banner-maker':'/minecraft-shield-maker')+'#bn1-'+encodeURIComponent(JSON.stringify(design));renderPicker();
  }
  const on=(s:string,fn:()=>void)=>q<HTMLButtonElement>(s).addEventListener('click',fn);
  edition.addEventListener('change',()=>{const e=edition.value as BannerDesignV1['edition'];apply({...design,edition:e,gameVersion:e==='java'?'1.21.1':'1.21.0',mode:e==='bedrock'?'survival':design.mode});});
  version.addEventListener('change',()=>apply({...design,gameVersion:version.value as BannerDesignV1['gameVersion']}));
  mode.addEventListener('change',()=>apply({...design,mode:mode.value as BannerDesignV1['mode']}));
  base.addEventListener('change',()=>apply({...design,base:base.value as Dye}));
+ for(const btn of root.querySelectorAll<HTMLButtonElement>('[data-shield-preset]'))btn.addEventListener('click',()=>{try{const preset=validateBanner(JSON.parse(btn.dataset.presetDesign??''));apply({...preset,edition:design.edition,gameVersion:design.gameVersion,mode:design.mode});}catch{status.textContent='Invalid shield preset; current design retained.';}});
  on('[data-add]',()=>apply({...design,layers:[...design.layers,{pattern:pattern.value as Pattern,dye:dye.value as Dye}]}));
  on('[data-undo]',()=>{const previous=past.pop();if(previous){future.push(snapshot(design));design=previous;save();render();}});
  on('[data-redo]',()=>{const next=future.pop();if(next){past.push(snapshot(design));design=next;save();render();}});
