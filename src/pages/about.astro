@@ -2,29 +2,29 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { breadcrumbSchema } from '../lib/schema';
 const title='About VoxelCurve';
-const description='About VoxelCurve, a local-first Minecraft building geometry workspace for circles, ovals and domes.';
+const description='About VoxelCurve, a free browser-based Minecraft building toolkit for geometry, banner and shield designs, block palettes and build planning.';
 const canonical='https://voxelcurve.com/about';
 const schemas=[breadcrumbSchema([{name:'VoxelCurve',url:'https://voxelcurve.com/'},{name:'About',url:canonical}])];
 ---
 <BaseLayout {title} {description} {canonical} {schemas}>
   <section class="resource-hero"><div class="container"><div class="resource-hero-grid">
-    <div><span class="eyebrow">About the project</span><h1>Built for precise block construction.</h1><p>VoxelCurve turns Minecraft building geometry into exact, practical construction plans that can be followed while you are in-game.</p></div>
+    <div><span class="eyebrow">About the project</span><h1>Built for precise block construction.</h1><p>VoxelCurve is an independent Minecraft building toolkit for planning block shapes, decorating with banners and shields, selecting materials and assembling construction blueprints.</p></div>
     <div class="resource-meta"><span>LOCAL-FIRST</span><strong>No account · No server geometry</strong><small>Blueprint math runs in your browser.</small></div>
   </div></div></section>
   <section class="section"><div class="container editorial-grid">
     <aside class="editorial-aside"><div class="section-kicker">01 / Purpose</div><p>A small, focused builder utility instead of a general Minecraft portal.</p></aside>
     <div class="prose editorial-prose">
       <h2>What VoxelCurve does</h2>
-      <p>VoxelCurve focuses on circles, ovals and domes. It converts dimensions into deterministic block geometry, exact row or layer segments, material counts and guided build progress.</p>
-      <p>The project deliberately avoids unrelated Minecraft content such as news, skins, seeds, servers and general wiki pages. The goal is to solve one construction problem well.</p>
+      <p>VoxelCurve covers four related building tasks: <a class="text-link" href="/tools#geometry">geometry</a>, <a class="text-link" href="/tools#banners-and-shields">banners and shields</a>, <a class="text-link" href="/tools#palettes">block palettes</a> and the <a class="text-link" href="/minecraft-build-planner">build planner</a>. Geometry tools convert dimensions into deterministic block layouts, exact row or layer segments, material counts and local build progress.</p>
+      <p>The project deliberately avoids unrelated Minecraft content such as news, skins, seeds, servers and general wiki pages. The goal is to support the construction workflow, not to replace the game or provide a general Minecraft encyclopedia. See the <a class="text-link" href="/tools">complete tool directory</a>.</p>
       <h2>Local-first by design</h2>
       <p>Geometry generation, build instructions, PNG images, printable plans, TXT plans, QR generation and supported Litematic exports are created in your browser. No VoxelCurve account is required.</p>
       <p>Build progress is stored locally on the current device and browser. Shared blueprint links contain shape settings in the URL fragment, but they do not include completion progress.</p>
       <h2>One geometry source</h2>
       <p>The blueprint, material count, guided instructions and exports all derive from the same geometry result. This reduces the chance that one part of the site reports a different shape or block count from another.</p>
       <h2>Methods and maintenance</h2>
-      <p>VoxelCurve is the project maintaining this site and its building guidance. Each tool includes its calculation method, limits and computed examples: see the <a href="/#geometry-notes">circle method</a>, <a href="/minecraft-oval-generator#geometry-notes">oval method</a> and <a href="/minecraft-dome-generator#geometry-notes">dome method</a>.</p>
-      <p>The source repository is private. For questions or reproducible technical issues, use the email address on the <a class="text-link" href="/contact">contact page</a>. Include the blueprint link, browser and steps that reproduce the problem.</p>
+      <p>VoxelCurve is the project maintaining this site and its building guidance. For geometry methods and computed examples, see the <a href="/#geometry-notes">circle method</a>, <a href="/minecraft-oval-generator#geometry-notes">oval method</a> and <a href="/minecraft-dome-generator#geometry-notes">dome method</a>.</p>
+      <p>The <a class="text-link" href="https://github.com/chenmu2024/VoxelCurve">public source repository</a> contains implementation and regression tests. Banner tools use simplified schematic masks and version-specific recipes; block palettes use a curated Java 1.21.1 catalogue with representative colors, not official textures. See <a class="text-link" href="/minecraft-banner-patterns">pattern and verification details</a> and <a class="text-link" href="/minecraft-block-palette-generator">palette matching methods</a>. For questions or reproducible technical issues, use the <a class="text-link" href="/contact">contact page</a>. Include the blueprint link, browser and steps that reproduce the problem.</p>
       <h2>Independent project</h2>
       <p>VoxelCurve is an independent fan-made building utility and is not affiliated with Mojang Studios or Microsoft.</p>
     </div>
