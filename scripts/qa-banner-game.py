@@ -49,7 +49,11 @@ def main():
                       f"execute unless score #write vcqa matches 1 run say VCQA_WRITE_FAIL_{c['id']}",
                       f"execute if score #write vcqa matches 1 unless items block 0 100 0 container.0 {c['expected']} run say VCQA_MATCH_FAIL_{c['id']}"]
         # Negative control ensures predicate doesn't just accept any object.
-        lines += ["execute unless items block 0 100 0 container.0 minecraft:diamond run scoreboard players set #negative vcqa 1",
+        lines += ["item replace block 0 100 0 container.0 with minecraft:shield[minecraft:base_color=\"red\",minecraft:banner_patterns=[{pattern:\"minecraft:stripe_left\",color:\"white\"}]] 1",
+                  "execute if items block 0 100 0 container.0 minecraft:shield[minecraft:base_color=\"red\",minecraft:banner_patterns=[{pattern:\"minecraft:stripe_left\",color:\"white\"}]] run scoreboard players add #negative vcqa 1",
+                  "execute unless items block 0 100 0 container.0 minecraft:diamond run scoreboard players add #negative vcqa 1",
+                  "execute unless items block 0 100 0 container.0 minecraft:shield[minecraft:base_color=\"blue\"] run scoreboard players add #negative vcqa 1",
+                  "execute unless items block 0 100 0 container.0 minecraft:shield[minecraft:banner_patterns=[{pattern:\"minecraft:stripe_left\",color:\"black\"}]] run scoreboard players add #negative vcqa 1",
                   "scoreboard players get #pass vcqa","scoreboard players get #negative vcqa","say VCQA_FINISHED"]
         (fn/"run.mcfunction").write_text("\n".join(lines)+"\n",encoding="utf-8")
         p=subprocess.Popen(["java","-Xms512M","-Xmx2G","-jar","server.jar","nogui"],cwd=d,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,bufsize=1)
@@ -87,7 +91,7 @@ def main():
             joined="\n".join(logs)
             m=re.findall(r'#pass has (\d+)',joined); n=re.findall(r'#negative has (\d+)',joined)
             passed=int(m[-1]) if m else None; negative=int(n[-1]) if n else None
-            if passed!=len(cases) or negative!=1 or re.search(r'VCQA_(WRITE|MATCH)_FAIL_',joined):
+            if passed!=len(cases) or negative!=4 or re.search(r'VCQA_(WRITE|MATCH)_FAIL_',joined):
                 raise RuntimeError("Game verification did not pass every case and negative control")
         except Exception as e:
             failure=str(e)

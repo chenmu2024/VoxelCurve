@@ -1,0 +1,35 @@
+name: Authorized one-time vanilla banner QA
+on:
+  push:
+    branches: [qa/banner-game-validation]
+permissions:
+  contents: read
+jobs:
+  game:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Validate harness before launching
+        run: |
+          python3 -m py_compile scripts/qa-banner-game.py
+          node --experimental-strip-types scripts/qa-banner-game-cases.mjs > /tmp/vcqa-cases.json
+          python3 -c 'import json; x=json.load(open("/tmp/vcqa-cases.json")); assert len(x)==1440 and len({c["id"] for c in x})==1440; print("Generated 1440 cases")'
+      - name: Authorized temporary official Java 1.21.1 server test
+        run: python3 scripts/qa-banner-game.py --accept-eula
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: banner-game-evidence
+          path: qa-seo/banner-game.json
+          if-no-files-found: warn
+          retention-days: 7
