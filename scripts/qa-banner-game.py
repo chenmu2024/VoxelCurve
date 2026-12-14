@@ -20,6 +20,7 @@ def verify(data, record):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--accept-eula", action="store_true", help="Only supply after the user has explicitly accepted the Minecraft EULA for this test.")
+    parser.add_argument("--version",choices=["1.21.1","1.21.2","1.21.11"],default="1.21.1")
     parser.add_argument("--output", type=pathlib.Path, default=ROOT/"qa-seo/banner-game.json")
     args=parser.parse_args()
     if not args.accept_eula:
@@ -29,7 +30,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="vc-banner-qa-") as tmp:
         d=pathlib.Path(tmp)
         manifest=json.loads(fetch(MANIFEST,{"piston-meta.mojang.com"}))
-        record=next(v for v in manifest["versions"] if v["id"]=="1.21.1")
+        record=next(v for v in manifest["versions"] if v["id"]==args.version)
         meta=fetch(record["url"],{"piston-meta.mojang.com","launchermeta.mojang.com"})
         verify(meta,record); info=json.loads(meta)
         jar=info["downloads"]["server"]
@@ -39,7 +40,9 @@ def main():
         (d/"eula.txt").write_text("eula=true\n",encoding="utf-8")
         (d/"server.properties").write_text("server-ip=127.0.0.1\nserver-port=25565\nonline-mode=true\nenable-rcon=false\nenable-query=false\nlevel-name=world\nlevel-type=minecraft:flat\ngenerator-settings={\"layers\":[{\"block\":\"minecraft:bedrock\",\"height\":1},{\"block\":\"minecraft:dirt\",\"height\":2},{\"block\":\"minecraft:grass_block\",\"height\":1}],\"biome\":\"minecraft:plains\",\"lakes\":false,\"features\":false,\"structure_overrides\":[]}\ngenerate-structures=false\nview-distance=2\nsimulation-distance=3\nmax-players=1\nmotd=Temporary local VoxelCurve QA\n",encoding="utf-8")
         pack=d/"world/datapacks/vcqa"; fn=pack/"data/vcqa/function"; fn.mkdir(parents=True)
-        (pack/"pack.mcmeta").write_text(json.dumps({"pack":{"pack_format":48,"description":"Temporary VoxelCurve QA"}}))
+        pack_meta={"pack_format":48 if args.version=="1.21.1" else 57,"description":"Temporary VoxelCurve QA"}
+        if args.version=="1.21.11": pack_meta={"min_format":[94,1],"max_format":[94,1],"description":"Temporary VoxelCurve QA"}
+        (pack/"pack.mcmeta").write_text(json.dumps({"pack":pack_meta}))
         lines=["scoreboard players set #pass vcqa 0","scoreboard players set #negative vcqa 0"]
         for c in cases:
             # Clear previous result, test real item parser, then separately test expected components.
@@ -108,7 +111,7 @@ def main():
         finally:
             try: send("stop");p.wait(timeout=30)
             except Exception: p.kill();p.wait()
-            report={"version":"1.21.1","server_sha1":jar["sha1"],"scope":"Actual vanilla server item replace and item predicates; not player /give delivery, client texture, Bedrock or file import","case_count":len(cases),"passed":passed,"negative_control":negative,"status":"PASS" if failure is None else "FAIL","failure":failure,"diagnostic_lines":[s for s in logs if re.search(r'VCQA_|#pass|#negative|passed:|controls:|ERROR|Failed to load|data get storage',s)][-100:], "server_log_tail":logs[-60:]}
+            report={"version":args.version,"server_sha1":jar["sha1"],"scope":"Actual vanilla server item replace and item predicates; not player /give delivery, client texture, Bedrock or file import","case_count":len(cases),"passed":passed,"negative_control":negative,"status":"PASS" if failure is None else "FAIL","failure":failure,"diagnostic_lines":[s for s in logs if re.search(r'VCQA_|#pass|#negative|passed:|controls:|ERROR|Failed to load|data get storage',s)][-100:], "server_log_tail":logs[-60:]}
             args.output.parent.mkdir(parents=True,exist_ok=True);args.output.write_text(json.dumps(report,indent=2)+"\n")
             print(json.dumps(report))
         if failure is not None: raise SystemExit(1)

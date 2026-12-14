@@ -8,6 +8,10 @@ jobs:
   game:
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['1.21.2', '1.21.11']
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,12 +28,12 @@ jobs:
           python3 -m py_compile scripts/qa-banner-game.py
           node --experimental-strip-types scripts/qa-banner-game-cases.mjs > /tmp/vcqa-cases.json
           python3 -c 'import json; x=json.load(open("/tmp/vcqa-cases.json")); assert len(x)==1440 and len({c["id"] for c in x})==1440; print("Generated 1440 cases")'
-      - name: Authorized temporary official Java 1.21.1 server test
-        run: python3 scripts/qa-banner-game.py --accept-eula
+      - name: Authorized temporary official Java server test
+        run: python3 scripts/qa-banner-game.py --accept-eula --version "${{ matrix.version }}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: banner-game-evidence
+          name: banner-game-evidence-${{ matrix.version }}
           path: qa-seo/banner-game.json
           if-no-files-found: warn
           retention-days: 7

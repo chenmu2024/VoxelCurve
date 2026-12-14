@@ -6,3 +6,6 @@ User accepted Minecraft EULA and authorized the temporary official server for Vo
 
 ## First actual run 49239719024
 Official Java server downloaded and SHA-1 verified; reached chest readiness and function completion, but no scoreboard values were emitted from within the function. No command compatibility result accepted. Query external console after function, read stored integer results and require exact-count in-game sentinel; use explicit flat world settings. Retry with same 1,440 cases and four controls. Only diagnostic JSON retained.
+
+## Expanded version candidates
+Pinned registries for Java 1.21.2 and 1.21.11 contain the same 42 usable overlays and two item components; both have 32 normal patterns and 10 template groups. Official 1.21.2 changelog confirms bricks and curly border now require templates. Test these exact two versions using the previously authorized temporary server scope and the same 1440 current production item arguments plus 4 controls per version; do not infer intermediate releases or actual loom/client rendering. Pinned data commits 5418efd08297d7d934d4cccf74db4672887adc78 and 3458455b4b4537db37d6251a6ace1eed98d025a9; summary commits 01ecf4cabccc4291c908b60ca3a0d273df7238f5 and c976eb3b2cfcb9f205171527dec46b266afa3ac9. Separate per-version artifacts and no production changes.
