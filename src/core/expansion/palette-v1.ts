@@ -20,3 +20,15 @@ export function gradient(from:RGB,to:RGB,steps:number,records:readonly ColorReco
  for(let i=0;i<steps;i++){const t=i/(steps-1),lab=a.map((n,j)=>n+(b[j]-n)*t) as unknown as Lab;const r=nearestLab(lab,records,used);result.push(r);if(unique)used.add(r.id);}
  return result;
 }
+
+/** Explicit endpoints must be in the eligible family. Reserve the end block before selecting interior steps. */
+export function gradientWithEndpoints(from:RGB,to:RGB,steps:number,records:readonly ColorRecord[],unique=false,startId='',endId=''):ColorRecord[]{
+ if(!Number.isInteger(steps)||steps<2||steps>32)throw new Error('Gradient steps must be 2–32');
+ const start=startId?records.find(b=>b.id===startId):undefined,end=endId?records.find(b=>b.id===endId):undefined;
+ if((startId&&!start)||(endId&&!end))throw new Error('Choose endpoint blocks within the selected family.');
+ if(unique&&start&&end&&start.id===end.id)throw new Error('Distinct endpoints must be different blocks.');
+ const a=toOKLab(start?.rgb??from),b=toOKLab(end?.rgb??to),used=new Set<string>(),result:ColorRecord[]=[];
+ if(unique&&end)used.add(end.id);
+ for(let i=0;i<steps;i++){const t=i/(steps-1),lab=a.map((n,j)=>n+(b[j]-n)*t) as unknown as Lab;const v=(i===0?start:i===steps-1?end:undefined)??nearestLab(lab,records,used);result.push(v);if(unique)used.add(v.id);}
+ return result;
+}
