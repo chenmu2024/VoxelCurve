@@ -1,0 +1,1343 @@
+{
+  "source": "Pinned publicly readable Misode mcmeta asset mirror. Metadata only; no PNG bytes committed.",
+  "sets": [
+    {
+      "version": "1.21.1",
+      "kind": "banner",
+      "commit": "451045f224aefbb4d2f91b1adf04f9a04df40820",
+      "folder": "assets/minecraft/textures/entity/banner",
+      "files": [
+        {
+          "name": "base.png",
+          "sha": "b3829b2286cd9dec6d50b8a15c8657a5fe516815",
+          "size": 858
+        },
+        {
+          "name": "border.png",
+          "sha": "ee613d498bef48c6dbc823d964d15f31f4e53033",
+          "size": 976
+        },
+        {
+          "name": "bricks.png",
+          "sha": "1821c09373091bed37a6db6a518223f91fc57dce",
+          "size": 1331
+        },
+        {
+          "name": "circle.png",
+          "sha": "f490e157807da3a682c50bb5a81be7a534fdaf93",
+          "size": 1040
+        },
+        {
+          "name": "creeper.png",
+          "sha": "8c57b0d91cc3eec9b496157455f633231ccdcbc4",
+          "size": 1068
+        },
+        {
+          "name": "cross.png",
+          "sha": "9868a49c67c10761d710edbec14b8de9465cd137",
+          "size": 1221
+        },
+        {
+          "name": "curly_border.png",
+          "sha": "37cf98d5af569bb8d55d94944f61a573c3c1b7ce",
+          "size": 1226
+        },
+        {
+          "name": "diagonal_left.png",
+          "sha": "0189c3176a00059c0f094093a9c202f5f41dd329",
+          "size": 1033
+        },
+        {
+          "name": "diagonal_right.png",
+          "sha": "1fa29f01dc52ca0450e8938098050cc11a7d648a",
+          "size": 1030
+        },
+        {
+          "name": "diagonal_up_left.png",
+          "sha": "27d3b66200cdb68e4f20dfbdffac8ec4df1b9536",
+          "size": 1041
+        },
+        {
+          "name": "diagonal_up_right.png",
+          "sha": "8062de49802178f3ec812e346c0910af808c7510",
+          "size": 1036
+        },
+        {
+          "name": "flow.png",
+          "sha": "5060a160ebcb329210ec8383f2db77ec981ce519",
+          "size": 246
+        },
+        {
+          "name": "flower.png",
+          "sha": "80485383dfa828db526166d884253f33221204dc",
+          "size": 1200
+        },
+        {
+          "name": "globe.png",
+          "sha": "45d0e97d59a44819e960024b9e4e1e06832e1af0",
+          "size": 1122
+        },
+        {
+          "name": "gradient.png",
+          "sha": "88b069eeee3cf9a05871f5a31180c0b705830f9f",
+          "size": 1401
+        },
+        {
+          "name": "gradient_up.png",
+          "sha": "7525599fc0265ba193e358e2b40213e218ad097d",
+          "size": 1405
+        },
+        {
+          "name": "guster.png",
+          "sha": "b7c83ecb76361a8cc326000a9fbd477f2fbd465a",
+          "size": 214
+        },
+        {
+          "name": "half_horizontal.png",
+          "sha": "20826e149e7bc39aca7a3eef20faaea3d4b81164",
+          "size": 960
+        },
+        {
+          "name": "half_horizontal_bottom.png",
+          "sha": "ee5f94f14832092b8b58b9df4b41aac4581b0ed2",
+          "size": 964
+        },
+        {
+          "name": "half_vertical.png",
+          "sha": "6ced0af4bed3267cc0b5e1cd6866d89cd3ae7a19",
+          "size": 961
+        },
+        {
+          "name": "half_vertical_right.png",
+          "sha": "a05d0c1129d80d96c400b21d375896fdaf2c0509",
+          "size": 954
+        },
+        {
+          "name": "mojang.png",
+          "sha": "30c303478af9ffcabbfe57c8442482b47c132bba",
+          "size": 1124
+        },
+        {
+          "name": "piglin.png",
+          "sha": "d32ec415815e09e8fe12993c2971c4636a942e0d",
+          "size": 128
+        },
+        {
+          "name": "rhombus.png",
+          "sha": "de8a1320c01945ce3e4eee885006019e87930b4b",
+          "size": 1046
+        },
+        {
+          "name": "skull.png",
+          "sha": "8a6cc1b329d1f5b50c6ca17c5e629982d9181701",
+          "size": 1201
+        },
+        {
+          "name": "small_stripes.png",
+          "sha": "7104ad3d9f1ba540c851c586eee50d349c72ac2a",
+          "size": 1015
+        },
+        {
+          "name": "square_bottom_left.png",
+          "sha": "761d4921c7fcaad9425e1e22d961b647ee1ed647",
+          "size": 964
+        },
+        {
+          "name": "square_bottom_right.png",
+          "sha": "c646610997cc5d09723e24863c12dfac29c3f534",
+          "size": 957
+        },
+        {
+          "name": "square_top_left.png",
+          "sha": "7c1f1d9c987d2df4284d464869315ab7e6cea1fc",
+          "size": 980
+        },
+        {
+          "name": "square_top_right.png",
+          "sha": "c66452cf081a7670ca8537c97ec1eff2275da46f",
+          "size": 965
+        },
+        {
+          "name": "straight_cross.png",
+          "sha": "b5aee99998b4ea2754d15f550728b8ae1b9a13e4",
+          "size": 1007
+        },
+        {
+          "name": "stripe_bottom.png",
+          "sha": "7c52d0c89b0b9fefe920813918569748ba899190",
+          "size": 953
+        },
+        {
+          "name": "stripe_center.png",
+          "sha": "d7efe29fbea8cae851bb1d639c470262f5cf20c8",
+          "size": 966
+        },
+        {
+          "name": "stripe_downleft.png",
+          "sha": "34f8e7cecea279536eb46eef574e27c51b3616fb",
+          "size": 1094
+        },
+        {
+          "name": "stripe_downright.png",
+          "sha": "0142193537dd622376d5520d926f6bce0069d167",
+          "size": 1094
+        },
+        {
+          "name": "stripe_left.png",
+          "sha": "7b6788ebb093acf9883ec866dfd95700cd31bdae",
+          "size": 957
+        },
+        {
+          "name": "stripe_middle.png",
+          "sha": "37feba229db1a3c625e939121db0b0180013b076",
+          "size": 954
+        },
+        {
+          "name": "stripe_right.png",
+          "sha": "3c89f8a3cc59ed5aaeb80a039f458ec07ae2ece5",
+          "size": 961
+        },
+        {
+          "name": "stripe_top.png",
+          "sha": "5fc5de70f4d0811f96c6660a19038d7ad4e9680e",
+          "size": 951
+        },
+        {
+          "name": "triangle_bottom.png",
+          "sha": "a324a19053d2ee14bcee71671b7f73f6f574bf88",
+          "size": 1147
+        },
+        {
+          "name": "triangle_top.png",
+          "sha": "00f866238effda3b69a8f441f3aa9767831287ea",
+          "size": 1076
+        },
+        {
+          "name": "triangles_bottom.png",
+          "sha": "8e535f598178b976dbe5588c7977fcc11d39e2d5",
+          "size": 1016
+        },
+        {
+          "name": "triangles_top.png",
+          "sha": "4bd0b8b2b683a7e0555ce51391dfc96169068e29",
+          "size": 1050
+        }
+      ]
+    },
+    {
+      "version": "1.21.1",
+      "kind": "shield",
+      "commit": "451045f224aefbb4d2f91b1adf04f9a04df40820",
+      "folder": "assets/minecraft/textures/entity/shield",
+      "files": [
+        {
+          "name": "base.png",
+          "sha": "263b36831933b3b64aee71acb11a97e6a7ac854f",
+          "size": 166
+        },
+        {
+          "name": "border.png",
+          "sha": "2960341ef6a69227860c9eb5a92f2060a0df92b3",
+          "size": 164
+        },
+        {
+          "name": "bricks.png",
+          "sha": "05df719f6b56ef82b2b30090e06a423f6183d129",
+          "size": 207
+        },
+        {
+          "name": "circle.png",
+          "sha": "ac4d0198fbbf72da04f3dc64221206fe2d32f22a",
+          "size": 187
+        },
+        {
+          "name": "creeper.png",
+          "sha": "d12cac6ad6720f724e72543eddb6d2e69c5a7327",
+          "size": 181
+        },
+        {
+          "name": "cross.png",
+          "sha": "5eccacf509c60ff41adb891128014ccbd0c4938a",
+          "size": 192
+        },
+        {
+          "name": "curly_border.png",
+          "sha": "180bf81e03177e38e331ded8eb33f58ee33bfb03",
+          "size": 190
+        },
+        {
+          "name": "diagonal_left.png",
+          "sha": "245ee154a0f269062781728265ed4516f0a40a76",
+          "size": 196
+        },
+        {
+          "name": "diagonal_right.png",
+          "sha": "d4556e1b2fd354dfd7cadff2233aa51da2664a34",
+          "size": 187
+        },
+        {
+          "name": "diagonal_up_left.png",
+          "sha": "3bf05fabfa77c766221045c34391975841750623",
+          "size": 187
+        },
+        {
+          "name": "diagonal_up_right.png",
+          "sha": "3408349f689fc6e1ea8b5a7d4942c00f49abac15",
+          "size": 197
+        },
+        {
+          "name": "flow.png",
+          "sha": "f369cd5014d5bd1e6784ea4e4ab609c65f921e07",
+          "size": 173
+        },
+        {
+          "name": "flower.png",
+          "sha": "c6668ba8e1e72d478ba1ef3ec06dfdc83a5e3009",
+          "size": 193
+        },
+        {
+          "name": "globe.png",
+          "sha": "13c03860611fcbfa5fbdae0ed94e5dea60ec0a48",
+          "size": 206
+        },
+        {
+          "name": "gradient.png",
+          "sha": "97c97772e1518f807435b008f45749fb00dbd934",
+          "size": 300
+        },
+        {
+          "name": "gradient_up.png",
+          "sha": "7f78720ad8bfdbf2e92f6effea586663e34977e0",
+          "size": 300
+        },
+        {
+          "name": "guster.png",
+          "sha": "465734a39e086afc5c1465c1b1084b1431c3ee0c",
+          "size": 153
+        },
+        {
+          "name": "half_horizontal.png",
+          "sha": "d9475f789cc4a016759651119476afef3e399469",
+          "size": 163
+        },
+        {
+          "name": "half_horizontal_bottom.png",
+          "sha": "c811bf9d0686c3ea822fe417fbc0872ef0c9bf79",
+          "size": 165
+        },
+        {
+          "name": "half_vertical.png",
+          "sha": "c0a2db49576b6f2aeabad7ad9f08d34eef28a3d4",
+          "size": 170
+        },
+        {
+          "name": "half_vertical_right.png",
+          "sha": "5e4d8004fe5c3acdf36b806ec3da7065af848bb6",
+          "size": 169
+        },
+        {
+          "name": "mojang.png",
+          "sha": "a5bac0c36e24bfab143b2678e3fca5bd9a9cf2cf",
+          "size": 201
+        },
+        {
+          "name": "piglin.png",
+          "sha": "0e19797e13d3008ced79667fc1d70521233c67aa",
+          "size": 118
+        },
+        {
+          "name": "rhombus.png",
+          "sha": "3bcd07faca451a8b06bae5c53ab0fa3d5442ba1e",
+          "size": 193
+        },
+        {
+          "name": "skull.png",
+          "sha": "82f1992e1dcd48d41d16041a4c619740548e01b8",
+          "size": 224
+        },
+        {
+          "name": "small_stripes.png",
+          "sha": "0c9b33889edd89b3c9c31959659234115c6c7f45",
+          "size": 167
+        },
+        {
+          "name": "square_bottom_left.png",
+          "sha": "d7e79e8df4feef0e3cb9cfb698f3166d015946d1",
+          "size": 178
+        },
+        {
+          "name": "square_bottom_right.png",
+          "sha": "83092c82be7b93ac41c08a44d8fa74e818d49e0e",
+          "size": 182
+        },
+        {
+          "name": "square_top_left.png",
+          "sha": "b5baa1162b5de3fc3e9172166e80b676c0f4187c",
+          "size": 181
+        },
+        {
+          "name": "square_top_right.png",
+          "sha": "53d89f629ebe2817ebdccec205e73ec49e6a8ad5",
+          "size": 184
+        },
+        {
+          "name": "straight_cross.png",
+          "sha": "22c14d9b8d9ddac9b120c73efacb084d588f5156",
+          "size": 181
+        },
+        {
+          "name": "stripe_bottom.png",
+          "sha": "4765b4fe36d5f95d30a857d759f860b389a48c1d",
+          "size": 170
+        },
+        {
+          "name": "stripe_center.png",
+          "sha": "791d9f54489eeaf45651ae9c00e2b4b839de2ba0",
+          "size": 175
+        },
+        {
+          "name": "stripe_downleft.png",
+          "sha": "8bedb221e0eb0684351c681051d720f3115fd4f8",
+          "size": 198
+        },
+        {
+          "name": "stripe_downright.png",
+          "sha": "4be982a746e196f38447682c5adcbbd0a2438c22",
+          "size": 189
+        },
+        {
+          "name": "stripe_left.png",
+          "sha": "cafc50e7c8fd03e0b77c3d89a29da05b1f26742b",
+          "size": 175
+        },
+        {
+          "name": "stripe_middle.png",
+          "sha": "d704592cff3674e047c721e27dbd555eda9c8572",
+          "size": 180
+        },
+        {
+          "name": "stripe_right.png",
+          "sha": "1df9466862ad7fd3fca70f50fe6003235ad9567d",
+          "size": 173
+        },
+        {
+          "name": "stripe_top.png",
+          "sha": "455bccbc7eb1932811712b051bb56509dd0cea9c",
+          "size": 168
+        },
+        {
+          "name": "triangle_bottom.png",
+          "sha": "16c417542f6afcdd06f4600de50ec42e6ed2393e",
+          "size": 187
+        },
+        {
+          "name": "triangle_top.png",
+          "sha": "8799a0b3cdcaaad9740f7677867d0dd2a211e6c8",
+          "size": 183
+        },
+        {
+          "name": "triangles_bottom.png",
+          "sha": "4e1d09980dcdbb07cb2a8b55c89b11c580a6413c",
+          "size": 184
+        },
+        {
+          "name": "triangles_top.png",
+          "sha": "ca4192dc752d2c078ba6ec5c47f5e558210a1422",
+          "size": 179
+        }
+      ]
+    },
+    {
+      "version": "1.21.2",
+      "kind": "banner",
+      "commit": "fdfec38d4bb55f71b988114fba2f94e2fc963089",
+      "folder": "assets/minecraft/textures/entity/banner",
+      "files": [
+        {
+          "name": "base.png",
+          "sha": "b3829b2286cd9dec6d50b8a15c8657a5fe516815",
+          "size": 858
+        },
+        {
+          "name": "border.png",
+          "sha": "ee613d498bef48c6dbc823d964d15f31f4e53033",
+          "size": 976
+        },
+        {
+          "name": "bricks.png",
+          "sha": "1821c09373091bed37a6db6a518223f91fc57dce",
+          "size": 1331
+        },
+        {
+          "name": "circle.png",
+          "sha": "f490e157807da3a682c50bb5a81be7a534fdaf93",
+          "size": 1040
+        },
+        {
+          "name": "creeper.png",
+          "sha": "8c57b0d91cc3eec9b496157455f633231ccdcbc4",
+          "size": 1068
+        },
+        {
+          "name": "cross.png",
+          "sha": "9868a49c67c10761d710edbec14b8de9465cd137",
+          "size": 1221
+        },
+        {
+          "name": "curly_border.png",
+          "sha": "37cf98d5af569bb8d55d94944f61a573c3c1b7ce",
+          "size": 1226
+        },
+        {
+          "name": "diagonal_left.png",
+          "sha": "0189c3176a00059c0f094093a9c202f5f41dd329",
+          "size": 1033
+        },
+        {
+          "name": "diagonal_right.png",
+          "sha": "1fa29f01dc52ca0450e8938098050cc11a7d648a",
+          "size": 1030
+        },
+        {
+          "name": "diagonal_up_left.png",
+          "sha": "27d3b66200cdb68e4f20dfbdffac8ec4df1b9536",
+          "size": 1041
+        },
+        {
+          "name": "diagonal_up_right.png",
+          "sha": "8062de49802178f3ec812e346c0910af808c7510",
+          "size": 1036
+        },
+        {
+          "name": "flow.png",
+          "sha": "5060a160ebcb329210ec8383f2db77ec981ce519",
+          "size": 246
+        },
+        {
+          "name": "flower.png",
+          "sha": "80485383dfa828db526166d884253f33221204dc",
+          "size": 1200
+        },
+        {
+          "name": "globe.png",
+          "sha": "45d0e97d59a44819e960024b9e4e1e06832e1af0",
+          "size": 1122
+        },
+        {
+          "name": "gradient.png",
+          "sha": "88b069eeee3cf9a05871f5a31180c0b705830f9f",
+          "size": 1401
+        },
+        {
+          "name": "gradient_up.png",
+          "sha": "7525599fc0265ba193e358e2b40213e218ad097d",
+          "size": 1405
+        },
+        {
+          "name": "guster.png",
+          "sha": "b7c83ecb76361a8cc326000a9fbd477f2fbd465a",
+          "size": 214
+        },
+        {
+          "name": "half_horizontal.png",
+          "sha": "20826e149e7bc39aca7a3eef20faaea3d4b81164",
+          "size": 960
+        },
+        {
+          "name": "half_horizontal_bottom.png",
+          "sha": "ee5f94f14832092b8b58b9df4b41aac4581b0ed2",
+          "size": 964
+        },
+        {
+          "name": "half_vertical.png",
+          "sha": "6ced0af4bed3267cc0b5e1cd6866d89cd3ae7a19",
+          "size": 961
+        },
+        {
+          "name": "half_vertical_right.png",
+          "sha": "a05d0c1129d80d96c400b21d375896fdaf2c0509",
+          "size": 954
+        },
+        {
+          "name": "mojang.png",
+          "sha": "30c303478af9ffcabbfe57c8442482b47c132bba",
+          "size": 1124
+        },
+        {
+          "name": "piglin.png",
+          "sha": "d32ec415815e09e8fe12993c2971c4636a942e0d",
+          "size": 128
+        },
+        {
+          "name": "rhombus.png",
+          "sha": "de8a1320c01945ce3e4eee885006019e87930b4b",
+          "size": 1046
+        },
+        {
+          "name": "skull.png",
+          "sha": "8a6cc1b329d1f5b50c6ca17c5e629982d9181701",
+          "size": 1201
+        },
+        {
+          "name": "small_stripes.png",
+          "sha": "7104ad3d9f1ba540c851c586eee50d349c72ac2a",
+          "size": 1015
+        },
+        {
+          "name": "square_bottom_left.png",
+          "sha": "761d4921c7fcaad9425e1e22d961b647ee1ed647",
+          "size": 964
+        },
+        {
+          "name": "square_bottom_right.png",
+          "sha": "c646610997cc5d09723e24863c12dfac29c3f534",
+          "size": 957
+        },
+        {
+          "name": "square_top_left.png",
+          "sha": "7c1f1d9c987d2df4284d464869315ab7e6cea1fc",
+          "size": 980
+        },
+        {
+          "name": "square_top_right.png",
+          "sha": "c66452cf081a7670ca8537c97ec1eff2275da46f",
+          "size": 965
+        },
+        {
+          "name": "straight_cross.png",
+          "sha": "b5aee99998b4ea2754d15f550728b8ae1b9a13e4",
+          "size": 1007
+        },
+        {
+          "name": "stripe_bottom.png",
+          "sha": "7c52d0c89b0b9fefe920813918569748ba899190",
+          "size": 953
+        },
+        {
+          "name": "stripe_center.png",
+          "sha": "d7efe29fbea8cae851bb1d639c470262f5cf20c8",
+          "size": 966
+        },
+        {
+          "name": "stripe_downleft.png",
+          "sha": "34f8e7cecea279536eb46eef574e27c51b3616fb",
+          "size": 1094
+        },
+        {
+          "name": "stripe_downright.png",
+          "sha": "0142193537dd622376d5520d926f6bce0069d167",
+          "size": 1094
+        },
+        {
+          "name": "stripe_left.png",
+          "sha": "7b6788ebb093acf9883ec866dfd95700cd31bdae",
+          "size": 957
+        },
+        {
+          "name": "stripe_middle.png",
+          "sha": "37feba229db1a3c625e939121db0b0180013b076",
+          "size": 954
+        },
+        {
+          "name": "stripe_right.png",
+          "sha": "3c89f8a3cc59ed5aaeb80a039f458ec07ae2ece5",
+          "size": 961
+        },
+        {
+          "name": "stripe_top.png",
+          "sha": "5fc5de70f4d0811f96c6660a19038d7ad4e9680e",
+          "size": 951
+        },
+        {
+          "name": "triangle_bottom.png",
+          "sha": "a324a19053d2ee14bcee71671b7f73f6f574bf88",
+          "size": 1147
+        },
+        {
+          "name": "triangle_top.png",
+          "sha": "00f866238effda3b69a8f441f3aa9767831287ea",
+          "size": 1076
+        },
+        {
+          "name": "triangles_bottom.png",
+          "sha": "8e535f598178b976dbe5588c7977fcc11d39e2d5",
+          "size": 1016
+        },
+        {
+          "name": "triangles_top.png",
+          "sha": "4bd0b8b2b683a7e0555ce51391dfc96169068e29",
+          "size": 1050
+        }
+      ]
+    },
+    {
+      "version": "1.21.2",
+      "kind": "shield",
+      "commit": "fdfec38d4bb55f71b988114fba2f94e2fc963089",
+      "folder": "assets/minecraft/textures/entity/shield",
+      "files": [
+        {
+          "name": "base.png",
+          "sha": "263b36831933b3b64aee71acb11a97e6a7ac854f",
+          "size": 166
+        },
+        {
+          "name": "border.png",
+          "sha": "2960341ef6a69227860c9eb5a92f2060a0df92b3",
+          "size": 164
+        },
+        {
+          "name": "bricks.png",
+          "sha": "05df719f6b56ef82b2b30090e06a423f6183d129",
+          "size": 207
+        },
+        {
+          "name": "circle.png",
+          "sha": "ac4d0198fbbf72da04f3dc64221206fe2d32f22a",
+          "size": 187
+        },
+        {
+          "name": "creeper.png",
+          "sha": "d12cac6ad6720f724e72543eddb6d2e69c5a7327",
+          "size": 181
+        },
+        {
+          "name": "cross.png",
+          "sha": "5eccacf509c60ff41adb891128014ccbd0c4938a",
+          "size": 192
+        },
+        {
+          "name": "curly_border.png",
+          "sha": "180bf81e03177e38e331ded8eb33f58ee33bfb03",
+          "size": 190
+        },
+        {
+          "name": "diagonal_left.png",
+          "sha": "245ee154a0f269062781728265ed4516f0a40a76",
+          "size": 196
+        },
+        {
+          "name": "diagonal_right.png",
+          "sha": "d4556e1b2fd354dfd7cadff2233aa51da2664a34",
+          "size": 187
+        },
+        {
+          "name": "diagonal_up_left.png",
+          "sha": "3bf05fabfa77c766221045c34391975841750623",
+          "size": 187
+        },
+        {
+          "name": "diagonal_up_right.png",
+          "sha": "3408349f689fc6e1ea8b5a7d4942c00f49abac15",
+          "size": 197
+        },
+        {
+          "name": "flow.png",
+          "sha": "f369cd5014d5bd1e6784ea4e4ab609c65f921e07",
+          "size": 173
+        },
+        {
+          "name": "flower.png",
+          "sha": "c6668ba8e1e72d478ba1ef3ec06dfdc83a5e3009",
+          "size": 193
+        },
+        {
+          "name": "globe.png",
+          "sha": "13c03860611fcbfa5fbdae0ed94e5dea60ec0a48",
+          "size": 206
+        },
+        {
+          "name": "gradient.png",
+          "sha": "97c97772e1518f807435b008f45749fb00dbd934",
+          "size": 300
+        },
+        {
+          "name": "gradient_up.png",
+          "sha": "7f78720ad8bfdbf2e92f6effea586663e34977e0",
+          "size": 300
+        },
+        {
+          "name": "guster.png",
+          "sha": "465734a39e086afc5c1465c1b1084b1431c3ee0c",
+          "size": 153
+        },
+        {
+          "name": "half_horizontal.png",
+          "sha": "d9475f789cc4a016759651119476afef3e399469",
+          "size": 163
+        },
+        {
+          "name": "half_horizontal_bottom.png",
+          "sha": "c811bf9d0686c3ea822fe417fbc0872ef0c9bf79",
+          "size": 165
+        },
+        {
+          "name": "half_vertical.png",
+          "sha": "c0a2db49576b6f2aeabad7ad9f08d34eef28a3d4",
+          "size": 170
+        },
+        {
+          "name": "half_vertical_right.png",
+          "sha": "5e4d8004fe5c3acdf36b806ec3da7065af848bb6",
+          "size": 169
+        },
+        {
+          "name": "mojang.png",
+          "sha": "a5bac0c36e24bfab143b2678e3fca5bd9a9cf2cf",
+          "size": 201
+        },
+        {
+          "name": "piglin.png",
+          "sha": "0e19797e13d3008ced79667fc1d70521233c67aa",
+          "size": 118
+        },
+        {
+          "name": "rhombus.png",
+          "sha": "3bcd07faca451a8b06bae5c53ab0fa3d5442ba1e",
+          "size": 193
+        },
+        {
+          "name": "skull.png",
+          "sha": "82f1992e1dcd48d41d16041a4c619740548e01b8",
+          "size": 224
+        },
+        {
+          "name": "small_stripes.png",
+          "sha": "0c9b33889edd89b3c9c31959659234115c6c7f45",
+          "size": 167
+        },
+        {
+          "name": "square_bottom_left.png",
+          "sha": "d7e79e8df4feef0e3cb9cfb698f3166d015946d1",
+          "size": 178
+        },
+        {
+          "name": "square_bottom_right.png",
+          "sha": "83092c82be7b93ac41c08a44d8fa74e818d49e0e",
+          "size": 182
+        },
+        {
+          "name": "square_top_left.png",
+          "sha": "b5baa1162b5de3fc3e9172166e80b676c0f4187c",
+          "size": 181
+        },
+        {
+          "name": "square_top_right.png",
+          "sha": "53d89f629ebe2817ebdccec205e73ec49e6a8ad5",
+          "size": 184
+        },
+        {
+          "name": "straight_cross.png",
+          "sha": "22c14d9b8d9ddac9b120c73efacb084d588f5156",
+          "size": 181
+        },
+        {
+          "name": "stripe_bottom.png",
+          "sha": "4765b4fe36d5f95d30a857d759f860b389a48c1d",
+          "size": 170
+        },
+        {
+          "name": "stripe_center.png",
+          "sha": "791d9f54489eeaf45651ae9c00e2b4b839de2ba0",
+          "size": 175
+        },
+        {
+          "name": "stripe_downleft.png",
+          "sha": "8bedb221e0eb0684351c681051d720f3115fd4f8",
+          "size": 198
+        },
+        {
+          "name": "stripe_downright.png",
+          "sha": "4be982a746e196f38447682c5adcbbd0a2438c22",
+          "size": 189
+        },
+        {
+          "name": "stripe_left.png",
+          "sha": "cafc50e7c8fd03e0b77c3d89a29da05b1f26742b",
+          "size": 175
+        },
+        {
+          "name": "stripe_middle.png",
+          "sha": "d704592cff3674e047c721e27dbd555eda9c8572",
+          "size": 180
+        },
+        {
+          "name": "stripe_right.png",
+          "sha": "1df9466862ad7fd3fca70f50fe6003235ad9567d",
+          "size": 173
+        },
+        {
+          "name": "stripe_top.png",
+          "sha": "455bccbc7eb1932811712b051bb56509dd0cea9c",
+          "size": 168
+        },
+        {
+          "name": "triangle_bottom.png",
+          "sha": "16c417542f6afcdd06f4600de50ec42e6ed2393e",
+          "size": 187
+        },
+        {
+          "name": "triangle_top.png",
+          "sha": "8799a0b3cdcaaad9740f7677867d0dd2a211e6c8",
+          "size": 183
+        },
+        {
+          "name": "triangles_bottom.png",
+          "sha": "4e1d09980dcdbb07cb2a8b55c89b11c580a6413c",
+          "size": 184
+        },
+        {
+          "name": "triangles_top.png",
+          "sha": "ca4192dc752d2c078ba6ec5c47f5e558210a1422",
+          "size": 179
+        }
+      ]
+    },
+    {
+      "version": "1.21.11",
+      "kind": "banner",
+      "commit": "c5b876288e0df01b5cd5798434b066ab97eff88c",
+      "folder": "assets/minecraft/textures/entity/banner",
+      "files": [
+        {
+          "name": "base.png",
+          "sha": "2d4d631cbe8f75fa550e93d8e998828eb9d0979c",
+          "size": 825
+        },
+        {
+          "name": "border.png",
+          "sha": "490a8ff07fac4ff97eb0fc507086df37e48d62b2",
+          "size": 636
+        },
+        {
+          "name": "bricks.png",
+          "sha": "6bb6e4e6b4caa7d2a09638b6b299fb148f096a64",
+          "size": 949
+        },
+        {
+          "name": "circle.png",
+          "sha": "eb449ec709e7307a9f6bffac1bc7d59f0b214286",
+          "size": 266
+        },
+        {
+          "name": "creeper.png",
+          "sha": "3f07a04cbc7790eff3aa157d546cc40ce9c13fd5",
+          "size": 345
+        },
+        {
+          "name": "cross.png",
+          "sha": "74203a697ee70ab3d5c1a66056e5ca1b8a2843ac",
+          "size": 754
+        },
+        {
+          "name": "curly_border.png",
+          "sha": "d52ef8ac19f279fac552a0d812f2810ca8e40865",
+          "size": 836
+        },
+        {
+          "name": "diagonal_left.png",
+          "sha": "60fb165892f11ff994070d1f948848707d5cacb1",
+          "size": 664
+        },
+        {
+          "name": "diagonal_right.png",
+          "sha": "66bed17a7b9b2e08ded36c0c0a6cba07586a1d86",
+          "size": 646
+        },
+        {
+          "name": "diagonal_up_left.png",
+          "sha": "ab1cedd33a8d94f578fc8557fb46a28840afc3af",
+          "size": 714
+        },
+        {
+          "name": "diagonal_up_right.png",
+          "sha": "a2ed6c17f1263c78ff736df8f82141ddab2bfc7e",
+          "size": 701
+        },
+        {
+          "name": "flow.png",
+          "sha": "5060a160ebcb329210ec8383f2db77ec981ce519",
+          "size": 246
+        },
+        {
+          "name": "flower.png",
+          "sha": "24e10612652ff57b06b684146679ef450f8ca8ee",
+          "size": 483
+        },
+        {
+          "name": "globe.png",
+          "sha": "cc17e27293860aac6ca59a1787db24f4bb2697ae",
+          "size": 423
+        },
+        {
+          "name": "gradient.png",
+          "sha": "9a373953c9eb5972ff6347b129f2dbbcc88953e6",
+          "size": 1297
+        },
+        {
+          "name": "gradient_up.png",
+          "sha": "3786ac5b3669f2d2f796f89648846dd042515b60",
+          "size": 1311
+        },
+        {
+          "name": "guster.png",
+          "sha": "b7c83ecb76361a8cc326000a9fbd477f2fbd465a",
+          "size": 214
+        },
+        {
+          "name": "half_horizontal.png",
+          "sha": "6da6138f680d566311a42290c1acca8cdee82110",
+          "size": 537
+        },
+        {
+          "name": "half_horizontal_bottom.png",
+          "sha": "6fb3e212141fbcc5803e88e296cc84b8bedd0667",
+          "size": 583
+        },
+        {
+          "name": "half_vertical.png",
+          "sha": "e8f42205aa7043590b3f384a5712a70e8e519cda",
+          "size": 618
+        },
+        {
+          "name": "half_vertical_right.png",
+          "sha": "ec20dac8303aaf715e62194f511b60b75b9bacc4",
+          "size": 577
+        },
+        {
+          "name": "mojang.png",
+          "sha": "4214a07e1cf8ab7acbecb0814dc1cf4d758c2c42",
+          "size": 361
+        },
+        {
+          "name": "piglin.png",
+          "sha": "d32ec415815e09e8fe12993c2971c4636a942e0d",
+          "size": 128
+        },
+        {
+          "name": "rhombus.png",
+          "sha": "84ba5349d480ba7e46b21d3180c258be8bab912d",
+          "size": 382
+        },
+        {
+          "name": "skull.png",
+          "sha": "fc286dbaaa6b1e78f09b97c88bfd12772f0426e7",
+          "size": 437
+        },
+        {
+          "name": "small_stripes.png",
+          "sha": "cfb9d57ea915c7130980ea9d4c18508afb2f35e5",
+          "size": 678
+        },
+        {
+          "name": "square_bottom_left.png",
+          "sha": "7cb3fd025a87bea2d576387e6f3b2edbb0007948",
+          "size": 318
+        },
+        {
+          "name": "square_bottom_right.png",
+          "sha": "440efbb39bd686eb3f483c0f6bd13a2cadcaec1c",
+          "size": 320
+        },
+        {
+          "name": "square_top_left.png",
+          "sha": "6cac5ce8415400046dbf5ec84559bf04491941b8",
+          "size": 292
+        },
+        {
+          "name": "square_top_right.png",
+          "sha": "3d1565d01da311d4ec64b5190083f6eca9048afc",
+          "size": 294
+        },
+        {
+          "name": "straight_cross.png",
+          "sha": "da90a837b6b51277c74df990a3b8548498c59935",
+          "size": 426
+        },
+        {
+          "name": "stripe_bottom.png",
+          "sha": "805c62b61e17be2641a29c5e68c2f7d75afac56c",
+          "size": 475
+        },
+        {
+          "name": "stripe_center.png",
+          "sha": "5096e7b2a176b11e646d26e39cb74ca3fb27aebf",
+          "size": 419
+        },
+        {
+          "name": "stripe_downleft.png",
+          "sha": "796ea04c531cebecc8db56e0b249a431ddecf818",
+          "size": 570
+        },
+        {
+          "name": "stripe_downright.png",
+          "sha": "346d0c968f7ad68b0a12023df074c20e3b62cee3",
+          "size": 574
+        },
+        {
+          "name": "stripe_left.png",
+          "sha": "8d6212f6ce44d750e6fb14096d8fc3dbd694a4bf",
+          "size": 474
+        },
+        {
+          "name": "stripe_middle.png",
+          "sha": "ce2000e17734b4fbdd8a78be6aa0b83ec38adb74",
+          "size": 230
+        },
+        {
+          "name": "stripe_right.png",
+          "sha": "d435d5e6d873b39154fc1fea57eb761c71344e76",
+          "size": 449
+        },
+        {
+          "name": "stripe_top.png",
+          "sha": "4a4cc28b730eff1e147989877c8792b155a657f6",
+          "size": 413
+        },
+        {
+          "name": "triangle_bottom.png",
+          "sha": "5dc739855a1484e10e5149a8fb9f91b72e2d3141",
+          "size": 661
+        },
+        {
+          "name": "triangle_top.png",
+          "sha": "ea0e2b001690d1191fa3c858aef339de3bb80a22",
+          "size": 465
+        },
+        {
+          "name": "triangles_bottom.png",
+          "sha": "b194c2d1299c76cd6b4f692c3718741f5cc1fac0",
+          "size": 359
+        },
+        {
+          "name": "triangles_top.png",
+          "sha": "7d7d68210be1367556cf21a83c5ac1474a9215d6",
+          "size": 312
+        }
+      ]
+    },
+    {
+      "version": "1.21.11",
+      "kind": "shield",
+      "commit": "c5b876288e0df01b5cd5798434b066ab97eff88c",
+      "folder": "assets/minecraft/textures/entity/shield",
+      "files": [
+        {
+          "name": "base.png",
+          "sha": "88e2c4a7d5b2ada4afdc917b6f2fb23899163dab",
+          "size": 158
+        },
+        {
+          "name": "border.png",
+          "sha": "67e338b53c4619126d1d9ace478dbfc6d273ea4a",
+          "size": 141
+        },
+        {
+          "name": "bricks.png",
+          "sha": "c158a008d59fd54104b9ed40cc496f289c5389d1",
+          "size": 168
+        },
+        {
+          "name": "circle.png",
+          "sha": "3cd5e9ac76f6087eb869fdbc586bef9232a6632a",
+          "size": 116
+        },
+        {
+          "name": "creeper.png",
+          "sha": "99fc81597e37887c0e0cf9d3fa103a2b45ea0ec5",
+          "size": 117
+        },
+        {
+          "name": "cross.png",
+          "sha": "cdb94665cea92103cde1b3c8f8e8f0471459b775",
+          "size": 150
+        },
+        {
+          "name": "curly_border.png",
+          "sha": "21a01b0454ced8b596b4a1984aa24574e8ebdeb8",
+          "size": 179
+        },
+        {
+          "name": "diagonal_left.png",
+          "sha": "21e8eff04a3a482d5e7ae486b6eb10b20404ef9e",
+          "size": 162
+        },
+        {
+          "name": "diagonal_right.png",
+          "sha": "9eed7783b60b57fc1a5326be8c2e17996b70fe34",
+          "size": 161
+        },
+        {
+          "name": "diagonal_up_left.png",
+          "sha": "9b42a2a7796730d49724156d4bc20caa705bead5",
+          "size": 164
+        },
+        {
+          "name": "diagonal_up_right.png",
+          "sha": "d5d224be2a09cde2c32cb87204847d6046c431da",
+          "size": 175
+        },
+        {
+          "name": "flow.png",
+          "sha": "a51fe81e4c0da165cf9e4e4c89a1fcc88490eb3c",
+          "size": 154
+        },
+        {
+          "name": "flower.png",
+          "sha": "51a8d34b569bcf97fc1ffb59a003b922c85f9ca2",
+          "size": 122
+        },
+        {
+          "name": "globe.png",
+          "sha": "eee05012a5eceb4bc6886b5e496629ee5c9eca52",
+          "size": 137
+        },
+        {
+          "name": "gradient.png",
+          "sha": "c269b5a2fd53b1d8df3bef89619659b70b853839",
+          "size": 280
+        },
+        {
+          "name": "gradient_up.png",
+          "sha": "7b38538a8beb984be8ea3986c6983543084d218c",
+          "size": 278
+        },
+        {
+          "name": "guster.png",
+          "sha": "68f3ef42b6316db7c3558ac11f0b937e14dc64a5",
+          "size": 137
+        },
+        {
+          "name": "half_horizontal.png",
+          "sha": "5fdd0274b55e4e1189186bc77f25b757a9102f21",
+          "size": 129
+        },
+        {
+          "name": "half_horizontal_bottom.png",
+          "sha": "d04ed4cf11723c6e5cf08f1dc5277854cd5303b4",
+          "size": 143
+        },
+        {
+          "name": "half_vertical.png",
+          "sha": "8a0d6f3538fb5ad9b048fd567b6f2190797b7707",
+          "size": 136
+        },
+        {
+          "name": "half_vertical_right.png",
+          "sha": "ec0f64d4f31aed92b1b5d53f0e6a4aa0c8e1ea8b",
+          "size": 134
+        },
+        {
+          "name": "mojang.png",
+          "sha": "02c025fd1d4270042d856e247dba0780da084121",
+          "size": 134
+        },
+        {
+          "name": "piglin.png",
+          "sha": "74ecd1f801e9724e3036ea2ba5eb3de00386aca9",
+          "size": 101
+        },
+        {
+          "name": "rhombus.png",
+          "sha": "9b4f128f3ff0426950d024a35b3844cb28656708",
+          "size": 126
+        },
+        {
+          "name": "skull.png",
+          "sha": "59faecf52cdc52e279d6382440173e9c6c9914e4",
+          "size": 153
+        },
+        {
+          "name": "small_stripes.png",
+          "sha": "c1e9685a7076e2fc4bc0ba2635860cab52d5f960",
+          "size": 145
+        },
+        {
+          "name": "square_bottom_left.png",
+          "sha": "60dab708acb46a6ff3a8d6a313cec098b875b2d1",
+          "size": 130
+        },
+        {
+          "name": "square_bottom_right.png",
+          "sha": "05d2d87483ad71e9c871d19625b7518d64f1d487",
+          "size": 128
+        },
+        {
+          "name": "square_top_left.png",
+          "sha": "577bf17ab48a82ea8f91c3b719ee30d149e1ba27",
+          "size": 120
+        },
+        {
+          "name": "square_top_right.png",
+          "sha": "3de2d69ee7754eed861cb8bc32a028181339187b",
+          "size": 124
+        },
+        {
+          "name": "straight_cross.png",
+          "sha": "8755f07f3547776eba35876d5210f1cdd1e8da47",
+          "size": 127
+        },
+        {
+          "name": "stripe_bottom.png",
+          "sha": "5821e3c0d93b39ffa65cb21e808b531c1cc70c40",
+          "size": 142
+        },
+        {
+          "name": "stripe_center.png",
+          "sha": "c2d1b35ee84547c7c9d67b79586b8720e4cd6fa7",
+          "size": 128
+        },
+        {
+          "name": "stripe_downleft.png",
+          "sha": "6190c0608eab3360c5d60634f5ac876b46ecd866",
+          "size": 136
+        },
+        {
+          "name": "stripe_downright.png",
+          "sha": "2724735c2e740770ba5b17770714f48b8733d887",
+          "size": 133
+        },
+        {
+          "name": "stripe_left.png",
+          "sha": "e239fafbcf2cb099a21d5bcb4435538bd8ccfb42",
+          "size": 139
+        },
+        {
+          "name": "stripe_middle.png",
+          "sha": "b8e65567b3cdde3add46b65687727b20cdd900f1",
+          "size": 117
+        },
+        {
+          "name": "stripe_right.png",
+          "sha": "477a103fa190373664639b2c03337f08c28f0379",
+          "size": 136
+        },
+        {
+          "name": "stripe_top.png",
+          "sha": "95312c352c5732aad802bc8a516c08e4b0371a26",
+          "size": 130
+        },
+        {
+          "name": "triangle_bottom.png",
+          "sha": "01126331e24e83bc571fd291771c5af17d1c6a88",
+          "size": 149
+        },
+        {
+          "name": "triangle_top.png",
+          "sha": "9570fd4cc5c67d7bb2db1f11072762dba26dd682",
+          "size": 142
+        },
+        {
+          "name": "triangles_bottom.png",
+          "sha": "e3768bab8c7238ce27da65acc22cd5697ef3aa07",
+          "size": 136
+        },
+        {
+          "name": "triangles_top.png",
+          "sha": "f20dc5305109891dcfe34500c934c69e9d42cc1b",
+          "size": 129
+        }
+      ]
+    }
+  ]
+}
