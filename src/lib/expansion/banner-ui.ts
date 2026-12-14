@@ -5,6 +5,12 @@ export function mountBanner(root:HTMLElement){
  const mode=q<HTMLSelectElement>('[data-mode]'),base=q<HTMLSelectElement>('[data-base]'),pattern=q<HTMLSelectElement>('[data-pattern]'),dye=q<HTMLSelectElement>('[data-dye]'),status=q<HTMLElement>('[data-status]'),canvas=q<HTMLCanvasElement>('[data-preview]');
  const edition=q<HTMLSelectElement>('[data-edition]');
  let design=emptyDesign(),past:BannerDesignV1[]=[],future:BannerDesignV1[]=[];
+ const picker=q<HTMLDetailsElement>('[data-pattern-picker]'),tiles=q<HTMLElement>('[data-pattern-options]');
+ const patternTiles=new Map<Pattern,{button:HTMLButtonElement;canvas:HTMLCanvasElement;label:HTMLElement}>();
+ for(const p of PATTERNS){const button=document.createElement('button'),preview=document.createElement('canvas'),label=document.createElement('span');button.type='button';button.dataset.patternTile=p;button.setAttribute('aria-label',p.replaceAll('_',' '));button.setAttribute('aria-pressed','false');preview.width=12;preview.height=20;preview.setAttribute('aria-hidden','true');label.textContent=p.replaceAll('_',' ');button.append(preview,label);button.addEventListener('click',()=>{pattern.value=p;updatePickerSelection();});tiles.append(button);patternTiles.set(p,{button,canvas:preview,label});}
+ function updatePickerSelection(){for(const [p,t] of patternTiles)t.button.setAttribute('aria-pressed',String(p===pattern.value));}
+ function renderPicker(){updatePickerSelection();if(!picker.open)return;const full=design.layers.length>=(design.mode==='survival'?6:16);for(const [p,t] of patternTiles){t.button.disabled=full;const template=templateFor(p,design.edition);t.label.textContent=p.replaceAll('_',' ')+(template?' *':'');t.button.title=template??'Standard pattern';const next=full?design:{...design,layers:[...design.layers,{pattern:p,dye:dye.value as Dye}]};const pixels=schematic(next,12,20,shield).pixels,ctx=t.canvas.getContext('2d');if(ctx)for(let i=0;i<pixels.length;i++){ctx.fillStyle=DYE_COLORS[DYES[pixels[i]]];ctx.fillRect(i%12,Math.floor(i/12),1,1);}}}
+ picker.addEventListener('toggle',renderPicker);pattern.addEventListener('change',updatePickerSelection);dye.addEventListener('change',renderPicker);
  const snapshot=(d:BannerDesignV1)=>validateBanner(d);
  function save(){try{localStorage.setItem(key,JSON.stringify(design));return true;}catch{return false;}}
  try{const stored=localStorage.getItem(key);if(stored)design=validateBanner(JSON.parse(stored));}catch{status.textContent='Invalid or unavailable saved design; blank design opened.';}
@@ -38,7 +44,7 @@ export function mountBanner(root:HTMLElement){
    line('Materials: '+Object.entries(rec.items).map(([k,v])=>v+' × '+k.replaceAll('_',' ')).join('; '));
    if(shield)line('Combine the finished banner with one undecorated shield in a crafting grid.');
   }
-  q<HTMLTextAreaElement>('[data-command]').value=design.edition==='java'?javaCommand(design,shield):'Bedrock: follow the loom recipe above. Java component commands are incompatible.';q<HTMLButtonElement>('[data-copy]').disabled=design.edition==='bedrock';
+  q<HTMLTextAreaElement>('[data-command]').value=design.edition==='java'?javaCommand(design,shield):'Bedrock: follow the loom recipe above. Java component commands are incompatible.';q<HTMLButtonElement>('[data-copy]').disabled=design.edition==='bedrock';renderPicker();
  }
  const on=(s:string,fn:()=>void)=>q<HTMLButtonElement>(s).addEventListener('click',fn);
  edition.addEventListener('change',()=>{const e=edition.value as BannerDesignV1['edition'];apply({...design,edition:e,gameVersion:e==='java'?'1.21.1':'1.21.0',mode:e==='bedrock'?'survival':design.mode});});
