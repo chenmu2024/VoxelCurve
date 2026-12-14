@@ -1,4 +1,4 @@
-import {blockById,eligibleBlocks,hexToRGB} from '../../data/expansion/blocks-v1';
+import {blockById,eligibleBlocks} from '../../data/expansion/blocks-v1';
 export type PaletteMode='palette'|'gradient';
 export type PaletteProject={schemaVersion:2;edition:'java';gameVersion:'1.21.1';mode:PaletteMode;family:string;layout:'wall'|'floor'|'stripes';targets:string[];blocks:string[];locked:number[];gradient?:{from:string;to:string;steps:number;unique:boolean;startId:string;endId:string}};
 const color=(v:unknown):v is string=>typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v);
