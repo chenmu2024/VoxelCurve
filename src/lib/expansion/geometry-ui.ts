@@ -6,6 +6,7 @@ export function mountGeometry(root:HTMLElement){
  const find=<T extends Element>(q:string)=>{const el=root.querySelector<T>(q);if(!el)throw new Error('Missing geometry control: '+q);return el;};
  const form=find<HTMLFormElement>('form'),shape=find<HTMLSelectElement>('[name=shape]'),w=find<HTMLInputElement>('[name=width]'),h=find<HTMLInputElement>('[name=height]'),d=find<HTMLInputElement>('[name=depth]'),style=find<HTMLSelectElement>('[name=style]'),thickness=find<HTMLInputElement>('[name=thickness]');
  const canvas=find<HTMLCanvasElement>('[data-exp-canvas]'),ctx=canvas.getContext('2d'),layer=find<HTMLInputElement>('[data-exp-layer]'),view=find<HTMLSelectElement>('[data-exp-view]'),status=find<HTMLElement>('[data-exp-status]'),cancel=find<HTMLButtonElement>('[data-exp-cancel]'),textBtn=find<HTMLButtonElement>('[data-exp-text]'),pngBtn=find<HTMLButtonElement>('[data-exp-png]');
+ const layerNumber=root.querySelector<HTMLInputElement>('[data-exp-layer-number]');
  const openBase=find<HTMLInputElement>('[name=openBottom]'),baseField=find<HTMLElement>('[data-exp-base-field]');
  let current:ShapeResult|undefined,worker:Worker|undefined,completed:number[]=[],digest='',timer:ReturnType<typeof setTimeout>|undefined;
  const progressPrefix='vc:exp:progress2:';
@@ -33,6 +34,8 @@ export function mountGeometry(root:HTMLElement){
  function draw(){
   if(!current)return;
   const result=current,{width,height,depth}=result.params,y=Number(layer.value),mode=view.value;
+  find<HTMLElement>('[data-exp-dimensions]').textContent=width+' × '+height+' × '+depth+' blocks · '+(result.params.filled?'filled':'hollow, '+result.params.thickness+'-block wall');
+  if(layerNumber){layerNumber.max=String(height);layerNumber.value=String(y+1);}
   find<HTMLElement>('[data-exp-total]').textContent=result.blockCount.toLocaleString('en-US');
   find<HTMLElement>('[data-exp-stacks]').textContent='64-block stacks: '+Math.floor(result.blockCount/64)+' + '+result.blockCount%64+' loose';
   find<HTMLElement>('[data-exp-layer-label]').textContent=(y+1)+' / '+height;
@@ -54,6 +57,10 @@ export function mountGeometry(root:HTMLElement){
  }
  function download(blob:Blob,name:string){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
  form.addEventListener('submit',e=>{e.preventDefault();generate();});
+ for(const btn of root.querySelectorAll<HTMLButtonElement>('[data-exp-diameter]'))btn.addEventListener('click',()=>{shape.value='sphere';w.value=btn.dataset.expDiameter!;style.value='hollow';thickness.value='1';sync();generate();});
+ function jumpTo(y:number){if(!current)return;layer.value=String(Math.max(0,Math.min(current.params.height-1,y)));view.value='layer';draw();}
+ layerNumber?.addEventListener('change',()=>{if(layerNumber&&current){const n=layerNumber.valueAsNumber;jumpTo(Number.isInteger(n)?n-1:Number(layer.value));}});
+ for(const btn of root.querySelectorAll<HTMLButtonElement>('[data-exp-jump]'))btn.addEventListener('click',()=>{if(current)jumpTo(btn.dataset.expJump==='first'?0:btn.dataset.expJump==='middle'?Math.floor((current.params.height-1)/2):current.params.height-1);});
  shape.addEventListener('change',sync);w.addEventListener('input',sync);style.addEventListener('change',sync);
  cancel.addEventListener('click',()=>{stop();status.textContent='Calculation cancelled. Previous blueprint preserved.';});
  layer.addEventListener('input',draw);view.addEventListener('change',draw);
