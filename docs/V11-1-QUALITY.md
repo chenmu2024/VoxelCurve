@@ -7,3 +7,5 @@ Base: production 153244e3b1d117d42b9bf32ea84e1462034b15dc (25 live routes).
 - No production merge until complete acceptance; keep existing 25 URLs and original game export policy.
 
 - Gallery: add 105 authored compositions before normalized pixel deduplication, retaining old 40 designs. Actual distinct count computed from 24×40 schematic normalized color identity; do not claim 100 distinct until observed. Search, theme filters, material lists and reusable template details; compact SVG paths. Animal/flag-inspired labels deliberately avoid exact-appearance claims. Keyword source: original 244 gallery candidates; selected heart, flowers, water drop, fish, cat, skull, star, sword, architecture. Exact recognizable real-game recipes still need verification. No new topic URLs.
+
+- Glyphs: choose highest measured foreground overlap among original beam candidate, zero-penalty candidate and selected manually authored strokes. Enforce 65% schematic threshold; unsupported characters cannot enter full-word export or print. Counts are generated from actual scores, not hard-coded. Game appearance still unverified. Added browser tests for supported and unavailable characters.

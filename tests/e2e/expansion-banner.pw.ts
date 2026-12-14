@@ -7,8 +7,9 @@ test('banner survival limit, undo, persistence and command mode',async({page})=>
  await page.locator('[data-mode]').selectOption('survival');await expect(page.locator('[data-mode]')).toHaveValue('command');
 });
 test('letters combine distinct banner recipes and materials',async({page})=>{
- await page.goto('/minecraft-banner-letters');await expect(page.locator('[data-glyph]')).toHaveCount(36);await page.locator('#letter-text').fill('AB 12');
- await expect(page.locator('[data-letter-result] a')).toHaveCount(4);await expect(page.locator('[data-letter-materials]')).toContainText('4 × stick');
+ await page.goto('/minecraft-banner-letters');await expect(page.locator('[data-glyph]')).toHaveCount(36);const chars=await page.locator('[data-glyph-available="true"]').evaluateAll(els=>els.map(e=>e.getAttribute('data-glyph')!));expect(chars.length).toBeGreaterThanOrEqual(2);await page.locator('#letter-text').fill(chars.slice(0,2).join(' '));
+ await expect(page.locator('[data-letter-result] a')).toHaveCount(2);await expect(page.locator('[data-letter-materials]')).toContainText('2 × stick');await expect(page.locator('[data-letter-export]')).toBeEnabled();
+ const missing=await page.locator('[data-glyph-available="false"]').first().getAttribute('data-glyph').catch(()=>null);if(missing){await page.locator('#letter-text').fill(chars[0]+missing);await expect(page.locator('[data-letter-status]')).toContainText('Unavailable characters');await expect(page.locator('[data-letter-export]')).toBeDisabled();}
  await page.locator('#letter-fg').selectOption('white');await expect(page.locator('[data-letter-status]')).toContainText('different');
 });
 test('local image worker returns editable design',async({page})=>{
@@ -17,4 +18,9 @@ test('local image worker returns editable design',async({page})=>{
  await page.locator('#fit-file').setInputFiles({name:'sample.png',mimeType:'image/png',buffer:Buffer.from(png,'base64')});
  await page.locator('[data-fit-run]').click();await expect(page.locator('[data-fit-edit]')).toBeVisible({timeout:35000});await expect(page.locator('[data-fit-score]')).toHaveText('100.0%');
  await page.locator('[data-fit-edit]').click();await expect(page.locator('[data-base]')).toHaveValue('red');
+});
+
+test('gallery searches specific designs and shows recipe material counts',async({page})=>{
+ await page.goto('/minecraft-banner-designs');expect(await page.locator('[data-banner-id]').count()).toBeGreaterThanOrEqual(100);
+ await page.locator('#banner-search').fill('heart');expect(await page.locator('[data-banner-id]:visible').count()).toBeGreaterThan(0);await expect(page.locator('[data-banner-id]:visible').first()).toContainText('Materials:');await page.locator('#banner-search').fill('not-a-real-banner-xyz');await expect(page.locator('[data-banner-id]:visible')).toHaveCount(0);
 });

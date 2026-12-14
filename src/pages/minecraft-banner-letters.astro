@@ -4,23 +4,23 @@ import {breadcrumbSchema,softwareSchema} from '../lib/schema';
 import {generateGlyphs} from '../data/expansion/banner-glyphs';
 import {DYES,DYE_COLORS,schematic} from '../core/expansion/banner-v1';
 import {FIT_WIDTH,FIT_HEIGHT} from '../core/expansion/banner-fit-v1';
-const name='Minecraft Banner Letters',title=name+' & Numbers – VoxelCurve',description='Create one banner per letter or number and combine them into words, with survival loom recipes and material totals.',canonical='https://voxelcurve.com/minecraft-banner-letters';
+const name='Minecraft Banner Letters',title=name+' & Numbers – VoxelCurve',description='Preview Minecraft alphabet and number banner candidates, combine supported letters into words and calculate survival loom materials.',canonical='https://voxelcurve.com/minecraft-banner-letters';
 const schemas=[breadcrumbSchema([{name:'VoxelCurve',url:'https://voxelcurve.com/'},{name,url:canonical}]),softwareSchema({name:'VoxelCurve '+name,url:canonical,description,featureList:['Letter and digit approximations','Multi-banner text','Material totals']})];
-const glyphs=generateGlyphs();
+const glyphs=generateGlyphs();const available=glyphs.filter(g=>g.available);
 ---
 <BaseLayout {title} {description} {canonical} {schemas} noindex={true}>
 <div class="hero container"><span class="eyebrow">Banners &amp; shields · Letter recipes</span><h1>{name}</h1><p>{description}</p></div>
 <section class="section"><div class="container" data-letter-workspace data-glyphs={JSON.stringify(glyphs)}>
 <div class="letter-controls"><div class="field"><label for="letter-text">Text · A–Z, 0–9</label><input id="letter-text" maxlength="24" value="BUILD"/></div><div class="field"><label for="letter-fg">Letter dye</label><select id="letter-fg">{DYES.map(d=><option value={d} selected={d==='black'}>{d.replaceAll('_',' ')}</option>)}</select></div><div class="field"><label for="letter-bg">Background dye</label><select id="letter-bg">{DYES.map(d=><option value={d}>{d.replaceAll('_',' ')}</option>)}</select></div></div>
-<div data-letter-result class="letter-result" aria-label="Text banner preview"></div><p data-letter-status role="status"></p><p data-letter-materials aria-live="polite"></p><button type="button" class="btn" data-letter-export>Export word recipes (JSON)</button>
-<h2>Alphabet and number recipes</h2><p>These 36 candidates are generated from at most six schematic loom masks, not printed text. The overlap score compares the foreground with a target glyph; low scores mean the letter may be hard to recognize. Every character is a separate banner. Game appearance is not yet verified.</p>
-<div class="letter-grid">{glyphs.map(g=>{const {pixels}=schematic(g.design,FIT_WIDTH,FIT_HEIGHT);return <article data-glyph={g.char}><svg viewBox="0 0 12 20" role="img" aria-label={'Schematic candidate '+g.char}>{DYES.filter(d=>d==='white'||d==='black').map(d=><path fill={DYE_COLORS[d]} data-glyph-color={d} d={Array.from(pixels,(v,i)=>DYES[v]===d?'M'+i%12+' '+Math.floor(i/12)+'h1v1h-1z':'').join('')}/>)}</svg><h3>{g.char}</h3><p>{g.design.layers.length} layers · {Math.round(g.match*100)}% foreground overlap</p>{g.match<.65&&<p>Low resemblance</p>}<ol>{g.design.layers.map(l=><li>{l.dye} {l.pattern.replaceAll('_',' ')}</li>)}</ol><a class="btn" data-glyph-open={g.char} href={'/minecraft-banner-maker#bn1-'+encodeURIComponent(JSON.stringify(g.design))}>Edit recipe</a></article>;})}</div>
+<div data-letter-result class="letter-result" aria-label="Text banner preview"></div><p data-letter-status role="status"></p><p data-letter-materials aria-live="polite"></p><button type="button" class="btn" data-letter-export disabled>Export word recipes (JSON)</button> <button type="button" class="btn" data-letter-print disabled>Print word recipes</button>
+<h2>Alphabet and number recipes</h2><p>{available.length} of 36 characters meet the schematic overlap threshold (65%). The others are unavailable for word recipes, not claimed as readable letters. Every character is a separate banner; all supported candidates use at most six layers. Scores compare an original target glyph with the rendered approximation, not real game appearance.</p>
+<div class="letter-grid">{glyphs.map(g=>{const {pixels}=schematic(g.design,FIT_WIDTH,FIT_HEIGHT);return <article data-glyph={g.char} data-glyph-available={String(g.available)}><svg viewBox="0 0 12 20" role="img" aria-label={'Schematic candidate '+g.char}>{DYES.filter(d=>d==='white'||d==='black').map(d=><path fill={DYE_COLORS[d]} data-glyph-color={d} d={Array.from(pixels,(v,i)=>DYES[v]===d?'M'+i%12+' '+Math.floor(i/12)+'h1v1h-1z':'').join('')}/>)}</svg><h3>{g.char}</h3><p>{g.design.layers.length} layers · {Math.round(g.match*100)}% foreground overlap</p>{g.available?<><p>Schematic candidate · game appearance unverified</p><ol>{g.design.layers.map(l=><li>{l.dye} {l.pattern.replaceAll('_',' ')}</li>)}</ol><a class="btn" data-glyph-open={g.char} href={'/minecraft-banner-maker#bn1-'+encodeURIComponent(JSON.stringify(g.design))}>Edit recipe</a></>:<p>Unavailable: insufficient resemblance for a word recipe.</p>}</article>;})}</div>
 </div></section>
 </BaseLayout>
 <style>
 .letter-controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px}
 .letter-result{display:flex;flex-wrap:wrap;gap:8px;min-height:100px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
-.letter-result :global(a){display:grid;justify-items:center;font-size:12px}
+.letter-result :global(.letter-unavailable){border:1px dashed var(--line);padding:10px;align-self:center}.letter-result :global(a){display:grid;justify-items:center;font-size:12px}
 .letter-result :global(canvas){width:48px;height:80px;image-rendering:pixelated}
 .letter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .letter-grid article{border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
@@ -28,6 +28,7 @@ const glyphs=generateGlyphs();
 .letter-grid p,.letter-grid li{font-size:12px;overflow-wrap:anywhere}
 .letter-grid ol{padding-left:20px}
 @media(max-width:600px){.letter-controls{grid-template-columns:1fr}.letter-grid{grid-template-columns:1fr 1fr}.letter-grid article{padding:12px}}
+@media print{.letter-controls,.letter-grid,[data-letter-export],[data-letter-print]{display:none}.letter-result{background:white;color:black}}
 </style>
 <script>
 import {mountLetters} from '../lib/expansion/letters-ui';

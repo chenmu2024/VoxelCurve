@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import {breadcrumbSchema} from '../lib/schema';
 import {presets,uniqueMotifCount} from '../data/expansion/banner-designs';
 import {schematic,DYES,DYE_COLORS,recipe} from '../core/expansion/banner-v1';
-const name='Minecraft Banner Designs',title=name+' – Building Decoration Library | VoxelCurve',description='Browse '+presets.length+' Minecraft banner ideas with editable Java 1.21.1 loom recipes, color filters and material lists.',canonical='https://voxelcurve.com/minecraft-banner-designs';
+const name='Minecraft Banner Designs',title=name+' – Building Decoration Library | VoxelCurve',description='Browse '+presets.length+' Minecraft banner ideas with editable Java 1.21.1 loom recipes, theme filters and material lists.',canonical='https://voxelcurve.com/minecraft-banner-designs';
 const schemas=[breadcrumbSchema([{name:'VoxelCurve',url:'https://voxelcurve.com/'},{name,url:canonical}])];
 ---
 <BaseLayout {title} {description} {canonical} {schemas} noindex={true}>
