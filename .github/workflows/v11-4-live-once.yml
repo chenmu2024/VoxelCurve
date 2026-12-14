@@ -1,0 +1,35 @@
+name: V11.4 one-time production verification
+on:
+  push:
+    branches: [qa/v11-4-live]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/release-check.mjs
+      - name: Verify actual deployed exact-version choices and evidence
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const drift=JSON.parse(fs.readFileSync('qa-seo/seo-drift.json','utf8'));
+          console.log('SEO drift:',JSON.stringify(drift));
+          if(drift.status!=='COMPARED'||drift.compared_routes!==25||drift.findings.length||drift.unknown.length)throw Error('Unexpected drift');
+          const versions=html=>html.includes('data-game-version')&&['1.21.1','1.21.2','1.21.11','1.21.0'].every(v=>html.includes('value="'+v+'"'))&&html.includes('data-version-evidence');
+          const checks=[['/minecraft-banner-maker',versions],['/minecraft-shield-maker',versions],['/minecraft-banner-patterns',h=>h.includes('4,320 total')&&h.includes('49240709355')&&h.includes('field_masoned_banner_pattern')]];
+          for(const [path,verify] of checks){const r=await fetch('https://voxelcurve.com'+path,{redirect:'manual',signal:AbortSignal.timeout(15000)});const ok=r.status===200&&verify(await r.text());console.log((ok?'PASS':'FAIL')+' V11.4 deployed '+path);if(!ok)process.exitCode=1;}
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v11-4-live-evidence
+          path: qa-seo/
+          retention-days: 7
