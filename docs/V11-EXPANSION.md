@@ -32,3 +32,6 @@ Added all 12 missing schematic masks (42 total); gradient is binary dither, embl
 
 ## SEO release preparation
 Reconciled original 1102 unique keyword rows and 15 page plan; documented 623 candidate assignments, 105 held, old overlaps and intent limitations in docs/V11-KEYWORD-REVIEW.md. Central release flag false, conditional navigation/home links and generated sitemap, route consistency checks in existing audit. Gallery filters and shield supporting recipe. Existing SEO lock unchanged. CI and actual screenshot/game validation pending. Do not enable until scope is accepted.
+
+## Visual acceptance preparation
+Source plan requires 1440/1024/768/390/320 actual screenshots. Scoped expansion chrome reconciles inherited dark panels and white previews, overrides conflicting tablet/mobile layouts without modifying old workspace rules, adds scroll region to pattern table and dark navigation dropdown. Existing CI additionally builds a temporary release-enabled candidate and captures 125 Chromium viewport screenshots with route metrics, horizontal overflow and page errors in an advisory artifact. This does not modify the branch release flag. Actual screenshots and measurements must be inspected; no visual approval or real game import claimed.
