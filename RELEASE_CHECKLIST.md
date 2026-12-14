@@ -257,3 +257,7 @@ Decide:
 - invest further only if search data justifies it.
 
 Avoid redesigning VoxelCurve without evidence after release.
+
+
+## V11 release-candidate supplement (2026-12-14)
+The legacy FINAL_STANDARD.txt remains frozen for the original 10 URLs and Geometry V4. The approved expansion request is implemented separately, with 15 new routes in V11_RELEASE.json and the bounded changes documented in docs/V11-RELEASE-EVIDENCE.md. Candidate activation is on the feature branch only. Verify all new routes and retain original CI/production checks. New multi-material game formats stay QA-only until actual Litematica/WorldEdit import; no claim of in-game verification. Banner recipes and command syntax remain explicitly versioned and unverified in-game. The real game checks and the resulting scope difference must be reported, not treated as passed. No new analytics, ads, infrastructure, or release service.

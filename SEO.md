@@ -254,3 +254,7 @@ Cannibalization is managed through:
 - no duplicate synonym landing pages.
 
 Actual query overlap should be judged later using Search Console data, not by banning a term from appearing on more than one page.
+
+
+## V11 bounded expansion
+Retain existing canonical and locked SEO baseline for all ten legacy URLs. The 15 new routes and primary intent are listed in V11_RELEASE.json; see docs/V11-KEYWORD-REVIEW.md for 623 mapped candidates, 105 held, 210 excluded to other site, and 29 rejected. One generated sitemap with 25 URLs when active. No claim of rankings or full exact-intent coverage; preserve original homepage intent and fragment behavior.

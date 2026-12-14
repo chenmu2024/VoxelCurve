@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {breadcrumbSchema} from '../lib/schema';
+const title='Minecraft Building Tools – VoxelCurve',description='Explore geometry generators, banner and shield design tools, block palettes and the building workspace.',canonical='https://voxelcurve.com/tools';
+const schemas=[breadcrumbSchema([{name:'VoxelCurve',url:'https://voxelcurve.com/'},{name:'Building Tools',url:canonical}])];
+const groups=[["Geometry",[["/","Circle Generator"],["/minecraft-circle-chart","Circle Chart"],["/minecraft-dome-generator","Dome Generator"],["/minecraft-oval-generator","Oval Generator"],["/how-to-make-a-circle-in-minecraft","Circle Guide"],["/minecraft-sphere-generator","Sphere & Ellipsoid"],["/minecraft-arch-generator","Arch Generator"],["/minecraft-cone-generator","Cone Generator"]]],["Banners & Shields",[["/minecraft-banner-maker","Banner Maker"],["/minecraft-shield-maker","Shield Maker"],["/minecraft-banner-designs","Banner Designs"],["/minecraft-banner-letters","Banner Letters & Numbers"],["/minecraft-banner-patterns","Banner Patterns"],["/minecraft-image-to-banner","Image to Banner"]]],["Block Palettes",[["/minecraft-block-palettes","Block Palette Library"],["/minecraft-block-palette-generator","Block Palette Generator"],["/minecraft-block-gradient-generator","Block Gradient Generator"],["/minecraft-block-colors","Block Color Explorer"]]],["Build Planner",[["/minecraft-build-planner","Build Workspace"]]]] as const;
+---
+<BaseLayout {title} {description} {canonical} {schemas} noindex={true}>
+<div class="hero container"><span class="eyebrow">Precision voxel workspace</span><h1>Minecraft Building Tools</h1><p>Plan exact shapes, decorate buildings, choose materials and assemble construction blueprints.</p></div>
+{groups.map(([name,items])=><section class="section" id={name.toLowerCase().replaceAll(' ','-').replaceAll('&','and').replace('block-palettes','palettes')}><div class="container"><h2>{name}</h2><div class="related-list">{items.map(([href,label],i)=><a href={href}><span class="related-index">{String(i+1).padStart(2,'0')}</span><div><h3>{label}</h3></div><span class="related-arrow">↗</span></a>)}</div></div></section>)}
+</BaseLayout>

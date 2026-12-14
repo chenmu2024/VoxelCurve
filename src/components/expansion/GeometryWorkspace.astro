@@ -1,0 +1,71 @@
+---
+import release from '../../../V11_RELEASE.json';
+import {BLOCKS} from '../../data/expansion/blocks-v1';
+import {generateShape,type Shape} from '../../core/expansion/geometry-v1';
+interface Props { shape:'sphere'|'arch'|'cone' }
+const {shape}=Astro.props;
+const dimensions=shape==='arch'?{width:15,height:18,depth:3}:shape==='cone'?{width:21,height:16,depth:21}:{width:21,height:21,depth:21};
+const example=generateShape({shape,...dimensions,thickness:1,filled:false});
+const sampleShapes:Shape[]=shape==='sphere'?['sphere','ellipsoid']:[shape];
+---
+<div class="container tool-shell exp-workspace" data-exp-geometry>
+ <form class="panel controls exp-controls">
+  <p class="panel-title">Dimensions</p>
+  <div class="field"><label for="exp-shape">Shape</label><select id="exp-shape" name="shape">{sampleShapes.map(s=><option value={s}>{s[0].toUpperCase()+s.slice(1)}</option>)}</select></div>
+  <div class="field"><label for="exp-width">Width <small>blocks</small></label><input id="exp-width" name="width" type="number" min="3" max="128" required value={dimensions.width}/></div>
+  <div class="field"><label for="exp-height">Height <small>blocks</small></label><input id="exp-height" name="height" type="number" min="3" max="128" required value={dimensions.height}/></div>
+  <div class="field"><label for="exp-depth">Depth <small>blocks</small></label><input id="exp-depth" name="depth" type="number" min="3" max="128" required value={dimensions.depth}/></div>
+  <div class="field"><label for="exp-style">Structure</label><select id="exp-style" name="style"><option value="hollow">Hollow</option><option value="filled">Filled</option></select></div>
+  <div class="field"><label for="exp-thickness">Wall thickness <small>blocks</small></label><input id="exp-thickness" name="thickness" type="number" min="1" max="16" required value="1"/></div>
+  <div class="exp-actions"><button class="btn accent" type="submit">Generate blueprint</button><button class="btn" data-exp-cancel type="button" disabled>Cancel</button></div>
+  <p class="exp-help">Coordinates are local and zero-based. Geometry V1 is independent of the existing circle, oval and dome engine.</p>
+  <p data-exp-status role="status" aria-live="polite">Preparing blueprint.</p>
+ </form>
+ <section class="panel canvas-panel exp-preview" aria-label="Blueprint preview">
+  <div class="canvas-toolbar"><strong>BLUEPRINT · V1</strong><label>View <select data-exp-view><option value="layer">Horizontal layer</option><option value="front">Front projection</option><option value="side">Side projection</option><option value="top">Top projection</option></select></label></div>
+  <div class="exp-canvas-wrap"><canvas width="600" height="600" data-exp-canvas aria-label="Voxel blueprint">Use the row guide for exact block coordinates.</canvas></div>
+  <div class="exp-layer">
+   <button class="btn" type="button" data-exp-prev aria-label="Previous layer">←</button>
+   <label class="exp-range">Layer <input data-exp-layer type="range" min="0" max={dimensions.height-1} value="0"/><output data-exp-layer-label>1 / {dimensions.height}</output></label>
+   <button class="btn" type="button" data-exp-next aria-label="Next layer">→</button>
+  </div>
+ </section>
+ <aside class="panel stats exp-stats">
+  <p class="panel-title">Materials &amp; construction</p>
+  <div class="exp-total"><strong data-exp-total>{example.blockCount.toLocaleString('en-US')}</strong><span>Total blocks</span></div>
+  <p data-exp-stacks>64-block stacks: {Math.floor(example.blockCount/64)} + {example.blockCount%64} loose</p>
+  <p data-exp-layer-count>Layer blocks: {example.layerCounts[0]}</p><div class="nav-separator"></div><p class="panel-title">Construction progress</p><progress data-exp-progress max="100" value="0" aria-label="Construction progress" style="width:100%"></progress><p data-exp-progress-label aria-live="polite">0 / {example.blockCount} blocks · 0%</p><div class="exp-actions"><button class="btn accent" type="button" data-exp-complete>Complete layer</button><button class="btn" type="button" data-exp-uncomplete>Reopen layer</button><button class="btn" type="button" data-exp-reset-progress>Reset progress</button><button class="btn" type="button" data-exp-share>Copy blueprint link</button><a class="btn" data-exp-build href="/minecraft-build-planner">Open in Build Planner</a></div><p class="exp-help">Progress is stored per blueprint on this device; shared links contain dimensions only.</p>
+  <div class="nav-separator"></div>
+  <p class="panel-title">Row guide · selected layer</p>
+  <pre class="exp-rows" data-exp-rows tabindex="0" aria-label="Exact row segments">Generate to inspect rows.</pre>
+  <div class="field"><label for="exp-export-material">Structure material</label><select id="exp-export-material">{BLOCKS.map(b=><option value={b.id} selected={b.id==='minecraft:stone'}>{b.name}</option>)}</select></div>{!release.enabled?<><div class="exp-actions"><button type="button" class="btn" data-structure-format="litematic">Litematic V7 (test)</button><button type="button" class="btn" data-structure-format="schem">Schematic V3 (test)</button><button type="button" class="btn" data-structure-cancel disabled>Cancel export</button></div><p class="exp-help">QA-only Java 1.21.1 files; actual game import not yet verified.</p></>:<p class="exp-help">Use PNG and TXT plans or transfer the blueprint into Build Planner. New game structure formats are not part of the verified release.</p>}<div class="exp-actions"><button class="btn" type="button" data-exp-text disabled>Download TXT</button><button class="btn" type="button" data-exp-png disabled>Download PNG</button></div>
+  <p class="exp-help">TXT includes every layer. PNG exports the current view. Stack count assumes a stackable 64-block material.</p>
+ </aside>
+ <noscript><p>JavaScript is required for interactive blueprints. The default example contains {example.blockCount} blocks.</p></noscript>
+</div>
+<style>
+.exp-workspace{grid-template-columns:256px minmax(0,1fr) 292px}
+.exp-controls,.exp-stats{min-width:0}
+.exp-actions{display:flex;flex-wrap:wrap;gap:8px}
+.exp-actions button:disabled{opacity:.45;cursor:not-allowed}
+.exp-help{font-size:12px;color:var(--muted);line-height:1.5}
+[data-exp-status]{font-size:13px;color:var(--accent-2);overflow-wrap:anywhere}
+.exp-preview{min-height:0}
+.exp-preview .canvas-toolbar{height:auto;min-height:50px;flex-wrap:wrap;padding:8px 14px}
+.exp-preview select{max-width:100%;border:1px solid var(--line-strong);border-radius:6px;background:white;padding:6px;font-size:12px}
+.exp-canvas-wrap{flex:1;min-height:300px;display:grid;place-items:center;padding:16px;background:var(--surface-2)}
+.exp-canvas-wrap canvas{width:min(100%,600px);height:auto;image-rendering:pixelated;background:white;border:1px solid var(--line)}
+.exp-layer{display:flex;align-items:center;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.exp-range{flex:1;min-width:0;display:flex;align-items:center;gap:8px;font-size:12px}
+.exp-range input{flex:1;min-width:0;accent-color:var(--accent-2)}
+.exp-range output{white-space:nowrap;font-variant-numeric:tabular-nums}
+.exp-total strong{font-size:32px;letter-spacing:-.04em;display:block}
+.exp-total span,.exp-stats p:not(.panel-title){font-size:13px;color:var(--muted)}
+.exp-rows{max-height:230px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface-2);padding:10px;border:1px solid var(--line);border-radius:6px;font-size:12px;line-height:1.5}
+@media(max-width:1050px){.exp-workspace{grid-template-columns:230px minmax(0,1fr)}.exp-stats{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:720px){.exp-workspace{display:flex;flex-direction:column}.exp-preview{order:0}.exp-controls{order:1;border-right:0;border-top:1px solid var(--line)}.exp-stats{order:2}.exp-canvas-wrap{min-height:200px;padding:8px}.exp-layer{padding:8px}.exp-range{flex-wrap:wrap}.exp-range input{min-width:60px}.exp-actions .btn{min-height:44px}}
+</style>
+<script>
+import {mountGeometry} from '../../lib/expansion/geometry-ui';
+document.querySelectorAll<HTMLElement>('[data-exp-geometry]').forEach(mountGeometry);
+</script>

@@ -496,3 +496,7 @@ When adding or changing UI:
 4. Keep controls compact.
 5. Keep workspace borders flat.
 6. Verify mobile Build Mode before considering the change complete.
+
+
+## V11 workspace extension
+Only the expansion tools use the scoped expansion.css overrides. Existing BrandMark, dark workspace side panels, white canvas and emerald accent retained. Responsive verification at 1440/1024/768/390/320; run 49202689004 contains actual screenshots. No independent brand or texture skin. Geometry and Build Planner top-align blueprint; desktop sidebars scroll independently. No changes to old workspace layout.

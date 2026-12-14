@@ -1,4 +1,5 @@
 ---
+import release from '../../V11_RELEASE.json';
 import BrandMark from './BrandMark.astro';
 const path = Astro.url.pathname;
 const items = [
@@ -16,12 +17,18 @@ const items = [
     </a>
     <nav class="nav-links" aria-label="Primary">
       {items.map(([href,label]) => <a href={href} aria-current={path===href?'page':undefined}>{label}</a>)}
+      {release.enabled && <details class="tools-menu"><summary>Tools</summary><div class="tools-dropdown"><a href="/tools">All building tools</a>{['Geometry','Banners & Shields','Palettes','Build Planner'].map(group=><a href={'/tools#'+group.toLowerCase().replaceAll(' ','-').replaceAll('&','and')}>{group}</a>)}</div></details>}
     </nav>
     <details class="mobile-menu">
       <summary aria-label="Open navigation"><span></span><span></span><span></span></summary>
       <nav aria-label="Mobile primary">
         {items.map(([href,label]) => <a href={href} aria-current={path===href?'page':undefined}>{label}<span>↗</span></a>)}
+        {release.enabled && <a href="/tools">All building tools<span>↗</span></a>}
       </nav>
     </details>
   </div>
 </header>
+
+<style>
+.tools-menu{position:relative}.tools-menu summary{cursor:pointer;list-style:none;font-size:14px;font-weight:600;padding:10px 6px}.tools-menu summary::-webkit-details-marker{display:none}.tools-dropdown{position:absolute;right:0;top:100%;display:grid;min-width:190px;background:#141714;border:1px solid #303430;border-radius:8px;box-shadow:0 8px 24px #0005;padding:8px;z-index:50}.tools-dropdown a{padding:8px;white-space:nowrap;color:#cfd6d1}.tools-dropdown a:hover{background:#252b26;color:#fff}.tools-menu summary{color:#cfd6d1}
+</style>

@@ -1,0 +1,58 @@
+---
+import {DYES,PATTERNS,templateFor} from '../../core/expansion/banner-v1';
+interface Props { shield?:boolean }
+const {shield=false}=Astro.props;
+---
+<div class="container tool-shell banner-workspace" data-banner-workspace data-shield={String(shield)}>
+ <section class="panel controls banner-controls">
+  <p class="panel-title">Design settings</p>
+  <p class="banner-note">Version-specific loom rules · schematic preview</p><div class="field"><label for="bn-edition">Game edition</label><select id="bn-edition" data-edition><option value="java">Java 1.21.1</option><option value="bedrock">Bedrock 1.21.0</option></select></div>
+  <div class="field"><label for="bn-mode">Mode</label><select id="bn-mode" data-mode><option value="survival">Survival · max 6</option><option value="command">Command · max 16</option></select></div>
+  <div class="field"><label for="bn-base">Base dye</label><select id="bn-base" data-base>{DYES.map(d=><option value={d}>{d.replaceAll('_',' ')}</option>)}</select></div>
+  <div class="field"><label for="bn-pattern">Pattern</label><select id="bn-pattern" data-pattern>{PATTERNS.map(p=><option value={p}>{p.replaceAll('_',' ')}{templateFor(p)?' · template':''}</option>)}</select></div>
+  <div class="field"><label for="bn-dye">Pattern dye</label><select id="bn-dye" data-dye>{DYES.map(d=><option value={d} selected={d==='black'}>{d.replaceAll('_',' ')}</option>)}</select></div>
+  <button type="button" class="btn accent" data-add>Add layer</button>
+  <div class="banner-actions"><button type="button" class="btn" data-undo>Undo</button><button type="button" class="btn" data-redo>Redo</button><button type="button" class="btn" data-mirror>Mirror</button><button type="button" class="btn" data-reset>Reset</button></div>
+  <p class="banner-note" data-status role="status" aria-live="polite"></p>
+ </section>
+ <section class="panel canvas-panel banner-preview">
+  <div class="canvas-toolbar"><strong>{shield?'SHIELD':'BANNER'} · DESIGN</strong><span data-count>0 layers</span></div>
+  <div class="banner-stage"><canvas data-preview width="300" height="500" aria-label={shield?'Shield schematic preview':'Banner schematic preview'}></canvas></div>
+  <p class="banner-note banner-warning" data-preview-note>Original simplified schematic, not a game texture.</p>
+  <div class="banner-actions banner-export"><button class="btn" type="button" data-png>PNG</button><button class="btn" type="button" data-json>Export JSON</button><button class="btn" type="button" data-share>Copy share link</button><label class="btn banner-import">Import JSON<input data-import type="file" accept=".json,application/json"/></label></div>
+ </section>
+ <aside class="panel stats banner-stats">
+  <p class="panel-title">Layer order · bottom to top</p>
+  <div data-layers></div>
+  <div class="nav-separator"></div>
+  <p class="panel-title">Loom recipe</p>
+  <div data-recipe></div>
+  <div class="nav-separator"></div>
+  <p class="panel-title">Java command · 1.21.1</p>
+  <textarea data-command rows="5" readonly aria-label="Java give command"></textarea>
+  <button type="button" class="btn" data-copy>Copy command</button>
+  <p class="banner-note">Commands require permission. Bedrock commands are not supported. Game execution has not yet been verified.</p>
+ </aside>
+</div>
+<style>
+.banner-controls,.banner-stats{min-width:0}
+.banner-note{font-size:12px;color:var(--muted);line-height:1.5}
+.banner-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.banner-actions .btn:disabled,[data-add]:disabled{opacity:.45;cursor:not-allowed}
+.banner-stage{flex:1;display:grid;place-items:center;min-height:360px;padding:24px;background:var(--surface-2)}
+.banner-stage canvas{width:min(100%,240px);height:auto;image-rendering:pixelated}
+.banner-warning,.banner-export{padding:0 14px 12px}
+.banner-import{position:relative;overflow:hidden;cursor:pointer}
+.banner-import input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.banner-stats textarea{width:100%;padding:8px;border:1px solid var(--line-strong);border-radius:6px;resize:vertical;overflow-wrap:anywhere;font:12px ui-monospace,monospace}
+.banner-stats :global(.bn-layer){display:grid;gap:6px;border-bottom:1px solid var(--line);padding:10px 0;font-size:12px}
+.banner-stats :global(.bn-row){display:flex;gap:4px;flex-wrap:wrap}
+.banner-stats :global(select){max-width:100%;padding:5px;border:1px solid var(--line-strong);border-radius:6px;background:white}
+.banner-stats :global(.bn-recipe){font-size:12px;overflow-wrap:anywhere}
+@media(max-width:1050px){.banner-workspace{grid-template-columns:230px minmax(0,1fr)}.banner-stats{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:720px){.banner-workspace{display:flex;flex-direction:column}.banner-preview{order:0;min-height:0}.banner-controls{order:1;border-top:1px solid var(--line);border-right:0}.banner-stats{order:2}.banner-stage{min-height:280px;padding:16px}.banner-stage canvas{width:min(100%,180px)}.banner-actions .btn{min-height:44px}}
+</style>
+<script>
+import {mountBanner} from '../../lib/expansion/banner-ui';
+document.querySelectorAll<HTMLElement>('[data-banner-workspace]').forEach(mountBanner);
+</script>

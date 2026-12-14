@@ -31,3 +31,17 @@ jobs:
           name: browser-failures
           path: test-results/
           retention-days: 7
+      - name: Capture V11 release-candidate visual evidence
+        if: github.event_name == 'pull_request' && github.head_ref == 'feature/voxelcurve-v11-expansion'
+        run: |
+          node -e "const fs=require('fs'),p='V11_RELEASE.json',v=JSON.parse(fs.readFileSync(p));v.enabled=true;fs.writeFileSync(p,JSON.stringify(v,null,2))"
+          npm run build
+          npm run audit
+          node scripts/visual-v11.mjs
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'pull_request' && github.head_ref == 'feature/voxelcurve-v11-expansion'
+        with:
+          name: v11-visual-evidence
+          path: qa-v11-visual/
+          if-no-files-found: warn
+          retention-days: 7
