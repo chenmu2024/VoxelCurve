@@ -8,6 +8,7 @@ export function validatePaletteProject(input:unknown,mode:PaletteMode):PalettePr
  if(v.edition!=='java'||v.gameVersion!=='1.21.1'||!Array.isArray(v.blocks))throw new Error('Unsupported palette version.');
  if(v.schemaVersion===1){
   const ids=v.blocks.map(b=>{if(!b||typeof b.id!=='string')throw new Error('Invalid block ID');return blockById(b.id).id;});
+  if(ids.length<2||ids.length>(mode==='palette'?12:32))throw new Error('Invalid legacy palette size.');
   const colors=ids.map(id=>blockById(id).hex);
   return validatePaletteProject({schemaVersion:2,edition:'java',gameVersion:'1.21.1',mode,family:'all',layout:'wall',targets:colors,blocks:ids,locked:mode==='palette'?ids.map((_,i)=>i):[],...(mode==='gradient'?{gradient:{from:colors[0],to:colors.at(-1),steps:ids.length,unique:false,startId:ids[0],endId:ids.at(-1)}}:{})},mode);
  }

@@ -12,3 +12,10 @@ describe('Java 1.21.1 banner rules',()=>{
  it('Bedrock uses different template requirements and no Java commands',()=>{const d=validateBanner({...emptyDesign(),edition:'bedrock',gameVersion:'1.21.0',layers:[{pattern:'bricks',dye:'red'},{pattern:'curly_border',dye:'red'}]});expect(recipe(d,true)?.templates).toEqual(['Field Masoned Banner Pattern','Bordure Indented Banner Pattern']);expect(recipe({...d,edition:'java',gameVersion:'1.21.1'})?.templates).toEqual([]);expect(()=>javaCommand(d)).toThrow();expect(()=>validateBanner({...d,mode:'command'})).toThrow();expect(()=>validateBanner({...d,layers})).toThrow();});
  it('all library variants obey survival rules',()=>{expect(presets).toHaveLength(40);expect(new Set(presets.map(p=>p.id)).size).toBe(40);for(const p of presets){expect(recipe(p.design)).not.toBeNull();expect(schematic(p.design).unrendered).toEqual([]);}});
 });
+
+it('new schematic mirror rules are exact for stripe, gradient and diagonal masks',()=>{
+ for(const pattern of ['small_stripes','gradient','gradient_up','diagonal_left','diagonal_right','diagonal_up_left','diagonal_up_right'] as const){
+  const d={...emptyDesign(),layers:[{pattern,dye:'black'}] as Layer[]};expect(mirrorDesign(mirrorDesign(d))).toEqual(d);
+  for(const [w,h] of [[24,40],[12,20],[25,41]]){const src=schematic(d,w,h).pixels,dst=schematic(mirrorDesign(d),w,h).pixels;for(let y=0;y<h;y++)for(let x=0;x<w;x++)expect(dst[y*w+x],pattern+' '+x+','+y).toBe(src[y*w+w-1-x]);}
+ }
+});
