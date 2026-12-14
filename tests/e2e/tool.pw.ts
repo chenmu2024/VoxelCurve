@@ -63,7 +63,12 @@ test('dome layer completion is undone as one action and survives reload',async({
   await page.locator('[data-layer-jump-input]').fill('7');await page.locator('[data-layer-jump-input]').blur();
   await expect(page.locator('[data-layer]')).toHaveText('7/16');
   await page.reload();await expect(page.locator('[data-layer]')).toHaveText('7/16');
+  await expect(page.locator('html')).toHaveCSS('scroll-behavior','auto');
+  await expect(page.locator('[data-save-status]')).toContainText('Saved progress restored');
   await page.locator('[data-layer-next]').click();await expect(page.locator('[data-layer]')).toHaveText('8/16');
+  await page.locator('[data-layer-prev]').click();await expect(page.locator('[data-layer]')).toHaveText('7/16');
+  await page.locator('[data-layer-next]').click();await expect(page.locator('[data-layer]')).toHaveText('8/16');
+  await page.reload();await expect(page.locator('[data-layer]')).toHaveText('8/16');
 });
 
 test('share, QR, PNG layouts, TXT and Litematic work',async({page})=>{

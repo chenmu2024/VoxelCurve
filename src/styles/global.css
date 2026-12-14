@@ -21,7 +21,8 @@
   background:var(--bg)
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+/* Keep focus and implicit scroll-to-control immediate; sticky navigation must not obscure interactive targets. Explicit user-requested smooth motion remains in ToolApp. */
+html{scroll-behavior:auto;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);line-height:1.6}
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit}
