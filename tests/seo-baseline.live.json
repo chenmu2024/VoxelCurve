@@ -2,12 +2,14 @@
   "kind": "seo-live",
   "production": "https://voxelcurve.com",
   "status": "PASS",
-  "observed_at": "2026-10-05T01:59:38.597Z",
-  "scope": "Core-field projection of existing accepted historical SEO_BASELINE.json; not fresh HTTP evidence. Preserve original independent title, H1, keyword and schema checks. Only fields captured by both old and new probes are compared.",
+  "observed_at": "2026-12-14T06:34:26.639Z",
+  "scope": "Accepted V11.1 production HTTP evidence; all 25 routes observed in artifact 16723713127. No indexation, ranking or crawler claim.",
   "provenance": {
-    "source_path": "SEO_BASELINE.json",
-    "source_blob": "f94a62e51125bc0d47341b9cd0d45e6da15f61cd",
-    "source_commit": "c7debb1b4ec8eab32adeff24c6e4d4238619eb0f"
+    "production_commit": "cb9e26bb583927ed14fe0241403cd0b31dcfadf7",
+    "run_id": 49228065179,
+    "artifact_id": 16723713127,
+    "source_path": "seo-live.json",
+    "previous_baseline_blob": "d82ab7a1bf711601669c05cf4c8382d43714b0c0"
   },
   "pages": [
     {
@@ -16,54 +18,6 @@
       "final_url": "https://voxelcurve.com/",
       "canonical": [
         "https://voxelcurve.com/"
-      ],
-      "robots_meta": [
-        "index,follow,max-image-preview:large"
-      ],
-      "sitemap_listed": true
-    },
-    {
-      "route": "/minecraft-circle-chart",
-      "http_status": 200,
-      "final_url": "https://voxelcurve.com/minecraft-circle-chart",
-      "canonical": [
-        "https://voxelcurve.com/minecraft-circle-chart"
-      ],
-      "robots_meta": [
-        "index,follow,max-image-preview:large"
-      ],
-      "sitemap_listed": true
-    },
-    {
-      "route": "/how-to-make-a-circle-in-minecraft",
-      "http_status": 200,
-      "final_url": "https://voxelcurve.com/how-to-make-a-circle-in-minecraft",
-      "canonical": [
-        "https://voxelcurve.com/how-to-make-a-circle-in-minecraft"
-      ],
-      "robots_meta": [
-        "index,follow,max-image-preview:large"
-      ],
-      "sitemap_listed": true
-    },
-    {
-      "route": "/minecraft-dome-generator",
-      "http_status": 200,
-      "final_url": "https://voxelcurve.com/minecraft-dome-generator",
-      "canonical": [
-        "https://voxelcurve.com/minecraft-dome-generator"
-      ],
-      "robots_meta": [
-        "index,follow,max-image-preview:large"
-      ],
-      "sitemap_listed": true
-    },
-    {
-      "route": "/minecraft-oval-generator",
-      "http_status": 200,
-      "final_url": "https://voxelcurve.com/minecraft-oval-generator",
-      "canonical": [
-        "https://voxelcurve.com/minecraft-oval-generator"
       ],
       "robots_meta": [
         "index,follow,max-image-preview:large"
@@ -95,6 +49,234 @@
       "sitemap_listed": true
     },
     {
+      "route": "/disclaimer",
+      "http_status": 200,
+      "final_url": "https://voxelcurve.com/disclaimer",
+      "canonical": [
+        "https://voxelcurve.com/disclaimer"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large"
+      ],
+      "sitemap_listed": true
+    },
+    {
+      "route": "/how-to-make-a-circle-in-minecraft",
+      "http_status": 200,
+      "final_url": "https://voxelcurve.com/how-to-make-a-circle-in-minecraft",
+      "canonical": [
+        "https://voxelcurve.com/how-to-make-a-circle-in-minecraft"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large"
+      ],
+      "sitemap_listed": true
+    },
+    {
+      "route": "/minecraft-arch-generator",
+      "http_status": 200,
+      "final_url": "https://voxelcurve.com/minecraft-arch-generator",
+      "canonical": [
+        "https://voxelcurve.com/minecraft-arch-generator"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large"
+      ],
+      "sitemap_listed": true
+    },
+    {
+      "route": "/minecraft-banner-designs",
+      "http_status": 200,
+      "final_url": "https://voxelcurve.com/minecraft-banner-designs",
+      "canonical": [
+        "https://voxelcurve.com/minecraft-banner-designs"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large"
+      ],
+      "sitemap_listed": true
+    },
+    {
+      "route": "/minecraft-banner-letters",
+      "http_status": 200,
+      "final_url": "https://voxelcurve.com/minecraft-banner-letters",
+      "canonical": [
+        "https://voxelcurve.com/minecraft-banner-letters"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large"
+      ],
+      "sitemap_listed": true
+    },
+    {
+      "route": "/minecraft-banner-maker",
+      "http_status": 200,
+      "final_url": "https://voxelcurve.com/minecraft-banner-maker",
+      "canonical": [
+        "https://voxelcurve.com/minecraft-banner-maker"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large"
+      ],
+      "sitemap_listed": true
+    },
+    {
+      "route": "/minecraft-banner-patterns",
+      "http_status": 200,
+      "final_url": "https://voxelcurve.com/minecraft-banner-patterns",
+      "canonical": [
+        "https://voxelcurve.com/minecraft-banner-patterns"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large"
+      ],
+      "sitemap_listed": true
+    },
+    {
+      "route": "/minecraft-block-colors",
+      "http_status": 200,
+      "final_url": "https://voxelcurve.com/minecraft-block-colors",
+      "canonical": [
+        "https://voxelcurve.com/minecraft-block-colors"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large"
+      ],
+      "sitemap_listed": true
+    },
+    {
+      "route": "/minecraft-block-gradient-generator",
+      "http_status": 200,
+      "final_url": "https://voxelcurve.com/minecraft-block-gradient-generator",
+      "canonical": [
+        "https://voxelcurve.com/minecraft-block-gradient-generator"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large"
+      ],
+      "sitemap_listed": true
+    },
+    {
+      "route": "/minecraft-block-palette-generator",
+      "http_status": 200,
+      "final_url": "https://voxelcurve.com/minecraft-block-palette-generator",
+      "canonical": [
+        "https://voxelcurve.com/minecraft-block-palette-generator"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large"
+      ],
+      "sitemap_listed": true
+    },
+    {
+      "route": "/minecraft-block-palettes",
+      "http_status": 200,
+      "final_url": "https://voxelcurve.com/minecraft-block-palettes",
+      "canonical": [
+        "https://voxelcurve.com/minecraft-block-palettes"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large"
+      ],
+      "sitemap_listed": true
+    },
+    {
+      "route": "/minecraft-build-planner",
+      "http_status": 200,
+      "final_url": "https://voxelcurve.com/minecraft-build-planner",
+      "canonical": [
+        "https://voxelcurve.com/minecraft-build-planner"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large"
+      ],
+      "sitemap_listed": true
+    },
+    {
+      "route": "/minecraft-circle-chart",
+      "http_status": 200,
+      "final_url": "https://voxelcurve.com/minecraft-circle-chart",
+      "canonical": [
+        "https://voxelcurve.com/minecraft-circle-chart"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large"
+      ],
+      "sitemap_listed": true
+    },
+    {
+      "route": "/minecraft-cone-generator",
+      "http_status": 200,
+      "final_url": "https://voxelcurve.com/minecraft-cone-generator",
+      "canonical": [
+        "https://voxelcurve.com/minecraft-cone-generator"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large"
+      ],
+      "sitemap_listed": true
+    },
+    {
+      "route": "/minecraft-dome-generator",
+      "http_status": 200,
+      "final_url": "https://voxelcurve.com/minecraft-dome-generator",
+      "canonical": [
+        "https://voxelcurve.com/minecraft-dome-generator"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large"
+      ],
+      "sitemap_listed": true
+    },
+    {
+      "route": "/minecraft-image-to-banner",
+      "http_status": 200,
+      "final_url": "https://voxelcurve.com/minecraft-image-to-banner",
+      "canonical": [
+        "https://voxelcurve.com/minecraft-image-to-banner"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large"
+      ],
+      "sitemap_listed": true
+    },
+    {
+      "route": "/minecraft-oval-generator",
+      "http_status": 200,
+      "final_url": "https://voxelcurve.com/minecraft-oval-generator",
+      "canonical": [
+        "https://voxelcurve.com/minecraft-oval-generator"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large"
+      ],
+      "sitemap_listed": true
+    },
+    {
+      "route": "/minecraft-shield-maker",
+      "http_status": 200,
+      "final_url": "https://voxelcurve.com/minecraft-shield-maker",
+      "canonical": [
+        "https://voxelcurve.com/minecraft-shield-maker"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large"
+      ],
+      "sitemap_listed": true
+    },
+    {
+      "route": "/minecraft-sphere-generator",
+      "http_status": 200,
+      "final_url": "https://voxelcurve.com/minecraft-sphere-generator",
+      "canonical": [
+        "https://voxelcurve.com/minecraft-sphere-generator"
+      ],
+      "robots_meta": [
+        "index,follow,max-image-preview:large"
+      ],
+      "sitemap_listed": true
+    },
+    {
       "route": "/privacy",
       "http_status": 200,
       "final_url": "https://voxelcurve.com/privacy",
@@ -119,11 +301,11 @@
       "sitemap_listed": true
     },
     {
-      "route": "/disclaimer",
+      "route": "/tools",
       "http_status": 200,
-      "final_url": "https://voxelcurve.com/disclaimer",
+      "final_url": "https://voxelcurve.com/tools",
       "canonical": [
-        "https://voxelcurve.com/disclaimer"
+        "https://voxelcurve.com/tools"
       ],
       "robots_meta": [
         "index,follow,max-image-preview:large"
