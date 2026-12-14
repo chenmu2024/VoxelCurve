@@ -1,0 +1,26 @@
+---
+import {FAMILIES} from '../../data/expansion/blocks-v1';
+interface Props { mode:'palette'|'gradient' }
+const {mode}=Astro.props;
+---
+<div class="container tool-shell pal-workspace" data-pal-workspace data-mode={mode}>
+ <section class="panel controls">
+  <p class="panel-title">{mode==='gradient'?'Gradient endpoints':'Target colors'}</p>
+  <div class="field"><label for="pal-family">Material family</label><select id="pal-family"><option value="all">All curated blocks</option>{FAMILIES.map(f=><option value={f}>{f}</option>)}</select></div>
+  {mode==='gradient'?<><div class="field"><label for="pal-from">Start color</label><input id="pal-from" type="color" value="#252e42"/></div><div class="field"><label for="pal-to">End color</label><input id="pal-to" type="color" value="#f5d3a0"/></div><div class="field"><label for="pal-steps">Steps</label><input id="pal-steps" type="number" min="2" max="32" value="8"/></div><label><input id="pal-unique" type="checkbox"/> Distinct blocks</label></>:<><div data-pal-inputs></div><div class="pal-actions"><button type="button" class="btn" data-pal-add>Add color</button><button type="button" class="btn" data-pal-remove>Remove last</button></div><div class="field"><label for="pal-file">Extract colors from local image</label><input id="pal-file" type="file" accept="image/png,image/jpeg,image/webp"/></div></>}
+  <button class="btn accent" type="button" data-pal-run>Match blocks</button><p data-pal-status role="status" aria-live="polite">Ready</p>
+  <p class="pal-note">Java 1.21.1 · Approximate representative colors. No game textures or external API.</p>
+ </section>
+ <section class="panel canvas-panel pal-preview"><div class="canvas-toolbar"><strong>MATERIAL PREVIEW</strong><label>Layout <select data-pal-layout><option value="wall">Wall</option><option value="floor">Floor</option><option value="stripes">Stripes</option></select></label></div><div data-pal-swatches class="pal-swatches"></div><div class="pal-canvas"><canvas width="480" height="320" data-pal-canvas aria-label="Schematic wall or floor preview"></canvas></div><p class="pal-note pal-inset">Schematic preview · actual in-game appearance depends on textures and lighting.</p></section>
+ <aside class="panel stats"><p class="panel-title">Selected materials</p><div data-pal-results></div><p class="pal-note">Lock a material to retain it when rematching colors. Replacement options are ranked by color distance.</p><div class="pal-actions"><button class="btn" type="button" data-pal-csv>CSV</button><button class="btn" type="button" data-pal-json>JSON</button><button class="btn" type="button" data-pal-png>PNG</button></div></aside>
+</div>
+<style>
+.pal-actions{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.pal-note,[data-pal-status]{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.pal-swatches{display:flex;min-height:64px}.pal-swatches :global(span){flex:1;min-width:0}.pal-canvas{flex:1;background:var(--surface-2);display:grid;place-items:center;padding:16px}.pal-canvas canvas{max-width:100%;height:auto;border:1px solid var(--line);image-rendering:pixelated}.pal-inset{padding:0 12px}.pal-preview{min-height:0}
+[data-pal-results] :global(.pal-block){border-bottom:1px solid var(--line);padding:10px 0;display:grid;gap:5px;font-size:12px;overflow-wrap:anywhere}[data-pal-results] :global(select){max-width:100%;border:1px solid var(--line);border-radius:6px;padding:6px;background:white}
+[data-pal-inputs] :global(.pal-input){display:flex;gap:8px;align-items:center;margin-bottom:8px;font-size:12px}[data-pal-inputs] :global(input){width:55px;height:36px;border:1px solid var(--line);background:white;border-radius:6px}
+@media(max-width:1050px){.pal-workspace{grid-template-columns:230px minmax(0,1fr)}.pal-workspace .stats{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}}@media(max-width:720px){.pal-workspace{display:flex;flex-direction:column}.pal-preview{order:0}.pal-workspace .controls{order:1;border-top:1px solid var(--line);border-right:0}.pal-workspace .stats{order:2}.pal-actions .btn{min-height:44px}}
+</style>
+<script>
+import {mountPalette} from '../../lib/expansion/palette-ui';
+document.querySelectorAll<HTMLElement>('[data-pal-workspace]').forEach(mountPalette);
+</script>
