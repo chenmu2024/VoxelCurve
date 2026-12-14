@@ -1,4 +1,5 @@
 ---
+import release from '../../V11_RELEASE.json';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ToolApp from '../components/ToolApp.astro';
 import { softwareSchema } from '../lib/schema';
@@ -36,6 +37,7 @@ const schemas=[softwareSchema({
       <div><b>EXACT SEGMENTS</b><span>Follow rows and runs instead of recounting pixels.</span></div>
     </div>
   </section>
+  {release.enabled && <section class="section"><div class="container"><h2>More Minecraft building tools</h2><div class="related-list">{[['/minecraft-sphere-generator','Sphere & ellipsoid'],['/minecraft-banner-maker','Banner maker'],['/minecraft-block-palettes','Block palettes'],['/minecraft-build-planner','Build planner'],['/tools','All building tools']].map(([href,label],index)=><a href={href}><span class="related-index">{String(index+1).padStart(2,'0')}</span><div><h3>{label}</h3></div><span class="related-arrow">↗</span></a>)}</div></div></section>}
   <section class="section capability-section">
     <div class="container">
       <div class="section-kicker">01 / Why VoxelCurve</div>

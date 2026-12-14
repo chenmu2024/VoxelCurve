@@ -1,0 +1,107 @@
+{
+  "enabled": false,
+  "legacyPaths": [
+    "/",
+    "/minecraft-circle-chart",
+    "/how-to-make-a-circle-in-minecraft",
+    "/minecraft-dome-generator",
+    "/minecraft-oval-generator",
+    "/about",
+    "/contact",
+    "/privacy",
+    "/terms",
+    "/disclaimer"
+  ],
+  "pages": [
+    {
+      "path": "/minecraft-arch-generator",
+      "candidates": 1,
+      "primaryIntent": "minecraft arch generator",
+      "category": "Geometry"
+    },
+    {
+      "path": "/minecraft-banner-designs",
+      "candidates": 244,
+      "primaryIntent": "minecraft banner designs",
+      "category": "Banners & Shields"
+    },
+    {
+      "path": "/minecraft-banner-letters",
+      "candidates": 86,
+      "primaryIntent": "minecraft banner letters",
+      "category": "Banners & Shields"
+    },
+    {
+      "path": "/minecraft-banner-maker",
+      "candidates": 77,
+      "primaryIntent": "minecraft banner maker",
+      "category": "Banners & Shields"
+    },
+    {
+      "path": "/minecraft-banner-patterns",
+      "candidates": 22,
+      "primaryIntent": "minecraft banner patterns",
+      "category": "Banners & Shields"
+    },
+    {
+      "path": "/minecraft-block-colors",
+      "candidates": 40,
+      "primaryIntent": "minecraft block colors",
+      "category": "Palettes"
+    },
+    {
+      "path": "/minecraft-block-gradient-generator",
+      "candidates": 2,
+      "primaryIntent": "minecraft block gradient generator",
+      "category": "Palettes"
+    },
+    {
+      "path": "/minecraft-block-palette-generator",
+      "candidates": 7,
+      "primaryIntent": "minecraft block palette generator",
+      "category": "Palettes"
+    },
+    {
+      "path": "/minecraft-block-palettes",
+      "candidates": 77,
+      "primaryIntent": "minecraft block palettes",
+      "category": "Palettes"
+    },
+    {
+      "path": "/minecraft-build-planner",
+      "candidates": 9,
+      "primaryIntent": "minecraft build planner",
+      "category": "Build Planner"
+    },
+    {
+      "path": "/minecraft-cone-generator",
+      "candidates": 2,
+      "primaryIntent": "minecraft cone generator",
+      "category": "Geometry"
+    },
+    {
+      "path": "/minecraft-image-to-banner",
+      "candidates": 1,
+      "primaryIntent": "minecraft image to banner",
+      "category": "Banners & Shields"
+    },
+    {
+      "path": "/minecraft-shield-maker",
+      "candidates": 26,
+      "primaryIntent": "minecraft shield maker",
+      "category": "Banners & Shields"
+    },
+    {
+      "path": "/minecraft-sphere-generator",
+      "candidates": 29,
+      "primaryIntent": "minecraft sphere generator",
+      "category": "Geometry"
+    },
+    {
+      "path": "/tools",
+      "candidates": 0,
+      "primaryIntent": "Minecraft building tools",
+      "category": "Directory"
+    }
+  ]
+}

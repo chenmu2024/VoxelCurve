@@ -6,6 +6,8 @@ const geometrySource=fs.readFileSync(new URL('../src/core/geometry/index.ts',imp
 const version=geometrySource.match(/GEOMETRY_VERSION\s*=\s*(\d+)/)?.[1];
 if(!version) throw new Error('Cannot determine the candidate geometry version');
 const pages=['/','/minecraft-circle-chart','/how-to-make-a-circle-in-minecraft','/minecraft-dome-generator','/minecraft-oval-generator','/about','/contact','/privacy','/terms','/disclaimer'];
+const release=JSON.parse(fs.readFileSync('V11_RELEASE.json','utf8'));
+if(release.enabled)pages.push(...release.pages.map(p=>p.path));
 const failures=[];
 const observed=[];
 let sitemapLocations=null;

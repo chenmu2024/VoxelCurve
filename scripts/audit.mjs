@@ -4,6 +4,7 @@ import { gzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 
 const dist = path.resolve('dist');
+const release=JSON.parse(fs.readFileSync('V11_RELEASE.json','utf8'));
 const required = [
   '/',
   '/minecraft-circle-chart',
@@ -14,7 +15,8 @@ const required = [
   '/contact',
   '/privacy',
   '/terms',
-  '/disclaimer'
+  '/disclaimer',
+  ...(release.enabled?release.pages.map(p=>p.path):[])
 ];
 
 const exists = p => fs.existsSync(p);

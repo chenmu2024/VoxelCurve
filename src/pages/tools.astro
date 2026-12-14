@@ -7,5 +7,5 @@ const groups=[["Geometry",[["/","Circle Generator"],["/minecraft-circle-chart","
 ---
 <BaseLayout {title} {description} {canonical} {schemas} noindex={true}>
 <div class="hero container"><span class="eyebrow">Precision voxel workspace</span><h1>Minecraft Building Tools</h1><p>Plan exact shapes, decorate buildings, choose materials and assemble construction blueprints.</p></div>
-{groups.map(([name,items])=><section class="section"><div class="container"><h2>{name}</h2><div class="related-list">{items.map(([href,label],i)=><a href={href}><span class="related-index">{String(i+1).padStart(2,'0')}</span><div><h3>{label}</h3></div><span class="related-arrow">↗</span></a>)}</div></div></section>)}
+{groups.map(([name,items])=><section class="section" id={name.toLowerCase().replaceAll(' ','-').replaceAll('&','and').replace('block-palettes','palettes')}><div class="container"><h2>{name}</h2><div class="related-list">{items.map(([href,label],i)=><a href={href}><span class="related-index">{String(i+1).padStart(2,'0')}</span><div><h3>{label}</h3></div><span class="related-arrow">↗</span></a>)}</div></div></section>)}
 </BaseLayout>
