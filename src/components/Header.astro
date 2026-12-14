@@ -1,34 +1,59 @@
 ---
 import release from '../../V11_RELEASE.json';
 import BrandMark from './BrandMark.astro';
-const path = Astro.url.pathname;
-const items = [
-  ['/', 'Circle'],
-  ['/minecraft-circle-chart', 'Circle Chart'],
-  ['/minecraft-dome-generator', 'Dome'],
-  ['/minecraft-oval-generator', 'Oval'],
-  ['/how-to-make-a-circle-in-minecraft', 'Guide']
-];
+import {TOOL_GROUPS} from '../data/tool-navigation';
+const path=Astro.url.pathname;
+const active=(href:string)=>path===href?'page':undefined;
+const legacy=[['/','Circle'],['/minecraft-circle-chart','Circle Chart'],['/minecraft-dome-generator','Dome'],['/minecraft-oval-generator','Oval'],['/how-to-make-a-circle-in-minecraft','Guide']];
 ---
-<header class="site-header">
-  <div class="container nav">
-    <a class="brand" href="/" aria-label="VoxelCurve home">
-      <BrandMark /><span>VoxelCurve</span>
-    </a>
-    <nav class="nav-links" aria-label="Primary">
-      {items.map(([href,label]) => <a href={href} aria-current={path===href?'page':undefined}>{label}</a>)}
-      {release.enabled && <details class="tools-menu"><summary>Tools</summary><div class="tools-dropdown"><a href="/tools">All building tools</a>{['Geometry','Banners & Shields','Palettes','Build Planner'].map(group=><a href={'/tools#'+group.toLowerCase().replaceAll(' ','-').replaceAll('&','and')}>{group}</a>)}</div></details>}
-    </nav>
-    <details class="mobile-menu">
-      <summary aria-label="Open navigation"><span></span><span></span><span></span></summary>
-      <nav aria-label="Mobile primary">
-        {items.map(([href,label]) => <a href={href} aria-current={path===href?'page':undefined}>{label}<span>↗</span></a>)}
-        {release.enabled && <a href="/tools">All building tools<span>↗</span></a>}
-      </nav>
-    </details>
-  </div>
+<header class="site-header" data-site-navigation>
+ <div class="container nav">
+  <a class="brand" href="/" aria-label="VoxelCurve home"><BrandMark/><span>VoxelCurve</span></a>
+  <nav class="nav-links" aria-label="Primary">
+   {release.enabled?<>{TOOL_GROUPS.map(([name,items])=>items.length===1?<a class="nav-direct" href={items[0][0]} aria-current={active(items[0][0])}>{name}</a>:<details class="nav-category" data-nav-category={name} data-active={items.some(([href])=>path===href)?'true':undefined}><summary>{name}<svg aria-hidden="true" viewBox="0 0 12 12" width="12" height="12"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="nav-dropdown">{items.map(([href,label])=><a href={href} aria-current={active(href)}>{label}</a>)}</div></details>)}<a class="nav-direct all-tools" href="/tools" aria-current={active('/tools')}>All Tools</a></>:legacy.map(([href,label])=><a href={href} aria-current={active(href)}>{label}</a>)}
+  </nav>
+  <details class="mobile-menu" data-mobile-menu>
+   <summary aria-label="Navigation menu"><span></span><span></span><span></span></summary>
+   <nav aria-label="Mobile primary">
+    {release.enabled?<>{TOOL_GROUPS.map(([name,items])=>items.length===1?<a href={items[0][0]} aria-current={active(items[0][0])}>{name}</a>:<details class="mobile-category" data-nav-category={name} data-active={items.some(([href])=>path===href)?'true':undefined}><summary>{name}<svg aria-hidden="true" viewBox="0 0 12 12" width="12" height="12"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="mobile-category-links">{items.map(([href,label])=><a href={href} aria-current={active(href)}>{label}</a>)}</div></details>)}<a href="/tools" aria-current={active('/tools')}>All Tools</a></>:legacy.map(([href,label])=><a href={href} aria-current={active(href)}>{label}</a>)}
+   </nav>
+  </details>
+ </div>
 </header>
-
 <style>
-.tools-menu{position:relative}.tools-menu summary{cursor:pointer;list-style:none;font-size:14px;font-weight:600;padding:10px 6px}.tools-menu summary::-webkit-details-marker{display:none}.tools-dropdown{position:absolute;right:0;top:100%;display:grid;min-width:190px;background:#141714;border:1px solid #303430;border-radius:8px;box-shadow:0 8px 24px #0005;padding:8px;z-index:50}.tools-dropdown a{padding:8px;white-space:nowrap;color:#cfd6d1}.tools-dropdown a:hover{background:#252b26;color:#fff}.tools-menu summary{color:#cfd6d1}
+.site-header .nav-links{gap:20px;white-space:nowrap}
+.nav-category{position:relative}
+.nav-category>summary,.mobile-category>summary{display:flex;align-items:center;gap:7px;list-style:none;cursor:pointer;color:#c4cbc6;font-size:14px;font-weight:550}
+.nav-category>summary{min-height:44px;padding:0 3px}
+.nav-category>summary::-webkit-details-marker,.mobile-category>summary::-webkit-details-marker{display:none}
+.nav-category[open]>summary svg,.mobile-category[open]>summary svg{transform:rotate(180deg)}
+.nav-category[data-active="true"]>summary,.nav-category[open]>summary,.nav-category>summary:hover,.mobile-category[data-active="true"]>summary{color:#6ee7b7}
+.nav-dropdown{position:absolute;top:100%;left:0;min-width:216px;max-width:min(280px,calc(100vw - 24px));background:#141714;border:1px solid #343a35;border-radius:10px;padding:6px;box-shadow:0 12px 30px #0005;z-index:60;max-height:calc(100vh - 80px);overflow:auto}
+.nav-category:not([open])>.nav-dropdown,.mobile-menu:not([open])>nav,.mobile-category:not([open])>.mobile-category-links{display:none}
+.site-header .nav-dropdown a{display:block;padding:10px 12px;min-height:40px;border-radius:6px;color:#c4cbc6;white-space:normal;font-size:13px}
+.site-header .nav-dropdown a::after{display:none}
+.site-header .nav-dropdown a:hover,.site-header .nav-dropdown a[aria-current="page"]{color:#fff;background:#26342c}
+.site-header .nav-dropdown a[aria-current="page"]{color:#6ee7b7}
+.site-header .nav-direct{font-weight:550}
+.site-header .all-tools{color:#c4cbc6}
+.mobile-menu>nav{width:min(328px,calc(100vw - 28px));max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;overscroll-behavior:contain}
+.mobile-menu .mobile-category>summary{width:100%;height:auto;min-height:44px;display:flex;justify-content:space-between;gap:8px;padding:0 12px;border:0;background:transparent;border-radius:6px}
+.mobile-category[open]>summary{background:#222a24}
+.mobile-category-links{border-left:1px solid #38433c;margin:3px 0 5px 12px;padding-left:4px}
+.mobile-menu .mobile-category-links a{padding-left:12px;min-height:44px;white-space:normal}
+@media(max-width:900px) and (min-width:801px){.site-header .nav-links{gap:11px}.nav-category>summary,.site-header .nav-direct{font-size:13px}}
 </style>
+<script>
+const header=document.querySelector<HTMLElement>('[data-site-navigation]');
+if(header){
+ const mobile=header.querySelector<HTMLDetailsElement>('[data-mobile-menu]')!;
+ const desktop=Array.from(header.querySelectorAll<HTMLDetailsElement>('.nav-category'));
+ const groups=Array.from(mobile.querySelectorAll<HTMLDetailsElement>('.mobile-category'));
+ for(const list of [desktop,groups])for(const item of list)item.querySelector('summary')?.addEventListener('click',()=>{if(!item.open)for(const other of list)if(other!==item)other.open=false;});
+ const closeAll=()=>{desktop.forEach(d=>d.open=false);mobile.open=false;};
+ document.addEventListener('click',e=>{if(e.target instanceof Node&&!header.contains(e.target))closeAll();});
+ header.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const current=(e.target as HTMLElement).closest<HTMLDetailsElement>('details[open]');if(current&&header.contains(current)){current.open=false;current.querySelector('summary')?.focus();e.preventDefault();}});
+ const viewport=matchMedia('(max-width: 800px)');viewport.addEventListener('change',closeAll);
+ header.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',closeAll));
+}
+</script>
