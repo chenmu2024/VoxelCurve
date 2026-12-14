@@ -18,6 +18,7 @@ const legacyPresets:Preset[]=themes.flatMap(t=>motifs.map(m=>({id:(t.name+'-'+m.
 // Each theme refers to the visible schematic; emblems are not official game art.
 type MotifRow=readonly [string,string,Dye,readonly (readonly [Pattern,Dye])[]];
 const originals:MotifRow[]=[
+ ['Notched heart','Hearts & symbols','white',[['rhombus','red'],['circle','red'],['triangle_top','white']]],
  ['Heart crest','Hearts & symbols','white',[['rhombus','red'],['circle','red'],['triangles_top','white']]],
  ['Heart in frame','Hearts & symbols','pink',[['circle','red'],['rhombus','red'],['triangles_top','pink'],['border','white']]],
  ['Diamond heart','Hearts & symbols','black',[['rhombus','pink'],['circle','pink'],['stripe_top','black'],['triangles_top','black']]],
@@ -52,6 +53,7 @@ const originals:MotifRow[]=[
  ['Cloud crest','Water & sky','blue',[['circle','white'],['stripe_middle','white'],['square_top_left','blue']]],
  ['Rainfall','Water & sky','gray',[['small_stripes','light_blue'],['stripe_top','white'],['stripe_bottom','blue']]],
  ['Aurora bands','Water & sky','black',[['gradient_up','purple'],['stripe_downright','lime'],['stripe_downleft','cyan']]],
+ ['Rabbit-inspired face','Creatures & mobs','pink',[['stripe_middle','white'],['mojang','black'],['creeper','white'],['skull','white'],['border','pink'],['triangle_top','pink']]],
  ['Fish-inspired emblem','Creatures & mobs','blue',[['rhombus','orange'],['triangle_top','orange'],['stripe_top','blue']]],
  ['Fish crest','Creatures & mobs','cyan',[['rhombus','yellow'],['diagonal_right','cyan'],['circle','yellow']]],
  ['Cat-inspired face','Creatures & mobs','white',[['square_top_left','black'],['square_top_right','black'],['circle','gray'],['stripe_middle','white']]],
@@ -137,7 +139,7 @@ const uniqueOriginals:Preset[]=[];
 for(const [name,theme,base,raw] of originals){
  const design=validateBanner({...emptyDesign(),base,layers:raw.map(([pattern,dye])=>({pattern,dye}))});
  const key=motifSignature(design);if(occupied.has(key))continue;occupied.add(key);
- uniqueOriginals.push({id:name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),name,theme,design});
+ uniqueOriginals.push({id:name.toLowerCase().replace(/[^a-z0-9]+/g,'-'),name,theme,design,...(name==='Rabbit-inspired face'?{note:'Original schematic rabbit approximation with pointed ears, eyes and nose; uses three special pattern items. Actual Minecraft appearance is not verified.'}:name==='Notched heart'?{note:'Three-layer schematic heart with a central top notch; actual game appearance is not verified.'}:{})});
 }
 // Flag-inspired color arrangements are separate from distinct original motifs and exact tricolor entries.
 export const FLAG_INSPIRED_PRESETS:Preset[]=[
