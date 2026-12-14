@@ -1,4 +1,6 @@
-# V11 keyword allocation review — 2026-12-14
+# V11 keyword allocation review — historical pre-release snapshot (2026-12-14)
+
+> Current release supersedes the initial feature and disabled-release statements below. V11.1 is live: registry enabled, 25 canonical routes, 623 candidate allocations (palette generator 8, library 76), 56 palettes, 8 national tricolors, 28/38 schematic glyphs above threshold, three editable exterior templates. See PR #6 acceptance and docs/V11-1-KEYWORD-INTENT-AUDIT.md. No ranking or comprehensive game verification claim.
 Source: user-supplied voxelcurve-keywords-v11(1).csv SHA256 7d3af14378f211ef2f5be5252a37971dd4ed39c19f3f2f2560e861c0d8bc99e4 and voxelcurve-pages-v11(1).csv. Reconciled all 1102 rows; 1102 unique exact keyword strings. No fresh SERP or ranking verification.
 - 133 existing retained; 2 existing overlap (minecraft circle generator 3d -> /; minecraft half sphere generator -> /minecraft-dome-generator). Do not count as incremental.
 - 623 candidates assigned to 14 new tool pages, NOT 623 verified rankings or supported exact intents. 105 remain unassigned; 210 other site; 29 excluded. /tools has zero independent keyword candidates.

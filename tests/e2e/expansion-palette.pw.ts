@@ -24,3 +24,9 @@ test('legacy color transfer is consumed and invalid transfer preserves saved pal
  await expect(page.locator('.pal-block')).toHaveCount(2);await page.locator('[data-pal-add]').click();await expect(page.locator('.pal-block')).toHaveCount(3);await page.getByRole('checkbox',{name:'Lock material 1'}).check();await page.reload();await expect(page.locator('.pal-block')).toHaveCount(3);await expect(page.getByRole('checkbox',{name:'Lock material 1'})).toBeChecked();
  await page.goto('/minecraft-block-palette-generator#palblocks1-broken');await page.reload();await expect(page.locator('.pal-block')).toHaveCount(3);await expect(page.getByRole('checkbox',{name:'Lock material 1'})).toBeChecked();await expect(page.locator('[data-pal-status]')).toContainText('Invalid palette transfer');
 });
+
+
+test('specific color and material links open filtered views without creating indexable routes',async({page})=>{
+ await page.goto('/minecraft-block-colors#color-red');await expect(page.locator('#block-group')).toHaveValue('red');await expect(page.locator('[data-block]:visible').first()).toHaveAttribute('data-group','red');await page.reload();await expect(page.locator('#block-group')).toHaveValue('red');await page.locator('[data-color-link="blue"]').click();await expect(page.locator('#block-group')).toHaveValue('blue');expect(new URL(page.url()).hash).toBe('#color-blue');
+ await page.goto('/minecraft-block-palettes#material-brick');await expect(page.locator('#lib-theme')).toHaveValue('Brick');await expect(page.locator('[data-palette-id]:visible')).toHaveCount(6);await page.locator('[data-palette-theme="Copper"]').click();await expect(page.locator('[data-palette-id]:visible')).toHaveCount(4);await page.reload();await expect(page.locator('#lib-theme')).toHaveValue('Copper');expect(new URL(page.url()).hash).toBe('#material-copper');
+});
