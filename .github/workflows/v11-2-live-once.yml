@@ -1,0 +1,44 @@
+name: V11.2 one-time production verification
+on:
+  push:
+    branches: [qa/v11-2-production-20261214]
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/release-check.mjs
+      - name: Verify observed drift and deployed V11.2 markers
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const drift=JSON.parse(fs.readFileSync('qa-seo/seo-drift.json','utf8'));
+          console.log('SEO drift:',JSON.stringify(drift));
+          if(drift.status!=='COMPARED'||drift.baseline_routes!==25||drift.current_routes!==25||drift.compared_routes!==25||drift.findings.length||drift.unknown.length)throw Error('Unexpected drift or incomplete evidence');
+          const checks=[
+            ['/minecraft-block-colors',html=>html.includes('data-color-link="red"')&&html.includes('href="#color-red"')&&(html.match(/data-color-link="/g)||[]).length===16],
+            ['/minecraft-block-palettes',html=>html.includes('data-palette-theme="Brick"')&&html.includes('href="#material-brick"')&&(html.match(/data-palette-id="/g)||[]).length===56],
+            ['/minecraft-block-palette-generator',html=>html.includes('/minecraft-block-palettes#material-brick')&&html.includes('/minecraft-block-colors#color-red')]
+          ];
+          for(const [path,verify] of checks){
+            const r=await fetch('https://voxelcurve.com'+path,{signal:AbortSignal.timeout(15000),redirect:'manual'});
+            const html=await r.text(),ok=r.status===200&&verify(html);
+            console.log((ok?'PASS':'FAIL')+' V11.2 content '+path+' HTTP '+r.status);
+            if(!ok)process.exitCode=1;
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v11-2-live-evidence
+          path: qa-seo/
+          if-no-files-found: warn
+          retention-days: 7
