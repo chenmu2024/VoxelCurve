@@ -9,14 +9,18 @@ const schemas=[breadcrumbSchema([{name:'VoxelCurve',url:'https://voxelcurve.com/
 <BaseLayout {title} {description} {canonical} {schemas} noindex={true}>
 <div class="hero container"><span class="eyebrow">Banners &amp; shields · Design library</span><h1>{name}</h1><p>{description}</p></div>
 <section class="section"><div class="container"><h2>Building decoration designs</h2><p>Eight geometric motifs in five architectural color themes. Previews are original schematic approximations.</p>
-<div class="bn-library">{presets.map(p=>{const {pixels}=schematic(p.design,12,20);return <article><svg viewBox="0 0 12 20" aria-label={p.name+' schematic'} role="img">{Array.from(pixels,(v,i)=><rect x={i%12} y={Math.floor(i/12)} width="1" height="1" fill={DYE_COLORS[DYES[v]]}/>)}</svg><h3>{p.name}</h3><p>{p.design.base} base · {p.design.layers.length} layers</p><ol>{p.design.layers.map(l=><li>{l.dye} {l.pattern.replaceAll('_',' ')}</li>)}</ol><a class="btn" href={'/minecraft-banner-maker#bn1-'+encodeURIComponent(JSON.stringify(p.design))}>Open in editor</a></article>;})}</div></div></section>
+<div class="field"><label for="banner-theme">Architectural theme</label><select id="banner-theme"><option value="all">All themes</option>{[...new Set(presets.map(p=>p.theme))].map(t=><option value={t}>{t}</option>)}</select></div><p data-gallery-count aria-live="polite">{presets.length} design variants</p><div class="bn-library">{presets.map(p=>{const {pixels}=schematic(p.design,12,20);return <article data-banner-theme={p.theme}><svg viewBox="0 0 12 20" aria-label={p.name+' schematic'} role="img">{Array.from(pixels,(v,i)=><rect x={i%12} y={Math.floor(i/12)} width="1" height="1" fill={DYE_COLORS[DYES[v]]}/>)}</svg><h3>{p.name}</h3><p>{p.design.base} base · {p.design.layers.length} layers</p><ol>{p.design.layers.map(l=><li>{l.dye} {l.pattern.replaceAll('_',' ')}</li>)}</ol><a class="btn" href={'/minecraft-banner-maker#bn1-'+encodeURIComponent(JSON.stringify(p.design))}>Open in editor</a></article>;})}</div></div></section>
 </BaseLayout>
 <style>
 .bn-library{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-.bn-library article{border:1px solid var(--line);border-radius:12px;padding:20px}
+.bn-library article[hidden]{display:none}.bn-library article{border:1px solid var(--line);border-radius:12px;padding:20px}
 .bn-library svg{display:block;width:84px;height:140px;margin:auto;shape-rendering:crispEdges}
 .bn-library h3{font-size:17px;line-height:1.3}
 .bn-library p,.bn-library li{font-size:13px;color:var(--muted)}
 .bn-library .btn{display:inline-block}
 @media(max-width:480px){.bn-library{grid-template-columns:1fr 1fr;gap:8px}.bn-library article{padding:12px;min-width:0}.bn-library ol{padding-left:18px}}
 </style>
+
+<script>
+const theme=document.querySelector<HTMLSelectElement>('#banner-theme');theme?.addEventListener('change',()=>{let count=0;document.querySelectorAll<HTMLElement>('[data-banner-theme]').forEach(el=>{el.hidden=theme.value!=='all'&&el.dataset.bannerTheme!==theme.value;if(!el.hidden)count++;});document.querySelector('[data-gallery-count]')!.textContent=count+' design variants';});
+</script>
