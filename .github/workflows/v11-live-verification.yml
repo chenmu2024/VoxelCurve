@@ -1,0 +1,28 @@
+name: V11 one-time production HTTP verification
+on:
+  push:
+    branches: [qa/v11-live-verification]
+    paths:
+      - '.github/workflows/v11-live-verification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run existing production release checker
+        run: node scripts/release-check.mjs
+      - name: Retain observed HTTP and SEO evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v11-production-http-evidence
+          path: qa-seo/
+          retention-days: 7
+          if-no-files-found: warn
