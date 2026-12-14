@@ -9,24 +9,27 @@ export const PATTERNS:readonly Pattern[]=[...BASIC_PATTERNS,...SPECIAL_PATTERNS]
 export const PREVIEW_PATTERNS=PATTERNS;
 export const FIT_PATTERNS=BASIC_PATTERNS.filter(p=>!['curly_border','gradient','gradient_up','bricks'].includes(p));
 export type Layer={pattern:Pattern;dye:Dye};
-export type BannerDesignV1={schemaVersion:1;edition:'java'|'bedrock';gameVersion:'1.21.1'|'1.21.0';mode:'survival'|'command';base:Dye;layers:Layer[]};
+export const JAVA_BANNER_VERSIONS=['1.21.1','1.21.2','1.21.11'] as const;
+export type JavaBannerVersion=typeof JAVA_BANNER_VERSIONS[number];
+export type BannerDesignV1={schemaVersion:1;edition:'java'|'bedrock';gameVersion:JavaBannerVersion|'1.21.0';mode:'survival'|'command';base:Dye;layers:Layer[]};
 export const emptyDesign=():BannerDesignV1=>({schemaVersion:1,edition:'java',gameVersion:'1.21.1',mode:'survival',base:'white',layers:[]});
 export function validateBanner(value:unknown):BannerDesignV1{
  if(!value||typeof value!=='object')throw new Error('Invalid design');
  const d=value as BannerDesignV1;
- if(d.schemaVersion!==1||!((d.edition==='java'&&d.gameVersion==='1.21.1')||(d.edition==='bedrock'&&d.gameVersion==='1.21.0'&&d.mode==='survival'))||!['survival','command'].includes(d.mode)||!DYES.includes(d.base)||!Array.isArray(d.layers)||d.layers.length>(d.mode==='survival'?6:16))throw new Error('Invalid version, dye, mode or layer count. Survival allows 6 patterns; command editor allows 16.');
+ if(d.schemaVersion!==1||!((d.edition==='java'&&JAVA_BANNER_VERSIONS.some(v=>v===d.gameVersion))||(d.edition==='bedrock'&&d.gameVersion==='1.21.0'&&d.mode==='survival'))||!['survival','command'].includes(d.mode)||!DYES.includes(d.base)||!Array.isArray(d.layers)||d.layers.length>(d.mode==='survival'?6:16))throw new Error('Invalid version, dye, mode or layer count. Survival allows 6 patterns; command editor allows 16.');
  if(d.layers.some(l=>!l||!PATTERNS.includes(l.pattern)||!DYES.includes(l.dye)))throw new Error('Unknown pattern or dye');
  return {schemaVersion:1,edition:d.edition,gameVersion:d.gameVersion,mode:d.mode,base:d.base,layers:d.layers.map(l=>({pattern:l.pattern,dye:l.dye}))};
 }
-export function templateFor(p:Pattern,edition:BannerDesignV1['edition']='java'):string|undefined{
+export function templateFor(p:Pattern,edition:BannerDesignV1['edition']='java',version:BannerDesignV1['gameVersion']='1.21.1'):string|undefined{
  if(edition==='bedrock'){const names:Partial<Record<Pattern,string>>={bricks:'Field Masoned Banner Pattern',curly_border:'Bordure Indented Banner Pattern',creeper:'Creeper Charge Banner Pattern',flower:'Flower Charge Banner Pattern',globe:'Globe Banner Pattern',mojang:'Thing Banner Pattern',piglin:'Snout Banner Pattern',skull:'Skull Charge Banner Pattern',flow:'Flow Banner Pattern',guster:'Guster Banner Pattern'};return names[p];}
+ if(version==='1.21.2'||version==='1.21.11'){if(p==='bricks')return 'minecraft:field_masoned_banner_pattern';if(p==='curly_border')return 'minecraft:bordure_indented_banner_pattern';}
  return (SPECIAL_PATTERNS as readonly string[]).includes(p)?'minecraft:'+p+'_banner_pattern':undefined;
 }
 export function recipe(design:BannerDesignV1,shield=false){
  const d=validateBanner(design);
  if(d.layers.length>6)return null;
  const items:Record<string,number>={[d.base+'_wool']:6,stick:1},templates=new Set<string>();
- const steps=d.layers.map((l,index)=>{const dye=l.dye+'_dye';items[dye]=(items[dye]??0)+1;const template=templateFor(l.pattern,d.edition);if(template)templates.add(template);return {index:index+1,...l,template};});
+ const steps=d.layers.map((l,index)=>{const dye=l.dye+'_dye';items[dye]=(items[dye]??0)+1;const template=templateFor(l.pattern,d.edition,d.gameVersion);if(template)templates.add(template);return {index:index+1,...l,template};});
  if(shield)items.shield=1;
  return {items,templates:[...templates],steps,shield};
 }
