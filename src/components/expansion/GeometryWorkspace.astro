@@ -33,7 +33,7 @@ const sampleShapes:Shape[]=shape==='sphere'?['sphere','ellipsoid']:[shape];
   <p class="panel-title">Materials &amp; construction</p>
   <div class="exp-total"><strong data-exp-total>{example.blockCount.toLocaleString('en-US')}</strong><span>Total blocks</span></div>
   <p data-exp-stacks>64-block stacks: {Math.floor(example.blockCount/64)} + {example.blockCount%64} loose</p>
-  <p data-exp-layer-count>Layer blocks: {example.layerCounts[0]}</p>
+  <p data-exp-layer-count>Layer blocks: {example.layerCounts[0]}</p><div class="nav-separator"></div><p class="panel-title">Construction progress</p><progress data-exp-progress max="100" value="0" aria-label="Construction progress" style="width:100%"></progress><p data-exp-progress-label aria-live="polite">0 / {example.blockCount} blocks · 0%</p><div class="exp-actions"><button class="btn accent" type="button" data-exp-complete>Complete layer</button><button class="btn" type="button" data-exp-uncomplete>Reopen layer</button><button class="btn" type="button" data-exp-reset-progress>Reset progress</button><button class="btn" type="button" data-exp-share>Copy blueprint link</button><a class="btn" data-exp-build href="/minecraft-build-planner">Open in Build Planner</a></div><p class="exp-help">Progress is stored per blueprint on this device; shared links contain dimensions only.</p>
   <div class="nav-separator"></div>
   <p class="panel-title">Row guide · selected layer</p>
   <pre class="exp-rows" data-exp-rows tabindex="0" aria-label="Exact row segments">Generate to inspect rows.</pre>
