@@ -1,0 +1,4 @@
+import {it,expect} from 'vitest';
+import {SHIELD_PRESETS} from '../src/data/expansion/shield-presets';
+import {recipe,editorFace,javaCommand,validateBanner,JAVA_BANNER_VERSIONS} from '../src/core/expansion/banner-v1';
+it('shield presets keep six-layer survival rules and exact supported version recipes',()=>{expect(SHIELD_PRESETS).toHaveLength(8);expect(new Set(SHIELD_PRESETS.map(p=>p.id)).size).toBe(8);for(const p of SHIELD_PRESETS){const face=editorFace(p.design,true);expect(face.pixels).toHaveLength(264);expect(face.unrendered).toHaveLength(0);for(const v of [...JAVA_BANNER_VERSIONS,'1.21.0'] as const){const d=validateBanner({...p.design,edition:v==='1.21.0'?'bedrock':'java',gameVersion:v});const r=recipe(d,true)!;expect(r.items.shield).toBe(1);expect(r.steps.length).toBeLessThanOrEqual(6);if(d.edition==='java')expect(javaCommand(d,true)).toContain('minecraft:shield');}}});
