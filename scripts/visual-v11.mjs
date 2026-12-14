@@ -29,6 +29,24 @@ try{
   }
   await context.close();
  }
+ // Reproducible mixed-material fixture for manual in-game import.
+ const fixture={schemaVersion:1,overlap:'reject',components:[
+  {id:'base',shape:{shape:'foundation',width:4,height:1,depth:3,filled:true,thickness:1},material:'minecraft:stone_bricks',x:0,y:0,z:0,rotation:0},
+  {id:'wall',shape:{shape:'wall',width:4,height:2,depth:1,filled:true,thickness:1},material:'minecraft:oak_planks',x:0,y:1,z:0,rotation:0},
+  {id:'column',shape:{shape:'wall',width:1,height:3,depth:2,filled:true,thickness:1},material:'minecraft:basalt',x:4,y:0,z:0,rotation:0}
+ ]};
+ const context=await browser.newContext({acceptDownloads:true,viewport:{width:1440,height:1000}}),page=await context.newPage();
+ const fixtureDir=out+'/game-import-fixture';fs.mkdirSync(fixtureDir,{recursive:true});fs.writeFileSync(fixtureDir+'/project.json',JSON.stringify(fixture,null,2));
+ try{
+  await page.goto(origin+'/minecraft-build-planner',{waitUntil:'networkidle'});
+  await page.locator('[data-build-import]').setInputFiles({name:'project.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(fixture))});
+  await page.waitForFunction(()=>document.querySelector('[data-build-total]')?.textContent?.includes('26 blocks'),null,{timeout:15000});
+  for(const format of ['litematic','schem']){const [download]=await Promise.all([page.waitForEvent('download',{timeout:30000}),page.locator('[data-structure-format="'+format+'"]').click()]);await download.saveAs(fixtureDir+'/fixture.'+format);}
+  await page.locator('[data-build-view]').selectOption('iso');await page.screenshot({path:fixtureDir+'/expected-preview.png',animations:'disabled'});
+  fs.writeFileSync(fixtureDir+'/README.txt','Java 1.21.1. Import fixture.litematic in Litematica V7 and fixture.schem in a compatible WorldEdit version. Expected 5 x 3 x 3 bounds, 26 occupied blocks (12 stone bricks, 8 oak planks, 6 basalt axis=y), origin normalized to 0,0,0. Compare every block to project.json and expected-preview.png; air count 19. Test in an empty disposable world. Browser download is not real game verification.\n');
+  console.log('Manual game import fixture generated: 26 blocks, both formats.');
+ }catch(e){fs.writeFileSync(fixtureDir+'/error.txt',String(e));console.warn('Game import fixture failed: '+String(e));}
+ await context.close();
 }finally{await browser?.close();server.kill();fs.writeFileSync(out+'/report.json',JSON.stringify({releaseEnabled:release.enabled,samples:report},null,2));}
 const problems=report.filter(x=>x.error||x.status!==200||x.overflow>2||x.errors?.length);
 console.log('Visual evidence: '+report.length+' samples; '+problems.length+' observed issues (advisory).');

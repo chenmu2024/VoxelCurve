@@ -44,3 +44,30 @@
  .product-stage :is(.exp-workspace,.banner-workspace,.pal-workspace,.build-workspace,.fit-shell) :is(button,a.btn,select){min-height:44px;white-space:normal}
  .product-stage :is(.exp-workspace,.banner-workspace,.pal-workspace,.build-workspace,.fit-shell) .canvas-toolbar{font-size:11px}
 }
+
+/* Follow-up from actual 1440px and 390px screenshots. Keep the canvas visible
+   instead of vertically centering it within the tallest sidebar. */
+.product-stage :is(.exp-workspace,.build-workspace) > .canvas-panel{align-self:start;min-height:0}
+.product-stage :is(.exp-workspace,.build-workspace) :is(.exp-canvas-wrap,.build-canvas){flex:0 0 auto;min-height:0;padding:12px;align-content:start}
+.product-stage :is(.exp-workspace,.build-workspace) :is(.exp-canvas-wrap,.build-canvas) canvas{display:block;width:min(100%,480px);height:auto}
+.product-stage :is(.exp-workspace,.build-workspace) > .stats :is(p:not(.panel-title),.exp-total span,.exp-help){color:#c0c9c3!important}
+.product-stage :is(.exp-workspace,.build-workspace) > .stats :is([data-exp-total],[data-build-total]){color:#f4f6f4}
+.product-stage .build-workspace [data-build-list]{margin:8px 0 14px}
+.product-stage .build-workspace [data-build-palette-status]:empty{display:none}
+.product-stage .build-workspace .build-actions:has(> [data-build-geometry][hidden]):not(:has(> :not([hidden]))){display:none}
+@media(min-width:1181px){
+ .product-stage :is(.exp-workspace,.build-workspace){align-items:start;grid-template-rows:auto}
+ .product-stage :is(.exp-workspace,.build-workspace) > :is(.controls,.stats){max-height:760px;overflow:auto;scrollbar-gutter:stable;align-self:stretch}
+ .product-stage :is(.exp-workspace,.build-workspace) > .canvas-panel{min-height:0;align-self:start}
+}
+@media(min-width:801px) and (max-width:1180px){
+ .product-stage :is(.exp-workspace,.build-workspace) > .controls{max-height:760px;overflow:auto;scrollbar-gutter:stable}
+}
+@media(max-width:800px){
+ .product-stage:has(> :is(.exp-workspace,.banner-workspace,.pal-workspace,.build-workspace,.fit-shell)) > .hero{padding-top:20px;padding-bottom:10px}
+ .product-stage:has(> :is(.exp-workspace,.banner-workspace,.pal-workspace,.build-workspace,.fit-shell)) > .hero h1{font-size:clamp(26px,7.5vw,36px);line-height:1.12;margin:8px 0}
+ .product-stage:has(> :is(.exp-workspace,.banner-workspace,.pal-workspace,.build-workspace,.fit-shell)) > .hero p{font-size:14px;line-height:1.5;margin:8px 0}
+ .product-stage :is(.exp-workspace,.build-workspace) > .canvas-panel{align-self:stretch;width:100%}
+ .product-stage :is(.exp-workspace,.build-workspace) :is(.exp-canvas-wrap,.build-canvas){padding:8px}
+ .product-stage .build-workspace .build-actions{margin:8px 0}
+}
