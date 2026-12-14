@@ -45,5 +45,13 @@ const materials:MaterialRow[]=[
  ['prismarine-palace','Prismarine palace','Prismarine',['prismarine_bricks','prismarine','calcite','dark_prismarine']],
  ['terracotta-village','Terracotta village','Terracotta',['terracotta','orange_terracotta','sandstone','brown_terracotta']],
  ['tuff-workshop','Tuff workshop','Tuff',['tuff_bricks','polished_tuff','iron_block','deepslate_tiles']],
+ ['underground-base','Underground base','Underground',['deepslate_bricks','tuff_bricks','iron_block','polished_blackstone']],
+ ['underground-mineshaft','Underground mineshaft','Underground',['cobbled_deepslate','spruce_planks','polished_andesite','dark_oak_planks']],
+ ['white-interior','White quartz interior','White',['smooth_quartz','white_concrete','calcite','white_wool']],
+ ['brown-cabin','Brown timber cabin','Brown',['spruce_planks','brown_terracotta','packed_mud','dark_oak_planks']],
+ ['granite-house','Granite house','Granite',['granite','polished_granite','bricks','spruce_planks']],
+ ['castle-courtyard','Castle courtyard','Castle',['stone_bricks','cobbled_deepslate','mossy_stone_bricks','polished_andesite']],
+ ['garden-path','Garden path','Path',['cobblestone','mossy_cobblestone','andesite','moss_block']],
+ ['roof-contrast','Dark roof and wall contrast','Roof',['stone_bricks','white_terracotta','spruce_planks','deepslate_tiles']],
 ];
 export const PALETTES=[...stylePalettes.map(p=>({...p,category:'Style'})),...materials.map(([id,name,category,ids])=>({id,name,theme:category,category,blocks:ids.map(id=>blockById('minecraft:'+id))}))];

@@ -10,7 +10,7 @@ const sampleShapes:Shape[]=shape==='sphere'?['sphere','ellipsoid']:shape==='cone
 ---
 <div class="container tool-shell exp-workspace" data-exp-geometry>
  <form class="panel controls exp-controls">
-  <p class="panel-title">Dimensions</p>
+  <p class="panel-title">Dimensions</p>{shape==='sphere'&&<div class="exp-presets" aria-label="Common sphere diameters">{[9,15,21,31,51,101].map(n=><button class="btn" type="button" data-exp-diameter={n}>{n} blocks</button>)}</div>}
   <div class="field"><label for="exp-shape">Shape</label><select id="exp-shape" name="shape">{sampleShapes.map(s=><option value={s}>{s[0].toUpperCase()+s.slice(1)}</option>)}</select></div>
   <div class="field"><label for="exp-width">Width <small>blocks</small></label><input id="exp-width" name="width" type="number" min="3" max="128" required value={dimensions.width}/></div>
   <div class="field"><label for="exp-height">Height <small>blocks</small></label><input id="exp-height" name="height" type="number" min="3" max="128" required value={dimensions.height}/></div>
@@ -29,11 +29,11 @@ const sampleShapes:Shape[]=shape==='sphere'?['sphere','ellipsoid']:shape==='cone
    <button class="btn" type="button" data-exp-prev aria-label="Previous layer">←</button>
    <label class="exp-range">Layer <input data-exp-layer type="range" min="0" max={dimensions.height-1} value="0"/><output data-exp-layer-label>1 / {dimensions.height}</output></label>
    <button class="btn" type="button" data-exp-next aria-label="Next layer">→</button>
-  </div>
+  </div>{shape==='sphere'&&<div class="exp-layer-jump"><label for="exp-layer-number">Go to layer (1-based)</label><input id="exp-layer-number" data-exp-layer-number type="number" min="1" max={dimensions.height} value="1"/><div class="exp-actions"><button class="btn" type="button" data-exp-jump="first">First</button><button class="btn" type="button" data-exp-jump="middle">Middle</button><button class="btn" type="button" data-exp-jump="last">Last</button></div></div>}
  </section>
  <aside class="panel stats exp-stats">
   <p class="panel-title">Materials &amp; construction</p>
-  <div class="exp-total"><strong data-exp-total>{example.blockCount.toLocaleString('en-US')}</strong><span>Total blocks</span></div>
+  <p data-exp-dimensions aria-live="polite">{dimensions.width} × {dimensions.height} × {dimensions.depth} blocks · hollow</p><div class="exp-total"><strong data-exp-total>{example.blockCount.toLocaleString('en-US')}</strong><span>Total blocks</span></div>
   <p data-exp-stacks>64-block stacks: {Math.floor(example.blockCount/64)} + {example.blockCount%64} loose</p>
   <p data-exp-opening hidden></p><p data-exp-layer-count>Layer blocks: {example.layerCounts[0]}</p><div class="nav-separator"></div><p class="panel-title">Construction progress</p><progress data-exp-progress max="100" value="0" aria-label="Construction progress" style="width:100%"></progress><p data-exp-progress-label aria-live="polite">0 / {example.blockCount} blocks · 0%</p><div class="exp-actions"><button class="btn accent" type="button" data-exp-complete>Complete layer</button><button class="btn" type="button" data-exp-uncomplete>Reopen layer</button><button class="btn" type="button" data-exp-reset-progress>Reset progress</button><button class="btn" type="button" data-exp-share>Copy blueprint link</button><a class="btn" data-exp-build href="/minecraft-build-planner">Open in Build Planner</a></div><p class="exp-help">Progress is stored for the exact occupied grid and dimensions on this device; shared links contain parameters only.</p>
   <div class="nav-separator"></div>
@@ -47,7 +47,7 @@ const sampleShapes:Shape[]=shape==='sphere'?['sphere','ellipsoid']:shape==='cone
 <style>
 .exp-workspace{grid-template-columns:256px minmax(0,1fr) 292px}
 .exp-controls,.exp-stats{min-width:0}
-.exp-actions{display:flex;flex-wrap:wrap;gap:8px}
+.exp-actions{display:flex;flex-wrap:wrap;gap:8px}.exp-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:12px}.exp-presets .btn{min-height:36px;font-size:12px}.exp-layer-jump{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid var(--line);font-size:12px}.exp-layer-jump input{width:72px;min-height:36px;border:1px solid var(--line);border-radius:5px;padding:5px}
 .exp-actions button:disabled{opacity:.45;cursor:not-allowed}
 .exp-help{font-size:12px;color:var(--muted);line-height:1.5}
 [data-exp-status]{font-size:13px;color:var(--accent-2);overflow-wrap:anywhere}
@@ -65,7 +65,7 @@ const sampleShapes:Shape[]=shape==='sphere'?['sphere','ellipsoid']:shape==='cone
 .exp-rows{max-height:230px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface-2);padding:10px;border:1px solid var(--line);border-radius:6px;font-size:12px;line-height:1.5}
 @media(max-width:1050px){.exp-workspace{grid-template-columns:230px minmax(0,1fr)}.exp-stats{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}}
 @media(max-width:720px){.exp-workspace{display:flex;flex-direction:column}.exp-preview{order:0}.exp-controls{order:1;border-right:0;border-top:1px solid var(--line)}.exp-stats{order:2}.exp-canvas-wrap{min-height:200px;padding:8px}.exp-layer{padding:8px}.exp-range{flex-wrap:wrap}.exp-range input{min-width:60px}.exp-actions .btn{min-height:44px}}
-@media print{.exp-workspace{display:block!important}.exp-controls,.exp-actions,.exp-layer,.canvas-toolbar,[data-exp-view-note]{display:none!important}.exp-workspace .exp-preview,.exp-workspace .exp-stats{max-height:none!important;overflow:visible!important;border:0;background:white!important;color:black!important}.exp-rows{max-height:none!important;overflow:visible!important;color:black!important}.exp-canvas-wrap{padding:0;min-height:0}.exp-canvas-wrap canvas{width:105mm}.exp-stats p,.exp-stats strong{color:black!important}}
+@media print{.exp-workspace{display:block!important} .exp-controls,.exp-actions,.exp-layer,.exp-layer-jump,.canvas-toolbar,[data-exp-view-note]{display:none!important}.exp-workspace .exp-preview,.exp-workspace .exp-stats{max-height:none!important;overflow:visible!important;border:0;background:white!important;color:black!important}.exp-rows{max-height:none!important;overflow:visible!important;color:black!important}.exp-canvas-wrap{padding:0;min-height:0}.exp-canvas-wrap canvas{width:105mm}.exp-stats p,.exp-stats strong{color:black!important}}
 </style>
 <script>
 import {mountGeometry} from '../../lib/expansion/geometry-ui';
