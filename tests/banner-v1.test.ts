@@ -1,6 +1,6 @@
 import {describe,it,expect} from 'vitest';
 import {emptyDesign,validateBanner,recipe,javaCommand,mirrorDesign,schematic,PATTERNS,DYES,type Layer} from '../src/core/expansion/banner-v1';
-import {presets} from '../src/data/expansion/banner-designs';
+import {presets,uniqueMotifCount} from '../src/data/expansion/banner-designs';
 describe('Java 1.21.1 banner rules',()=>{
  const layers:Layer[]=Array.from({length:7},()=>({pattern:'stripe_bottom',dye:'red'}));
  it('has 16 dyes and 42 registered patterns',()=>{expect(DYES).toHaveLength(16);expect(PATTERNS).toHaveLength(42);expect(new Set(PATTERNS).size).toBe(42);});
@@ -10,7 +10,7 @@ describe('Java 1.21.1 banner rules',()=>{
  it('mirror is reversible and rejects unknown symmetry',()=>{const d={...emptyDesign(),layers:[{pattern:'stripe_left',dye:'black'}] as Layer[]};expect(mirrorDesign(mirrorDesign(d))).toEqual(d);expect(()=>mirrorDesign({...d,layers:[{pattern:'flow',dye:'black'}]})).toThrow();});
  it('all 42 schematic masks draw both colors',()=>{for(const pattern of PATTERNS){const d={...emptyDesign(),layers:[{pattern,dye:'black'}] as Layer[]};const result=schematic(d);expect(result.unrendered).toEqual([]);expect(new Set(result.pixels).size,pattern).toBe(2);expect(recipe(d)?.steps).toHaveLength(1);}});
  it('Bedrock uses different template requirements and no Java commands',()=>{const d=validateBanner({...emptyDesign(),edition:'bedrock',gameVersion:'1.21.0',layers:[{pattern:'bricks',dye:'red'},{pattern:'curly_border',dye:'red'}]});expect(recipe(d,true)?.templates).toEqual(['Field Masoned Banner Pattern','Bordure Indented Banner Pattern']);expect(recipe({...d,edition:'java',gameVersion:'1.21.1'})?.templates).toEqual([]);expect(()=>javaCommand(d)).toThrow();expect(()=>validateBanner({...d,mode:'command'})).toThrow();expect(()=>validateBanner({...d,layers})).toThrow();});
- it('all library variants obey survival rules',()=>{expect(presets).toHaveLength(40);expect(new Set(presets.map(p=>p.id)).size).toBe(40);for(const p of presets){expect(recipe(p.design)).not.toBeNull();expect(schematic(p.design).unrendered).toEqual([]);}});
+ it('all library variants obey survival rules',()=>{expect(presets.length).toBeGreaterThanOrEqual(100);expect(uniqueMotifCount).toBeGreaterThanOrEqual(75);expect(new Set(presets.map(p=>p.id)).size).toBe(presets.length);for(const p of presets){expect(recipe(p.design)).not.toBeNull();expect(schematic(p.design).unrendered).toEqual([]);}});
 });
 
 it('new schematic mirror rules are exact for stripe, gradient and diagonal masks',()=>{
