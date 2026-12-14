@@ -1,0 +1,28 @@
+name: One-time full-pattern texture QA
+on:
+  push:
+    branches: [qa/banner-full-patterns]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/qa-real-textures-once.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: banner-full-pattern-evidence
+          path: qa-seo/banner-full-pattern-qa.json
+          if-no-files-found: warn
+          retention-days: 7
