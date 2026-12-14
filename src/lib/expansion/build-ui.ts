@@ -1,3 +1,4 @@
+import {mountStructureDownload} from './structure-download';
 import {type BuildProjectV1,type Component} from '../../core/expansion/build-project-v1';
 import {type BuildGrid} from '../../core/expansion/build-grid-v1';
 import {type Shape} from '../../core/expansion/geometry-v1';
@@ -49,5 +50,5 @@ export function mountBuild(root:HTMLElement){
  btn('[data-build-png]',()=>{if(grid)canvas.toBlob(b=>{if(b)download(b,'voxelcurve-build.png');},'image/png');});
  btn('[data-build-rows]',()=>{if(grid){const g=grid;download(new Blob([Array.from({length:g.size[1]},(_,i)=>runs(g,i).join('\n')).join('\n')],{type:'text/plain'}),'voxelcurve-layers.txt');}});
  btn('[data-build-csv]',()=>{try{download(new Blob(['block_id,required,owned,missing,stacks,loose\n'+plan().direct.map(r=>[r.id,r.count,r.owned,r.missing,r.stacks,r.loose].join(',')).join('\n')],{type:'text/csv'}),'voxelcurve-materials.csv');}catch{status.textContent='Invalid material allowance.';}});
- window.addEventListener('pagehide',stop);controls();calculate(project,'initial');
+ mountStructureDownload(root,()=>grid,status);window.addEventListener('pagehide',stop);controls();calculate(project,'initial');
 }

@@ -1,3 +1,4 @@
+import {mountStructureDownload} from './structure-download';
 import {offset,spans,buildText,type Shape, type ShapeParams,type ShapeResult} from '../../core/expansion/geometry-v1';
 export function mountGeometry(root:HTMLElement){
  const find=<T extends Element>(q:string)=>{const el=root.querySelector<T>(q);if(!el)throw new Error('Missing geometry control: '+q);return el;};
@@ -51,5 +52,5 @@ export function mountGeometry(root:HTMLElement){
  find<HTMLButtonElement>('[data-exp-next]').addEventListener('click',()=>{layer.value=String(Math.min(Number(layer.max),Number(layer.value)+1));draw();});
  textBtn.addEventListener('click',()=>{if(current)download(new Blob([buildText(current)],{type:'text/plain'}),'voxelcurve-'+current.params.shape+'.txt');});
  pngBtn.addEventListener('click',()=>{if(current)canvas.toBlob(blob=>{if(blob)download(blob,'voxelcurve-blueprint.png');},'image/png');});
- window.addEventListener('pagehide',stop);generate();
+ mountStructureDownload(root,()=>{if(!current)return undefined;const id=find<HTMLSelectElement>('#exp-export-material').value,p=current.params;return {origin:[0,0,0],size:[p.width,p.height,p.depth],palette:['minecraft:air',id],cells:Uint16Array.from(current.cells),count:current.blockCount,materials:[[id,current.blockCount]]};},status);window.addEventListener('pagehide',stop);generate();
 }
