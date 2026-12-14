@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {emptyDesign,validateBanner,recipe,javaCommand,mirrorDesign,schematic,PATTERNS,DYES,type Layer} from '../src/core/expansion/banner-v1';
+import {emptyDesign,validateBanner,recipe,javaCommand,mirrorDesign,schematic,editorFace,editorFaceRect,PATTERNS,DYES,type Layer} from '../src/core/expansion/banner-v1';
 import {presets,uniqueMotifCount} from '../src/data/expansion/banner-designs';
 describe('Java 1.21.1 banner rules',()=>{
  const layers:Layer[]=Array.from({length:7},()=>({pattern:'stripe_bottom',dye:'red'}));
@@ -22,3 +22,11 @@ it('new schematic mirror rules are exact for stripe, gradient and diagonal masks
 
 import {FLAG_PRESETS} from '../src/data/expansion/banner-flags-v1';
 it('national tricolors match all schematic pixels in declared stripe order',()=>{expect(FLAG_PRESETS).toHaveLength(8);for(const p of FLAG_PRESETS){expect(recipe(p.design)?.steps).toHaveLength(2);const {pixels}=schematic(p.design,30,60);for(let y=0;y<60;y++)for(let x=0;x<30;x++){const band=p.axis==='horizontal'?Math.floor(y/20):Math.floor(x/10);expect(pixels[x+y*30],p.id).toBe(DYES.indexOf(p.bands[band]));}expect(presets.some(v=>v.id===p.id)).toBe(true);}});
+
+
+it('editor face proportions and square-pixel geometry are consistent for all 42 overlays',()=>{
+ for(const shield of [false,true]){const [width,height]=shield?[12,22]:[20,40];for(const pattern of PATTERNS){const face=editorFace({...emptyDesign(),layers:[{pattern,dye:'black'}]},shield);expect([face.width,face.height]).toEqual([width,height]);expect(face.pixels).toHaveLength(width*height);expect(face.unrendered).toEqual([]);expect(new Set(face.pixels).size,pattern).toBe(2);}
+ const rect=editorFaceRect(width,height);expect(rect.width/width).toBe(rect.height/height);expect(rect.x).toBeGreaterThanOrEqual(20);expect(rect.y).toBeGreaterThanOrEqual(20);expect(rect.x+rect.width).toBeLessThanOrEqual(280);expect(rect.y+rect.height).toBeLessThanOrEqual(480);
+ const {pixels}=editorFace({...emptyDesign(),layers:[{pattern:'border',dye:'red'}]},shield);for(let y=0;y<height;y++)for(let x=0;x<width;x++)if(!x||x===width-1||!y||y===height-1)expect(pixels[x+y*width]).toBe(DYES.indexOf('red'));expect(pixels[Math.floor(width/2)+Math.floor(height/2)*width]).toBe(DYES.indexOf('white'));
+ }
+});
