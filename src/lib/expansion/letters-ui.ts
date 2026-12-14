@@ -10,7 +10,7 @@ export function mountLetters(root:HTMLElement){
  function render(){
   result.replaceChildren();word=[];total.textContent='';exportBtn.disabled=true;printBtn.disabled=true;
   const value=text.value.toUpperCase();
-  if(/[^A-Z0-9 ]/.test(value)){status.textContent='Use only A–Z, 0–9 and spaces.';return;}
+  if(/[^A-Z0-9!? ]/.test(value)){status.textContent='Use only A–Z, 0–9, !, ? and spaces.';return;}
   if(fg.value===bg.value){status.textContent='Choose different foreground and background dyes.';return;}
   for(const g of glyphs){const card=q<HTMLElement>('[data-glyph="'+g.char+'"]'),d=recolor(g.design);
    card.querySelector('[data-glyph-color="black"]')?.setAttribute('fill',DYE_COLORS[fg.value as Dye]);card.querySelector('[data-glyph-color="white"]')?.setAttribute('fill',DYE_COLORS[bg.value as Dye]);

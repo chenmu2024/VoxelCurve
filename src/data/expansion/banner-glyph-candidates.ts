@@ -460,5 +460,65 @@ export const OFFLINE_GLYPH_CANDIDATES:Partial<Record<string,Pick<BannerDesignV1,
         "dye": "black"
       }
     ]
+  },
+
+  "!": {
+    "base": "white",
+    "layers": [
+      {
+        "pattern": "diagonal_right",
+        "dye": "black"
+      },
+      {
+        "pattern": "border",
+        "dye": "black"
+      },
+      {
+        "pattern": "stripe_right",
+        "dye": "white"
+      },
+      {
+        "pattern": "stripe_left",
+        "dye": "white"
+      },
+      {
+        "pattern": "stripe_downright",
+        "dye": "white"
+      },
+      {
+        "pattern": "circle",
+        "dye": "black"
+      }
+    ]
+  },
+  "?": {
+    "base": "white",
+    "layers": [
+      {
+        "pattern": "border",
+        "dye": "black"
+      },
+      {
+        "pattern": "stripe_right",
+        "dye": "black"
+      },
+      {
+        "pattern": "cross",
+        "dye": "white"
+      },
+      {
+        "pattern": "square_bottom_right",
+        "dye": "white"
+      },
+      {
+        "pattern": "stripe_left",
+        "dye": "white"
+      },
+      {
+        "pattern": "square_top_left",
+        "dye": "black"
+      }
+    ]
   }
+
 };
