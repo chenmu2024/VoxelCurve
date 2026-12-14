@@ -2,11 +2,13 @@
 export const EXPANSION_GEOMETRY_VERSION = 1;
 export const SHAPES = ['sphere','ellipsoid','arch','cone','cylinder','pyramid','torus','spiral','wall','foundation','roof','stairs','tower'] as const;
 export type Shape = typeof SHAPES[number];
-export interface ShapeParams { shape: Shape; width:number; height:number; depth:number; thickness:number; filled:boolean }
+export interface ShapeParams { shape: Shape; width:number; height:number; depth:number; thickness:number; filled:boolean; openBottom?:boolean }
 export interface ShapeResult { params:ShapeParams; cells:Uint8Array; blockCount:number; layerCounts:number[] }
 export interface RowSpan { y:number; z:number; start:number; end:number }
 export function validate(p:ShapeParams):void {
   if (!SHAPES.includes(p.shape) || typeof p.filled !== 'boolean') throw new Error('Invalid shape');
+  if(p.openBottom!==undefined&&typeof p.openBottom!=='boolean')throw new Error('Invalid base option.');
+  if(p.openBottom&&(p.filled||!['cone','cylinder'].includes(p.shape)))throw new Error('An open base is available for hollow cones and cylinders only.');
   const min=['wall','foundation','roof','stairs','tower'].includes(p.shape)?1:3;
   for (const n of [p.width,p.height,p.depth]) if (!Number.isInteger(n)||n<min||n>128) throw new Error('Dimensions must be integers from '+min+' to 128.');
   if (p.width*p.height*p.depth>2_000_000) throw new Error('Volume limit: 2,000,000 cells.');
@@ -48,9 +50,9 @@ export function generateShape(input:ShapeParams):ShapeResult {
     let interior=cells.slice();
     for(let step=0;step<p.thickness;step++){
       const next=new Uint8Array(cells.length);
-      for(let y=1;y<h-1;y++)for(let z=1;z<d-1;z++)for(let x=1;x<w-1;x++){
+      for(let y=p.openBottom?0:1;y<h-1;y++)for(let z=1;z<d-1;z++)for(let x=1;x<w-1;x++){
         const i=offset(x,y,z,w,d);
-        if(interior[i]&&interior[i-1]&&interior[i+1]&&interior[i-w]&&interior[i+w]&&interior[i-plane]&&interior[i+plane])next[i]=1;
+        if(interior[i]&&interior[i-1]&&interior[i+1]&&interior[i-w]&&interior[i+w]&&interior[y===0?i:i-plane]&&interior[i+plane])next[i]=1;
       }
       interior=next;
     }
@@ -74,5 +76,19 @@ export function* spans(result:ShapeResult, layer?:number):Generator<RowSpan>{
 }
 export function buildText(result:ShapeResult):string {
  const p=result.params;
- return ['VoxelCurve expansion geometry V1',p.shape+' '+p.width+' × '+p.height+' × '+p.depth,'Total blocks: '+result.blockCount,'Coordinates are zero-based: y = layer, z = row, x = column.','y,z,x start,x end,blocks',...Array.from(spans(result),s=>[s.y,s.z,s.start,s.end,s.end-s.start+1].join(','))].join('\n');
+ return ['VoxelCurve expansion geometry V1',p.shape+' '+p.width+' × '+p.height+' × '+p.depth,'Total blocks: '+result.blockCount,...(['cone','cylinder'].includes(p.shape)?['Base: '+(p.openBottom?'open':'closed')]:[]),'Coordinates are zero-based: y = layer, z = row, x = column.','y,z,x start,x end,blocks',...Array.from(spans(result),s=>[s.y,s.z,s.start,s.end,s.end-s.start+1].join(','))].join('\n');
+}
+
+/** Report the measured central clear doorway, rather than the theoretical bounding box. */
+export function archOpening(result:ShapeResult):{width:number;height:number;depth:number}|undefined{
+ const {shape,width:w,height:h,depth:d}=result.params;if(shape!=='arch')return;
+ const air=(x:number,y:number)=>{for(let z=0;z<d;z++)if(result.cells[offset(x,y,z,w,d)])return false;return true;};
+ const center=Math.floor((w-1)/2),rightCenter=Math.ceil((w-1)/2);
+ if(!air(center,0)||!air(rightCenter,0))return {width:0,height:0,depth:d};
+ let left=center,right=rightCenter;
+ while(left>0&&air(left-1,0))left--;while(right<w-1&&air(right+1,0))right++;
+ if(left===0||right===w-1)return {width:0,height:0,depth:d};
+ let height=0;while(height<h&&air(center,height)&&air(rightCenter,height))height++;
+ if(height===h)return {width:0,height:0,depth:d};
+ return {width:right-left+1,height,depth:d};
 }
